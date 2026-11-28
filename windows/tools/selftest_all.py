@@ -8,6 +8,7 @@ regression tests of the host-side fixes. Ends with ALL PASSED or the list of wha
 """
 import contextlib
 import io
+import os
 import subprocess
 import sys
 import tempfile
@@ -104,12 +105,19 @@ def device_serials_masked_in_log():
     return "5A1B2C3D4E5F" not in repr(events) and events[0]["devices"][0]["instance_id"].endswith("***5F") and rows[0]["instance_id"] == serial
 
 
+def macos_launchers_executable():
+    """Each macOS launcher runs run.sh; a file without the execute bit stops every live run with "Permission denied"."""
+    mac = TOOLS.parents[1] / "macos"
+    return os.name == "nt" or all(os.access(p, os.X_OK) for p in [mac / "run.sh", *mac.glob("*.command")])
+
+
 TESTS = [("APK check refuses a changed kit file", lambda: tampered_apk_refused("ct6_level1_run.py", "differs")),
          ("APK check refuses a changed earlier file", lambda: tampered_apk_refused("a6700_apply.py", "not the earlier version")),
          ("READY gate refuses a check whose coprocessor reads stopped", ready_gate_refuses_unread_sites),
          ("apply50 --no-meta is refused", no_meta_refused_for_apply50),
          ("a cut-off write result is UNKNOWN, not NOTHING WRITTEN", cut_off_write_result_is_unknown),
-         ("device serials are masked in the saved log", device_serials_masked_in_log)]
+         ("device serials are masked in the saved log", device_serials_masked_in_log),
+         ("macOS launchers and run.sh are executable", macos_launchers_executable)]
 
 
 def main():
