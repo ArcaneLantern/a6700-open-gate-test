@@ -8,9 +8,8 @@ if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null; t
   echo "(run: xcode-select --install), then run this again."
   close 1
 fi
-python3 -m venv .venv || close 1
-.venv/bin/python -m pip install --upgrade pip || close 1
-.venv/bin/python -m pip install -r requirements.txt || close 1
+python3 -m venv --clear .venv || close 1
+.venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements.txt || close 1
 echo
 echo "Done. No driver is needed on macOS: the launchers ask for your password instead, see README.md."
 close 0
