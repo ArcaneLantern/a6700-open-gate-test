@@ -4,6 +4,15 @@
 
 <p><b>Kit v1 (2026-11-26). Not yet run on an A6700 by this project.</b> This is a <b>contributed port</b>: a contributor ported the open gate of our other kits to the Sony A6700 (ILCE-6700) firmware 2.00 and sent it to us as his own kit ("a6700-opengate v1.0"). Its author reports that it records 3840 × 2560 at 24p, 25p and 50p and 5760 × 3840 at 24p and 25p on an A6700. We have seen no logs or clips from those runs. This repository carries the same memory changes in the shape of our other kits: our helper program, our runner with its read-only check before any write, one USB session per step, Windows, macOS and Android. The patch only changes the running camera's memory; a cold boot (battery out for 10 seconds) removes it.</p>
 
+**Quick start** (Windows `.cmd`, macOS the `.command` of the same name)
+
+1. Camera menu shows **Ver. 2.00**. Any other version: stop.
+2. `setup` once (on Windows also the Zadig driver, see "Windows, once"), then `selftest`: every check of the kit runs offline, with no camera, and must end in **ALL PASSED**.
+3. Cold boot on STILL, plug in, `check_readonly`: it must say **VERDICT READY**. It writes nothing.
+4. `open_gate_apply`. To undo: battery out for 10 seconds.
+
+Everything else (the 3:2 test, 50p, 5.76K, playback) is untried on an A6700; read the rest of this page first.
+
 **What we did with the contributed kit**
 
 - **Checked every byte against the firmware.** All of the more than 1,000 places its designs change, and every guard, hold exactly the stated stock bytes in the 2.00 update's own files (`PORT_NOTES.md`, 57 checks). The few tables the camera builds in memory were checked by running the firmware's own set-up code in emulation.
@@ -32,6 +41,7 @@
 
 | Launcher | What it does | Writes to the camera? |
 |---|---|---|
+| `selftest.cmd` | Every offline check: the self-test of every library and a dry run of every launcher against a simulated camera, and the APK check. Needs no camera. Verdict ALL PASSED / FAILED | No |
 | `check_readonly.cmd` | Confirms the camera runs the 2.00 software the port was made from and reads what every patch site holds. Verdict READY / NOT READY | No |
 | `dump_info.cmd` | **The debug dump for testers.** The same as the check, plus: memory map, the camera's own logs, the sensor's register state, the mode records and the window they program, the memory manager's records, the display (panel type, fit words, frame tables), the playback part of the main processor's log | No |
 | `test1_sensor_window.cmd` | **Diagnostic 1, not a state to shoot with.** Raw write buffer and sensor steps only. Expected: a steady picture and 3840 × 2160 clips that hold the 3:2 window squeezed | **Yes: memory only** |
@@ -64,7 +74,7 @@ Nothing in this kit writes to the camera's firmware or to its settings. Like eve
 ## Windows, once
 
 1. Install Python 3.10 or later from python.org (with the "py launcher").
-2. Run `windows/setup.cmd`.
+2. Run `windows/setup.cmd`. It installs only the package files whose SHA-256 is listed in `windows/requirements.txt`, and refuses any other. Then run `windows/selftest.cmd`: it must end in **ALL PASSED**.
 3. Install the libusb-win32 driver for the camera with [Zadig](https://zadig.akeo.ie): Options, List All Devices, pick the camera, choose libusb-win32, Replace Driver. The first run switches the camera to service mode, where it shows up as a new device (054C:0336): install the driver for that one too, then run the step again.
 
 ## macOS, once (not run with an A6700)
@@ -72,14 +82,16 @@ Nothing in this kit writes to the camera's firmware or to its settings. Like eve
 The macOS kit is the A7 IV kit's macOS port, carried over unchanged apart from the launcher names. It runs the same scripts as Windows (`windows/tools`).
 
 1. Python 3.9 or later: the one macOS offers with the Xcode Command Line Tools (`xcode-select --install` in Terminal) works.
-2. Double-click `macos/setup.command`. No Homebrew and no driver are needed.
+2. Double-click `macos/setup.command`. No Homebrew and no driver are needed. The packages are checked by SHA-256 as on Windows. Then double-click `macos/selftest.command` (no password asked): it must end in **ALL PASSED**.
 3. Each Windows launcher has a macOS twin with the same name (`.command` for `.cmd`).
 
-Each live run asks for your Mac password: macOS keeps its own driver on the camera's USB connection, and only an administrator can hand the camera over to the script. If macOS refuses to open a .command file, open System Settings > Privacy & Security and click "Open Anyway".
+Each live run asks for your Mac password: macOS keeps its own driver on the camera's USB connection, and only an administrator can hand the camera over to the script. If macOS refuses to open a .command file, open System Settings > Privacy & Security and click "Open Anyway". The password runs `macos/.venv`'s Python and the scripts in `windows/tools` as administrator. Any program running as your user can change those files, and so gain administrator rights at your next live run: do live runs only on a Mac you trust, right after a fresh `setup.command`.
 
 ## Android (app 0.2, not run with a camera)
 
 `android/A6700-OpenGate.apk` runs this kit from a phone connected to the camera by USB-C. It carries exactly the files in `windows/tools` and runs them unchanged; only the USB access, the dialogs and the folder for the results are the phone's.
+
+APK SHA-256: `1d7b627f21cf8933088536dec722194294eed46b725a80e5089fe1ef13b83a79`. `python windows/tools/verify_apk.py` checks this hash and that each of the 124 kit files inside the app is byte for byte the one in `windows/tools` (`selftest` runs it too). The app's own Python and Java parts ship compiled, without source here; that check cannot cover them.
 
 1. **If the contributor's app is installed, uninstall it first**: it has the same application id and Android will not install ours over it.
 2. Install the APK (allow installing from unknown sources). Set the camera as for the PC, and also **USB Power Supply: Off**.
@@ -163,6 +175,7 @@ Battery out for 10 seconds. Or run the matching put-back launcher.
 - `windows/`, `macos/`: the launchers. `windows/tools/camera_tests/`: the session scripts (`a6700_run.py`, `a6700_apply.py`), the helper's source (`helper/readcheck.c`, `helper_a6700/a6700read.c`), the 33 pinned programs with the tables they were built from, and the emulations that run them against a model camera.
 - `windows/tools/modding/designs/`: the 16 designs, one per step, each with the stock and new bytes of every place it changes. `windows/tools/modding/a6700/`: the builders and the checks against the contributed kit.
 - `android/A6700-OpenGate.apk`.
+- `windows/tools/selftest_all.py` (the `selftest` launchers) and `windows/tools/verify_apk.py`: the offline checks; `.github/workflows/selftest.yml` runs them on Windows, macOS and Linux for every push to main and every pull request. A change to any file the APK carries makes the APK check fail until the APK is rebuilt. These two scripts check everything but themselves: CI runs the copy in the change it tests, so a change to either needs a reader.
 - `PORT_NOTES.md`: the address map, what was checked and how, what is not known.
 
 Nothing of the contributor's kit is in this repository: not its programs, not its runner, not its app. `helper_a6700/contrib_libs.json` holds only the hashes of its 17 programs.
