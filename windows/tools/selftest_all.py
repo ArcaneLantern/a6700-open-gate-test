@@ -32,13 +32,12 @@ CHECKS += [("USB unit tests", PY + ["-m", "unittest", "discover", "-q", "-s", st
 
 def tampered_apk_refused():
     """A copy of the APK with one kit file changed must give VERDICT MISMATCH."""
-    src = zipfile.ZipFile(verify_apk.APK)
-    inner = zipfile.ZipFile(io.BytesIO(src.read("assets/payload.zip")))
-    payload = io.BytesIO()
-    with zipfile.ZipFile(payload, "w") as out:
-        for i in inner.infolist():
-            out.writestr(i, inner.read(i) + (b"\n" if i.filename.endswith("a6700_apply.py") else b""))
-    with tempfile.TemporaryDirectory() as tmp:
+    with zipfile.ZipFile(verify_apk.APK) as src, tempfile.TemporaryDirectory() as tmp:
+        inner = zipfile.ZipFile(io.BytesIO(src.read("assets/payload.zip")))
+        payload = io.BytesIO()
+        with zipfile.ZipFile(payload, "w") as out:
+            for i in inner.infolist():
+                out.writestr(i, inner.read(i) + (b"\n" if i.filename.endswith("a6700_apply.py") else b""))
         bad = Path(tmp) / "changed.apk"
         with zipfile.ZipFile(bad, "w") as out:
             for i in src.infolist():
@@ -50,7 +49,10 @@ def tampered_apk_refused():
 def main():
     failed = []
     for name, cmd in CHECKS:
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf8", errors="replace")
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf8", errors="replace", timeout=600)
+        except subprocess.TimeoutExpired:
+            r = subprocess.CompletedProcess(cmd, 1, "", "no answer within 10 minutes")
         ok = r.returncode == 0 and "Traceback" not in r.stdout + r.stderr
         print(("PASS  " if ok else "FAIL  ") + name, flush=True)
         if not ok:
@@ -58,8 +60,9 @@ def main():
             print(r.stdout[-3000:] + r.stderr[-3000:])
     try:
         ok = tampered_apk_refused()
-    except Exception:
+    except Exception as e:
         ok = False
+        print(f"APK tamper test could not run: {e!r}")
     print(("PASS  " if ok else "FAIL  ") + "APK check refuses a changed APK")
     if not ok:
         failed.append("APK check refuses a changed APK")

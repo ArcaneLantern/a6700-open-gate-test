@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 APK = ROOT / "android" / "A6700-OpenGate.apk"
 NOT_IN_APK = {"tools/selftest_all.py", "tools/verify_apk.py"}
-OS_LITTER = {".DS_Store", "Thumbs.db", "desktop.ini"}
+OS_LITTER = {"Thumbs.db", "desktop.ini"}
 
 
 def sha256(data):
@@ -45,16 +45,19 @@ def verify(apk_path):
 
 def check(apk_path, problems):
     data = apk_path.read_bytes()
-    if sha256(data) != published_sha256():
-        problems.append(f"APK SHA-256 is {sha256(data)}, README.md publishes {published_sha256()}")
+    actual, published = sha256(data), published_sha256()
+    if actual != published:
+        problems.append(f"APK SHA-256 is {actual}, README.md publishes {published}")
     with zipfile.ZipFile(io.BytesIO(data)) as apk:
         payload = zipfile.ZipFile(io.BytesIO(apk.read("assets/payload.zip")))
         compiled = [n for n in zipfile.ZipFile(io.BytesIO(apk.read("assets/chaquopy/app.imy"))).namelist() if n.endswith(".pyc")]
         compiled += [n for n in apk.namelist() if n.endswith(".dex")]
     manifest = json.loads(payload.read("payload_manifest.json"))["files"]
     tools = ROOT / "windows" / "tools"
-    here = {"tools/" + p.relative_to(tools).as_posix(): p for p in tools.rglob("*") if p.is_file() and "__pycache__" not in p.parts
-            and p.name not in OS_LITTER and not p.name.startswith("._") and p.suffix not in (".log", ".tmp")}
+    # Names Python cannot import (dot paths, backups, logs) are local litter; a stray .py or .pyc outside __pycache__ is not.
+    here = {"tools/" + r.as_posix(): p for p in tools.rglob("*") for r in [p.relative_to(tools)]
+            if p.is_file() and "__pycache__" not in r.parts and not any(x.startswith(".") for x in r.parts)
+            and p.name not in OS_LITTER and not p.name.endswith("~") and p.suffix not in (".log", ".tmp", ".swp")}
     kit = [n for n in payload.namelist() if not n.endswith("/") and n != "payload_manifest.json"]
     if len(kit) != len(set(kit)):
         problems.append("the payload names a file more than once")
