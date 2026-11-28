@@ -7,7 +7,9 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
+set "FWV="
 set /p FWV=Firmware version shown in the camera's menu (Setup, Version), e.g. 2.00:
+if not defined FWV set "FWV=none"
 ".venv\Scripts\python.exe" -I -B "tools\camera_tests\CT6_memory_read_check\a6700_run.py" check --go --firmware-shown %FWV% %*
 echo.
 echo The results are in windows\camera_private (newest folder). Zip that folder and send it back.
