@@ -261,7 +261,7 @@ def unmount_sony_disks(session):
 
 def print_pnp(session, label):
     rows = pnp_sony_devices()
-    session.log("pnp", label=label, devices=rows)
+    session.log("pnp", label=label, devices=[dict(r, instance_id=mask_instance_id(r["instance_id"])) if r.get("instance_id") else r for r in rows])
     print("Sony USB devices %s shows (%s):" % (OS_NAME, label))
     for r in rows:
         if "error" in r:

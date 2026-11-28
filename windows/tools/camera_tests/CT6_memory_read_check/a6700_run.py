@@ -126,8 +126,8 @@ def write_result(data):
     lines = text.split("\n")
     pick = lambda start: next((ln for ln in lines if ln.startswith(start)), None)
     outcome = ("UNDO INCOMPLETE" if pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE") else "DONE" if pick("DONE: ") else "NOTHING TO DO" if pick("NOTHING TO DO") else
-               "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
-    problems = [ln for ln in lines if ln.startswith("!!")]
+               "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("!! " in ln and "nothing is written" in ln for ln in lines) else "UNKNOWN")
+    problems = [ln for ln in lines if "!! " in ln]
     variant = pick("the stored records are the ")
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % WHICH[1:]),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
@@ -155,7 +155,7 @@ def check_result(data):
     lines = text.split("\n")
     head = lines[0] if lines else ""
     count = lambda pat: sum(1 for ln in lines if re.search(pat, ln))
-    verdict = next((ln for ln in lines if ln.startswith("VERDICT ")), "no verdict line")
+    verdict = next((ln for ln in reversed(lines) if ln.startswith("VERDICT ")), "no verdict line")
     pages = {}
     for ln in lines:
         if ln.startswith("cppage "):
@@ -192,7 +192,7 @@ def check_result(data):
           "coprocessor_sites": sites,
           "libmpr": mp("lm"), "avcam": mp("av"),
           "playback_words": {"stock": pb("STOCK"), "target": pb("TARGET"), "other": count(r"^pb .*  (OTHER|NOT READ)")},
-          "avcam_guards": [ln for ln in lines if ln.startswith("guard ")], "problem_lines": [ln for ln in lines if ln.startswith("!!")],
+          "avcam_guards": [ln for ln in lines if ln.startswith("guard ")], "problem_lines": [ln for ln in lines if "!! " in ln],
           "pages": len(pages)}
     s3["encoder_designs"], s3["encoder_state"] = encoder_state(s3["libmpr"], s3["avcam"], designs)
     s3["stored_records"] = stored_record_states(sites, other)

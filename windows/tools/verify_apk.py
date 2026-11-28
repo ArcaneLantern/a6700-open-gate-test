@@ -3,8 +3,9 @@
   python verify_apk.py [path/to/A6700-OpenGate.apk]
 
   1. the APK's SHA-256 is the one README.md publishes ("APK SHA-256: `...`")
-  2. every kit file the app carries (assets/payload.zip) is byte for byte the file of the same name in windows/tools, and every
-     file in windows/tools is in the app, apart from the two offline checks added after the app was built
+  2. every kit file the app carries (assets/payload.zip) is byte for byte the file of the same name in windows/tools (or, for a
+     file fixed after the app was built, the earlier version named by its hash in OLDER_IN_APK), and every file in
+     windows/tools is in the app, apart from the two offline checks added after the app was built
   3. every kit file the app carries is listed with that hash in its own payload_manifest.json
 
 This proves the APK, README.md and windows/tools agree with each other, not who built the APK. The app's own Python
@@ -24,6 +25,12 @@ ROOT = Path(__file__).resolve().parents[2]
 APK = ROOT / "android" / "A6700-OpenGate.apk"
 NOT_IN_APK = {"tools/selftest_all.py", "tools/verify_apk.py"}
 OS_LITTER = {"Thumbs.db", "desktop.ini"}
+# Fixed in windows/tools after app 0.2 was built: the app must still carry exactly the earlier file, by this hash.
+OLDER_IN_APK = {
+    "tools/camera_tests/CT1_usb_first_contact/ct1_common.py": "1f7b2a6552487ad83f7b49fae551e3d4ef2fe5efc1f79a573967134b86dabcd1",
+    "tools/camera_tests/CT6_memory_read_check/a6700_apply.py": "9b3eded75d35ebbe8a89ef49584e3e91953b08b19ba7c65fb90a24ff5cf42811",
+    "tools/camera_tests/CT6_memory_read_check/a6700_run.py": "40809f190692df08f859fd189b7d1cacd6361120df255527bf6640557b54286a",
+}
 
 
 def sha256(data):
@@ -68,6 +75,11 @@ def check(apk_path, problems):
         body = payload.read(name)
         if name not in here:
             problems.append(f"{name}: no such file in windows/tools")
+        elif name in OLDER_IN_APK:
+            if sha256(body) != OLDER_IN_APK[name]:
+                problems.append(f"{name}: not the earlier version this APK was built with")
+            elif here[name].read_bytes() == body:
+                problems.append(f"{name}: windows/tools holds the APK's copy again; remove it from OLDER_IN_APK")
         elif here[name].read_bytes() != body:
             problems.append(f"{name}: differs from windows/{name}")
         if manifest.get(name) != sha256(body):

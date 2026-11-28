@@ -124,6 +124,16 @@ def sessions():
     return out
 
 
+def read_everything(f):
+    """a6700read_v1 can stop its coprocessor reads at an identity page without counting what it left unread (a6700read.c:374-376),
+    and still say READY: count what it did read."""
+    e = a6700_run.expected()
+    sites = f.get("coprocessor_sites", [])
+    return (f.get("identity_same", 0) + f.get("identity_differs", 0) == len(e["id_files"]) + len(e["id_pages"])
+            and sorted((x["name"], int(x["address"], 16)) for x in sites) == sorted((x["name"], int(x["address"], 16)) for x in e["cp_sites"])
+            and all(x["state"] in ("STOCK", "TARGET", "TARGET32") or x["state"].startswith("OTHER (not counted") for x in sites))
+
+
 def last_check():
     """The newest saved read-only check of this kit that fetched a result: (folder name, ready?) or None. A check that stopped before the
     camera answered says nothing and is skipped. A check made with another kit does not count: its header is not this helper's."""
@@ -132,7 +142,8 @@ def last_check():
         f = (res.get("ct6", {}).get("result") or {}).get("s3")
         if res.get("which") in ("check", "dump") and f:       # a dump makes every check the check makes, and gives the same verdict
             current = any(v in f.get("header", "") for v in a6700_run.READ_LABELS) and "ILCE-6700 2.00" in f.get("header", "")
-            return folder.name, current and bool(f.get("ready")) and not f.get("identity_differs"), f
+            whole = bool(res["ct6"]["result"].get("complete"))
+            return folder.name, current and whole and bool(f.get("ready")) and not f.get("identity_differs") and read_everything(f), f
     return None
 
 
@@ -237,13 +248,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="show the steps and what each would send; nothing is sent")
     ap.add_argument("--no-screen", action="store_true", help="with an apply or putback: without the screen step")
     ap.add_argument("--no-movie-session", action="store_true", help="leave out the closing read-only session in movie mode")
-    ap.add_argument("--no-meta", action="store_true", help="with apply or apply50: the encoder step without the MP4 header sizes (N19); the headers keep saying 3840x2160")
+    ap.add_argument("--no-meta", action="store_true", help="with apply or apply32: the encoder step without the MP4 header sizes (N19); the headers keep saying 3840x2160")
     a = ap.parse_args()
     steps = STEPS[a.what]
     if a.no_screen and a.what not in APPLY_SETS + PUTBACK_SETS:
         raise SystemExit("--no-screen goes with apply, apply32, applyfull, apply50, apply57 or their putbacks. Nothing was sent.")
-    if a.no_meta and a.what not in ("apply", "apply32", "apply50"):
-        raise SystemExit("--no-meta goes with apply, apply32 or apply50 (the put back L20 puts back either encoder step). Nothing was sent.")
+    if a.no_meta and a.what not in ("apply", "apply32"):
+        raise SystemExit("--no-meta goes with apply or apply32 (the put back L20 puts back either encoder step); apply50's encoder step always writes "
+                         "3840x2560 headers. Nothing was sent.")
     if a.no_meta:
         steps = tuple("N19" if k == "L19" else k for k in steps)
     if not a.no_screen:
@@ -275,7 +287,7 @@ def main():
     chk = last_check()
     if applying and (chk is None or not chk[1]):
         raise SystemExit("The newest saved read-only check of this kit %s. Run check_readonly first and get VERDICT READY. Nothing was sent."
-                         % ("does not exist" if chk is None else "(%s) does not say READY" % chk[0]))
+                         % ("does not exist" if chk is None else "(%s) does not say READY, or did not read every identity page and coprocessor site" % chk[0]))
     say()
     say("This WRITES into the running camera's memory (not its firmware, not its settings).")
     say("NOT YET RUN ON AN A6700 by this project. The kit carries a contributor's port, whose author reports that it works on an A6700 2.00;")

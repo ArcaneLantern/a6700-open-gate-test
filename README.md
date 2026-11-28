@@ -92,9 +92,11 @@ Each live run asks for your Mac password: macOS keeps its own driver on the came
 
 ## Android (app 0.2, not run with a camera)
 
-`android/A6700-OpenGate.apk` runs this kit from a phone connected to the camera by USB-C. It carries the files in `windows/tools` (all but the two offline checks, `selftest_all.py` and `verify_apk.py`) and runs them unchanged; only the USB access, the dialogs and the folder for the results are the phone's.
+`android/A6700-OpenGate.apk` runs this kit from a phone connected to the camera by USB-C. It carries the files in `windows/tools` (all but the two offline checks, `selftest_all.py` and `verify_apk.py`, and with earlier copies of the three files named below) and runs them unchanged; only the USB access, the dialogs and the folder for the results are the phone's.
 
-APK SHA-256: `1d7b627f21cf8933088536dec722194294eed46b725a80e5089fe1ef13b83a79`. `python windows/tools/verify_apk.py` checks this hash and that each kit file inside the app is byte for byte the one in `windows/tools` (`selftest` runs it too). The app's own Python and Java parts ship compiled, without source here; that check cannot cover them.
+APK SHA-256: `1d7b627f21cf8933088536dec722194294eed46b725a80e5089fe1ef13b83a79`. `python windows/tools/verify_apk.py` checks this hash and that each kit file inside the app is byte for byte the one in `windows/tools`, or, for the three files below, the exact earlier copy (`selftest` runs it too). The app's own Python and Java parts ship compiled, without source here; that check cannot cover them.
+
+App 0.2 was built before four fixes in `windows/tools` (`a6700_apply.py`, `a6700_run.py`, `ct1_common.py`): the READY gate now also refuses a check that did not read every identity page and coprocessor site (the helper can still print VERDICT READY then), `apply50 --no-meta` is refused, a cut-off write result reads UNKNOWN instead of NOTHING WRITTEN, and the saved log masks device serial numbers. The app runs the earlier copies (the APK check pins them by hash) until it is rebuilt: on the phone, do not trust a READY check whose log shows `transfer failed`.
 
 1. **If the contributor's app is installed, uninstall it first**: it has the same application id and Android will not install ours over it.
 2. Install the APK (allow installing from unknown sources). Set the camera as for the PC, and also **USB Power Supply: Off**.
