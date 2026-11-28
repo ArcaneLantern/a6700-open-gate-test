@@ -134,6 +134,9 @@ contributed one is offered unchanged (`open_gate_contributed_apply`, and with th
 - The 50p timing; the 5.76K buffers; long recordings, heat, rolling shutter (the sensor reads 16% more rows per frame).
 - In-camera playback with the three steps applied.
 - The rear panel's and the viewfinder's type bytes. If the rear panel reports 4:3, the screen step's fit word is not read.
-- Whether the power switch removes the patch.
 - Which menu setting picks which drive mode (the labels above come from the timing tables and the contributor's report).
 - The contributor's reports themselves: no logs or clips were seen.
+
+## Seen on an A6700 2.00
+
+- The power switch does not remove the patch cleanly (one run, PAL, `open_gate_apply` only). After switching off and on, a read-only check showed every coprocessor site reading stock (raw write buffer, sensor cells, picture and stored records, output size, screen words) while L19's 6 libmpr spans and 101 av-cam spans still held its bytes. Clips recorded in that state are 3840 x 2560 with the 16:9 picture between black bands of exactly 200 rows. A battery pull returned everything to stock (89 coprocessor sites stock and the 6 filled at run time, 13 of 13 libmpr spans, 621 of 621 av-cam spans).
