@@ -79,19 +79,22 @@ Nothing in this kit writes to the camera's firmware or to its settings. Like eve
 
 ## macOS, once (not run with an A6700)
 
-The macOS kit is the A7 IV kit's macOS port, carried over unchanged apart from the launcher names. It runs the same scripts as Windows (`windows/tools`).
+The macOS kit is the A7 IV kit's macOS port, carried over with new launcher names; its `run.sh` keeps the Mac awake during a live run and `setup.command` clears the download flag of the kit's own launchers. It runs the same scripts as Windows (`windows/tools`).
 
-1. Python 3.9 or later: the one macOS offers with the Xcode Command Line Tools (`xcode-select --install` in Terminal) works.
+1. Python 3.9 or later: the one macOS offers with the Xcode Command Line Tools (`xcode-select --install` in Terminal) works (setup and selftest checked with its Python 3.9.6 and pip 21.2.4).
 2. Double-click `macos/setup.command`. No Homebrew and no driver are needed. The packages are checked by SHA-256 as on Windows. Then double-click `macos/selftest.command` (no password asked): it must end in **ALL PASSED**.
 3. Each Windows launcher has a macOS twin with the same name (`.command` for `.cmd`).
 
-Each live run asks for your Mac password: macOS keeps its own driver on the camera's USB connection, and only an administrator can hand the camera over to the script. If macOS refuses to open a .command file, open System Settings > Privacy & Security and click "Open Anyway". The password runs `macos/.venv`'s Python and the scripts in `windows/tools` as administrator. Any program running as your user can change those files, and so gain administrator rights at your next live run: do live runs only on a Mac you trust, right after a fresh `setup.command`.
+Each live run asks for your Mac password: macOS keeps its own driver on the camera's USB connection, and only an administrator can hand the camera over to the script. If macOS refuses to open `setup.command`, open System Settings > Privacy & Security and click "Open Anyway"; setup then clears the download flag of the kit's other launchers, so they open without asking again. The password runs `macos/.venv`'s Python and the scripts in `windows/tools` as administrator. Any program running as your user can change those files, and so gain administrator rights at your next live run: do live runs only on a Mac you trust, right after a fresh `setup.command`.
+
+- **Apple silicon laptops** may ask "Allow accessory to connect?" when the camera connects, possibly once in Mass Storage and once in service mode (not yet seen with an A6700). Click **Allow**. A prompt left unanswered looks like a camera that never shows up.
+- A live run keeps the Mac and its screen awake (`caffeinate`) until it ends, so the screen does not lock while a prompt waits. Keep the lid open and the Mac on power.
 
 ## Android (app 0.2, not run with a camera)
 
-`android/A6700-OpenGate.apk` runs this kit from a phone connected to the camera by USB-C. It carries exactly the files in `windows/tools` and runs them unchanged; only the USB access, the dialogs and the folder for the results are the phone's.
+`android/A6700-OpenGate.apk` runs this kit from a phone connected to the camera by USB-C. It carries the files in `windows/tools` (all but the two offline checks, `selftest_all.py` and `verify_apk.py`) and runs them unchanged; only the USB access, the dialogs and the folder for the results are the phone's.
 
-APK SHA-256: `1d7b627f21cf8933088536dec722194294eed46b725a80e5089fe1ef13b83a79`. `python windows/tools/verify_apk.py` checks this hash and that each of the 124 kit files inside the app is byte for byte the one in `windows/tools` (`selftest` runs it too). The app's own Python and Java parts ship compiled, without source here; that check cannot cover them.
+APK SHA-256: `1d7b627f21cf8933088536dec722194294eed46b725a80e5089fe1ef13b83a79`. `python windows/tools/verify_apk.py` checks this hash and that each kit file inside the app is byte for byte the one in `windows/tools` (`selftest` runs it too). The app's own Python and Java parts ship compiled, without source here; that check cannot cover them.
 
 1. **If the contributor's app is installed, uninstall it first**: it has the same application id and Android will not install ours over it.
 2. Install the APK (allow installing from unknown sources). Set the camera as for the PC, and also **USB Power Supply: Off**.
