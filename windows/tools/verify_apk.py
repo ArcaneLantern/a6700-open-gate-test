@@ -25,10 +25,10 @@ ROOT = Path(__file__).resolve().parents[2]
 APK = ROOT / "android" / "A6700-OpenGate.apk"
 NOT_IN_APK = {"tools/selftest_all.py", "tools/verify_apk.py"}
 OS_LITTER = {"Thumbs.db", "desktop.ini"}
-# Fixed in windows/tools after app 0.2 was built: the app must still carry exactly the earlier file, by this hash.
+# Fixed in windows/tools after app 0.3 was built: the app must still carry exactly the earlier file, by this hash.
 OLDER_IN_APK = {
     "tools/camera_tests/CT1_usb_first_contact/ct1_common.py": "1f7b2a6552487ad83f7b49fae551e3d4ef2fe5efc1f79a573967134b86dabcd1",
-    "tools/camera_tests/CT6_memory_read_check/a6700_apply.py": "9b3eded75d35ebbe8a89ef49584e3e91953b08b19ba7c65fb90a24ff5cf42811",
+    "tools/camera_tests/CT6_memory_read_check/a6700_apply.py": "3c167cb9008c5e0428f9a4cf62e61f05009a8b32de7a0a98debb51eb6c287906",
     "tools/camera_tests/CT6_memory_read_check/a6700_run.py": "40809f190692df08f859fd189b7d1cacd6361120df255527bf6640557b54286a",
 }
 

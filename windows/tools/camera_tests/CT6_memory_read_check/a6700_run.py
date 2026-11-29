@@ -421,7 +421,12 @@ def run_helper(data):
     try:
         import emu_a6700
     except Exception:
-        text = "a6700read a6700read_v1 %s for ILCE-6700 2.00; read-only\n== file /proc/version\nLinux (simulated)\n\n== end 18 bytes\n== summary\nVERDICT READY (canned)\n== done\n" % WHICH
+        e = expected()
+        text = ("a6700read a6700read_v1 %s for ILCE-6700 2.00; read-only\n" % WHICH
+                + "".join("file %s  bytes 1 sha256 %s  SAME as the 2.00 update\n" % kv for kv in e["id_files"].items())
+                + "".join("page %s sha256 %s  SAME as the 2.00 update\n" % kv for kv in e["id_pages"].items())
+                + "".join("site %s 0x%08x len %d bytes 00  STOCK\n" % (x["name"], int(x["address"], 16), x["length"]) for x in e["cp_sites"])
+                + "== summary\nVERDICT READY (canned)\n== done\n")
         return text.encode(), "canned"
     r, text = emu_a6700.run(bytes(data))
     if r.bad:

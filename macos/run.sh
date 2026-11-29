@@ -25,7 +25,7 @@ echo "macOS asks for your password: taking the camera over from its own USB driv
 # The sessions are saved as root; the same root shell gives them back to you afterwards, so a run longer than
 # sudo's 5-minute grace period doesn't ask for the password a second time. `trap : INT` keeps that shell alive
 # through Ctrl+C (the child still stops), so the sessions are given back then too.
-# A live run spans several USB sessions with replugs in between: the Mac must not sleep in the middle of one.
+# A live run takes minutes, and several USB sessions with --replug: the Mac must not sleep in the middle of one.
 /usr/bin/caffeinate -dis sudo /bin/bash -c 'trap : INT; private=$1; shift; "$@"; status=$?
   [ -d "$private" ] && chown -R "$SUDO_UID:$SUDO_GID" "$private"; exit $status' run "$PRIVATE" "$PY" -I -B "$SCRIPT" "$@"
 close $?

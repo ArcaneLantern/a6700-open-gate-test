@@ -49,8 +49,8 @@ def tampered_apk_refused(target, expect):
 
 
 def ready_gate_refuses_unread_sites():
-    """A check whose coprocessor reads stopped at an identity page says VERDICT READY (a6700read.c:374-376); the apply gate must not
-    accept it. The helper's text goes through the runner's own parser, as a real result does."""
+    """A check whose coprocessor reads stopped at an identity page says VERDICT READY (a6700read.c:374-376); neither the saved-check
+    gate (--replug) nor the one-session gate may accept it. The helper's text goes through the runner's own parser, as a real result does."""
     run, e = a6700_apply.a6700_run, a6700_apply.a6700_run.expected()
     head = "a6700read a6700read_v1 check for ILCE-6700 2.00; read-only\n" + "".join(
         "file %s  bytes 1 sha256 %s  SAME as the 2.00 update\n" % (n, h) for n, h in e["id_files"].items())
@@ -66,10 +66,10 @@ def ready_gate_refuses_unread_sites():
         for text in (stopped + tail, cut_off, head + pages + sites + tail):
             man = {"results": {"which": "check", "ct6": {"result": run.check_result(text.encode())}}}
             a6700_apply.sessions = lambda m=man: [(Path("CT6_test"), m)]
-            verdicts.append(a6700_apply.last_check()[1])
+            verdicts.append((a6700_apply.last_check()[1], a6700_apply.check_ready(man["results"]["ct6"]["result"])[0]))
     finally:
         run.WHICH, a6700_apply.sessions = saved_which, saved_sessions
-    return verdicts == [False, False, True]
+    return verdicts == [(False, False), (False, False), (True, True)]
 
 
 def no_meta_refused_for_apply50():
