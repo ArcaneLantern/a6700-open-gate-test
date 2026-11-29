@@ -1,0 +1,197 @@
+{
+ "format": 1,
+ "kit": "A6700",
+ "title": "A6700 open gate",
+ "subtitle": "Firmware 2.00 · memory only: a cold boot (battery out for 10 seconds) returns the camera to stock",
+ "apply": "windows/tools/camera_tests/CT6_memory_read_check/a6700_apply.py",
+ "sessions": "windows/camera_private",
+ "python": {
+  "windows": "windows/.venv/Scripts/python.exe",
+  "macos": "macos/.venv/bin/python"
+ },
+ "systems": [
+  "windows",
+  "macos"
+ ],
+ "choices": [],
+ "boxes": [
+  {
+   "name": "Replug between steps",
+   "args": [
+    "--replug"
+   ],
+   "default": false,
+   "text": "The old way: each step in its own USB connection, with an unplug and replug of the cable in between (the newest saved read-only check must say READY first). Off: the read-only check and every step in ONE connection."
+  },
+  {
+   "name": "Movie check after apply",
+   "args": [
+    "--movie-check"
+   ],
+   "default": false,
+   "text": "After an apply: one more read-only session on MOVIE (unplug, set the dial to Movie, plug in again): the sensor's window and the rear panel's type, for the report. The two diagnostics always end with it. Nothing is written in it."
+  }
+ ],
+ "extra": [
+  "--no-screen",
+  "--no-meta"
+ ],
+ "modes": [
+  {
+   "name": "Self-test",
+   "args": [
+    "--selftest"
+   ]
+  },
+  {
+   "name": "Dry run",
+   "args": [
+    "--dry-run"
+   ]
+  }
+ ],
+ "before": [
+  "Cold boot the camera (battery out for 10 seconds), then switch it on with the Still/Movie/S&Q dial on the still position.",
+  "USB Connection Mode: Mass Storage. Keep the camera switched on from the first step to the last.",
+  "Afterwards unplug the cable and set the dial to Movie. Do not play clips back on the camera unless the playback fix is applied."
+ ],
+ "actions": [
+  {
+   "name": "Test1 sensor window",
+   "args": [
+    "test1",
+    "--movie-check"
+   ],
+   "text": "DIAGNOSTIC 1, NOT A STATE TO SHOOT WITH (for open gate itself run open_gate_apply): raw write buffer and sensor side only (L13 + L5), then one read-only session. It shows whether the sensor takes the taller window. Expected: a steady picture and 3840x2160 clips holding the 3:2 window squeezed. A tester's A6700 gave this result on 2026-11-27."
+  },
+  {
+   "name": "Test2 output size",
+   "args": [
+    "test2",
+    "--movie-check"
+   ],
+   "text": "DIAGNOSTIC 2, NOT A STATE TO SHOOT WITH AND NOT MEANT TO RECORD (for open gate itself run open_gate_apply): diagnostic 1 plus the output size 3840x2560 (L13 + L5 + L16), WITHOUT the encoder step, then one read-only session. Expected, and the correct result: a steady picture, and a recording that STOPS BY ITSELF AFTER ABOUT A SECOND (the encoder is still set for 2,160 rows). A tester's A6700 gave this result on 2026-11-27."
+  },
+  {
+   "name": "Open gate apply",
+   "args": [
+    "apply"
+   ],
+   "text": "apply the open-gate state: a 3840x2560 file of the 5952x3876 sensor window in XAVC HS 4K and XAVC S 4K (24p, 25p on PAL), MP4 headers at 3840x2560, and the rear screen at 3:2 (five steps after the read-only check, all in ONE USB session). NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+  },
+  {
+   "name": "Open gate apply no screen",
+   "args": [
+    "apply",
+    "--no-screen"
+   ],
+   "text": "apply only the four open-gate steps (raw write buffer, sensor, output size, encoder), without the screen step."
+  },
+  {
+   "name": "Open gate apply no meta",
+   "args": [
+    "apply",
+    "--no-meta"
+   ],
+   "text": "apply the open-gate state with the encoder step without the MP4 header sizes: the files' MP4 headers keep saying 3840x2160."
+  },
+  {
+   "name": "Open gate putback",
+   "args": [
+    "putback"
+   ],
+   "text": "put all five steps back to stock."
+  },
+  {
+   "name": "Screen putback",
+   "args": [
+    "screen-putback"
+   ],
+   "text": "put back only the screen step."
+  },
+  {
+   "name": "Open gate 3x2 test",
+   "args": [
+    "apply32"
+   ],
+   "text": "A TEST OF OUR OWN: open_gate_apply with the exact 3:2 sensor window (5952x3968 from row 94) in the place of the contributed one (5952x3876), whose picture is 2.4 percent too tall. Nobody has run this window on an A6700. Cannot be mixed with the other applies. NOT YET RUN ON AN A6700 by this project."
+  },
+  {
+   "name": "Open gate 3x2 putback",
+   "args": [
+    "putback32"
+   ],
+   "text": "put back the state that open_gate_3x2_test applied."
+  },
+  {
+   "name": "Xavc si apply",
+   "args": [
+    "si"
+   ],
+   "text": "OPTIONAL, after open_gate_apply: XAVC S-I 4K at 24p (25p on PAL), one more encoder step. NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+  },
+  {
+   "name": "Xavc si putback",
+   "args": [
+    "si-putback"
+   ],
+   "text": "put back the XAVC S-I 4K step (run it before open_gate_putback)."
+  },
+  {
+   "name": "Open gate contributed apply",
+   "args": [
+    "applyfull"
+   ],
+   "text": "the 4K state as the contributor's kit applies it (NTSC or PAL): open gate at 24p / 25p in XAVC HS, S and S-I, with the contributed encoder design in the place of ours. Cannot be mixed with open_gate_apply. NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+  },
+  {
+   "name": "Open gate contributed putback",
+   "args": [
+    "putbackfull"
+   ],
+   "text": "put back the state that open_gate_contributed_apply applied."
+  },
+  {
+   "name": "Open gate 50p apply",
+   "args": [
+    "apply50"
+   ],
+   "text": "PAL ONLY, the state the contributor's kit applies on a PAL camera: open gate at 25p and 50p in XAVC HS, S and S-I (the 50p drive mode reads 5612x3732; the contributed encoder design in the place of ours). Cannot be mixed with open_gate_apply. NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+  },
+  {
+   "name": "Open gate 50p putback",
+   "args": [
+    "putback50"
+   ],
+   "text": "put back the state that open_gate_50p_apply applied."
+  },
+  {
+   "name": "Open gate 57k apply",
+   "args": [
+    "apply57"
+   ],
+   "text": "the 5.76K state: 5760x3840 files at 24p (25p on PAL), 260 Mbps. Cannot be mixed with open_gate_apply; 5.76K clips do not play in the camera. NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+  },
+  {
+   "name": "Open gate 57k putback",
+   "args": [
+    "putback57"
+   ],
+   "text": "put back the 5.76K state."
+  },
+  {
+   "name": "Playback fix apply",
+   "args": [
+    "playback"
+   ],
+   "text": "OPTIONAL, after open_gate_apply, open_gate_contributed_apply or open_gate_50p_apply: in-camera playback of 3840x2560 clips (three steps that change 7 instructions and 1 table word of av-cam.bin in memory, each refusing unless the caches can be made to fetch them, and one instruction of libmpr.so). NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+  },
+  {
+   "name": "Playback fix putback",
+   "args": [
+    "playback-putback"
+   ],
+   "text": "put back the four playback steps."
+  }
+ ]
+}
