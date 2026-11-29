@@ -16,7 +16,7 @@
 | | Contributed kit | This kit |
 |---|---|---|
 | Which camera it runs on | any Sony camera in Mass Storage mode; the firmware version is typed in | only after a read-only check found the 2.00 software (hashes of three libraries and four code pages) |
-| USB sessions | all steps in one | one per step, with an unplug and replug between |
+| USB sessions | all steps in one | all steps in one since 2026-11-29, after the read-only check (`--replug`: one per step, with an unplug and replug between) |
 | Result file | on the camera's service flash partition | on the camera's RAM disk |
 | Screen step | 5 words, no guard | the same 5 words, 10 guards |
 | Sensor step on NTSC | writes the mode record of 24p only; the 30p modes keep stock records over changed tables | writes the records of all five modes that share the tables |
@@ -53,6 +53,14 @@ Nothing in this kit writes to the camera's firmware or to its settings. Like eve
 
 **Kits cannot be mixed up.** The FX30, FX3, FX2 and ZV-E1 kits' check libraries say NOT READY on an A6700, and their write steps write nothing on one. This kit's check says NOT READY on an FX30, ZV-E1 or A7 IV. Every write step writes nothing unless each byte it changes holds exactly the A6700 2.00 stock value. All of this was checked in emulation. If a cut-off run of the contributor's kit left one of its programs on the camera, a run of this kit removes it first (it knows the 17 files by their hashes).
 
+## One USB connection, and the desktop window (2026-11-29, not run on an A6700 yet)
+
+- **One connection for the whole run.** Every write launcher now sends all its steps in **one** USB connection: plug in once and leave the cable in until the script says it is finished. The script starts with this kit's read-only check (the same program `check_readonly` runs) in that connection and writes nothing unless it says VERDICT READY, so a separate `check_readonly` run first is no longer needed. Each step is still the same pinned program, checked the same way, and the run stops at the first step that does not end in DONE or NOTHING TO DO. This way of running has worked on an A7 IV and an FX2; **it has not run on an A6700 yet**. If a run stops at its second step saying the camera may not take a second program in one session, cold boot and run it again with `--replug` added (the old way: one connection per step, with an unplug and replug between, after a saved READY check).
+- **The closing read-only session is now optional**: add `--movie-check` (or tick the box in the window or the app) to have it after an apply. Without it the script says what to do instead.
+- **The two diagnostics still end with the closing dump on MOVIE** (their launchers pass `--movie-check`): it is what they are for.
+- **The desktop window**: `windows/open_gate_window.cmd`, `macos/open_gate_window.command` open a window with every write launcher as a button, the boxes *Replug between steps* and *Movie check after apply*, the extra options, Self-test and Dry run. It runs the same script as the launchers and asks its questions in dialogs; on macOS it asks for your password once per run. It needs a Python with Tk (python.org's installer has it). Not run with a camera yet; more in `desktop/README.md`.
+- **Android app 0.3**: the same one connection; a *Replug between steps* box and a *Movie dump after apply* box.
+
 ## Before you start
 
 1. The camera's menu must show **Ver. 2.00** (MENU > Setup > Setup Option > Version). On any other version, stop and tell us the version.
@@ -83,9 +91,9 @@ Each live run asks for your Mac password: macOS keeps its own driver on the came
 
 1. **If the contributor's app is installed, uninstall it first**: it has the same application id and Android will not install ours over it.
 2. Install the APK (allow installing from unknown sources). Set the camera as for the PC, and also **USB Power Supply: Off**.
-3. **1. Read-only check** first: an apply starts only after a check on this phone said READY. The buttons mirror the launchers above.
+3. An apply starts with the read-only check in the same connection (app 0.3): nothing is written unless it says READY. **Read-only check** on its own still works. The buttons mirror the launchers above.
 4. When Android asks to open *A6700 Open Gate* for the camera, tick **Always** and press OK. It comes up twice: once in Mass Storage, once in service mode.
-5. When the log says **unplug and plug in again**, do that with the phone cable. Never switch the camera off.
+5. Leave the cable in until the log says the run is finished (with *Replug between steps* ticked: when the log says **unplug and plug in again**, do that with the phone cable). Never switch the camera off.
 6. Afterwards, **Export logs** writes a zip to `Download/A6700-OpenGate/` on the phone: send that zip back.
 
 **Self-test** and **Dry run** need no camera and send nothing.
@@ -93,7 +101,7 @@ Each live run asks for your Mac password: macOS keeps its own driver on the came
 ## A suggested order for the first tester
 
 1. `check_readonly.cmd` on STILL. It must say **VERDICT READY**. Then `dump_info.cmd`, also on STILL. Send both folders if anything is not READY, and stop.
-2. Cold boot on STILL, `open_gate_apply.cmd`. This is open gate itself: all five steps, with our own encoder design. It ends with a dump taken on MOVIE: follow what the script says.
+2. Cold boot on STILL, `open_gate_apply.cmd`. This is open gate itself: all five steps, with our own encoder design. All in one USB connection after the read-only check; with `--movie-check` (or the box) it ends with a dump taken on MOVIE: follow what the script says.
 3. If you like, cold boot on STILL and try `open_gate_contributed_apply.cmd` (on a PAL camera `open_gate_50p_apply.cmd`): the state closest to what the port's author reports working.
 4. Cold boot on STILL, `open_gate_3x2_test.cmd`: our exact 3:2 window. Do this one only after step 2 gave good clips, so that a fault can be put down to the window alone.
 5. Later, if you like: `playback_fix_apply.cmd` after a 4K apply, and the 5.76K state.
