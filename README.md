@@ -87,6 +87,8 @@ Each live run asks for your Mac password: macOS keeps its own driver on the came
 
 ## Android (app 0.2, not run with a camera)
 
+**App 0.4 (2026-11-29): new screen.** It scrolls at any text size, with *Setup* and *Log* tabs; *Self-test*, *Dry run*, *USB devices* and *Export logs* are under *Tools*; a run shows its last line, whether the camera is on USB and then the result in a bar at the bottom, and *Share zip* sends the exported logs from the phone. The buttons run the same steps as before.
+
 `android/A6700-OpenGate.apk` runs this kit from a phone connected to the camera by USB-C. It carries exactly the files in `windows/tools` and runs them unchanged; only the USB access, the dialogs and the folder for the results are the phone's.
 
 1. **If the contributor's app is installed, uninstall it first**: it has the same application id and Android will not install ours over it.
