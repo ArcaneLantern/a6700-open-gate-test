@@ -129,7 +129,7 @@ Between tests: battery out for 10 seconds, switch on with the dial on STILL.
 - **30p, 60p, 100p, 120p, S&Q, HD formats and Proxy Recording are not set up.** 30p reads the taller window too, but the encoder is not set for it: do not record it.
 - **Do not open playback** unless the playback steps are applied, and never in the 5.76K state (its author reports a freeze that needs the battery out). If a clip says "Unable to display", do not try again; check the clips on a computer.
 - With the screen step every 16:9 picture is shown stretched to 3:2 on the rear screen, so other movie formats look wrong there. The viewfinder is not changed and shows the picture squeezed.
-- **Keep the camera switched on** from the first step to the last. Whether the power switch alone removes the patch on the A6700 is not known (on the A7 IV it does not, on the A7S III it does).
+- **Keep the camera switched on** from the first step to the last, and **return to stock with the battery, not the power switch.** In one test on a PAL A6700 2.00 after `open_gate_apply`, switching off and on left a mixed state: the coprocessor's sites (raw write buffer, sensor window, output size, screen) read stock afterwards, while the main processor's encoder step (L19) was still applied. The camera recorded in that state without a warning, but the clips are 3840 × 2560 files holding the 16:9 picture between two black bands of 200 rows. If the camera was switched off while a state was applied, take the battery out for 10 seconds before recording again. Re-applying in that mixed state was not tried, and the other states (contributed, 50p, 5.76K, 3:2 test) were not tested this way.
 - **If the camera stops or restarts, do not pull the battery first.** Set STILL, plug in USB, run `dump_info.cmd`, then pull the battery. The dump holds the camera's own crash record.
 
 ## The exact 3:2 test (`open_gate_3x2_test`)
@@ -158,7 +158,6 @@ Battery out for 10 seconds. Or run the matching put-back launcher.
 - What the rear screen showed on MOVIE (a photo of it helps), and whether the focus and tracking frames sat on the subject.
 - A clip's properties: `mediainfo --Inform="Video;%Width% x %Height%, %FrameRate% fps, %Format%" clip.MP4` (MediaInfo, not ffprobe, for the header sizes), and whether it opens at 3:2 in your editor.
 - A still photo of the same scene from the same position, so the field of view can be compared.
-- Whether the patch was still there after switching the camera off and on with the power switch (run `check_readonly.cmd` afterwards and send it).
 - The settings you used: NTSC or PAL, file format, frame rate, SteadyShot, lens.
 
 ## If something stops
