@@ -1,0 +1,1185 @@
+{
+ "test": "CT6",
+ "stage": "a6700_one_session_3steps",
+ "started_utc": "20261204T180411Z",
+ "status": "completed",
+ "error": null,
+ "pmca_commit": "a82f5baaa8e9c3d9f28f94699e860fb2e48cc8e0",
+ "predictions_sha256": "2adfd2030801396a2ffe77986aaf41fb63f47f5ae4f21947c50d7a008f48a834",
+ "python": "3.12.2",
+ "files": {
+  "check_readcheck_result.txt": {
+   "bytes": 125746,
+   "sha256": "65b53fb409a045feb9f906da78032c7e7cd86c0323f45017d281f99cecc0c6cd"
+  },
+  "check_a6700_report.txt": {
+   "bytes": 10050,
+   "sha256": "2f4c503f25976785f5b02212db579448ee4fb2d90f73585b7b90a4c34208fe2b"
+  },
+  "L13_readcheck_result.txt": {
+   "bytes": 90817,
+   "sha256": "e6499f97ce1f1382bb8688dbd377f74197cd035b245680184f791f027a424922"
+  },
+  "L13_a6700_report.txt": {
+   "bytes": 426,
+   "sha256": "94e4bc296261789d009455b2810c4d1b9ec127c193371b9edc76bcbba9508ade"
+  },
+  "L5_readcheck_result.txt": {
+   "bytes": 95692,
+   "sha256": "6cb449574e9c9ed347a871a6dce78d3fc7d06222fd17b0b58287c5a8507b2842"
+  },
+  "L5_a6700_report.txt": {
+   "bytes": 598,
+   "sha256": "1470682099c6a68ad47382d480523742a2b2c1a6fca9cb11ecb9b2038e3d404b"
+  }
+ },
+ "results": {
+  "firmware_shown_on_camera": "2.00",
+  "plan": [
+   "check",
+   "L13",
+   "L5"
+  ],
+  "libraries": {
+   "check": "53448534c8c1ce5b2a653896fa5559fbf9dc249500ef23121e9527026eccef69",
+   "L13": "5bc0dfa7c0a9d27b72f18ab85f26edfb3ae5687eb46e6a86709119eae34500a0",
+   "L5": "5e9fddbba754c1f0c30f2903eb34c8827d895247da090a6f89f82a330709ae46"
+  },
+  "which": "L5",
+  "model": "ILCE-6700",
+  "what": "test1",
+  "pc": {
+   "platform": "Windows-11-10.0.26300-SP0",
+   "python": "3.12.2"
+  },
+  "libusb_backend": "usb.backend.libusb0",
+  "msc_usb_id": "054c:0e76",
+  "msc_inquiry": {
+   "manufacturer": "Sony",
+   "model": "DSC"
+  },
+  "auth_msc": {
+   "answers": [
+    8,
+    4,
+    8,
+    4,
+    8,
+    4,
+    6
+   ],
+   "rounds_passed": 3,
+   "closed": true,
+   "variant": "sha256"
+  },
+  "service_interface_class": 255,
+  "service_usb_id": "054c:0336",
+  "one_session": {
+   "plan": [
+    "check",
+    "L13",
+    "L5"
+   ],
+   "steps": [
+    {
+     "step": "check",
+     "what": "the read-only check: identity and every site stock or target; nothing written",
+     "sha256": "53448534c8c1ce5b2a653896fa5559fbf9dc249500ef23121e9527026eccef69",
+     "ok": true,
+     "text": "VERDICT READY (every identity check same, every site stock or a target of this kit)",
+     "ct6": {
+      "library_bytes": 57288,
+      "library_sha256": "53448534c8c1ce5b2a653896fa5559fbf9dc249500ef23121e9527026eccef69",
+      "library_sent": true,
+      "clear_status": 0,
+      "write_status": 0,
+      "remove_status": 0,
+      "library_on_camera_after": false,
+      "result_found": true,
+      "result": {
+       "bytes": 125746,
+       "sha256": "65b53fb409a045feb9f906da78032c7e7cd86c0323f45017d281f99cecc0c6cd",
+       "header_ok": true,
+       "euid": "not read",
+       "sections": [
+        "== file /proc/version",
+        "== end 161 bytes",
+        "== file /proc/cmdline",
+        "== end 1724 bytes",
+        "== file /proc/iomem",
+        "== end 1130 bytes",
+        "== file /proc/mounts",
+        "== end 2702 bytes",
+        "== file /proc/modules",
+        "== end 2897 bytes",
+        "== file /proc/meminfo",
+        "== end 1081 bytes",
+        "== file /proc/self/status",
+        "== end 931 bytes",
+        "== file /proc/self/maps",
+        "== end 78932 bytes",
+        "== identity: files of this process",
+        "== coprocessor memory, read-only",
+        "== identity: coprocessor code pages",
+        "== coprocessor sites",
+        "== main-processor sites: libmpr.so in this process",
+        "== main-processor sites: av-cam.bin in kernel memory",
+        "== playback words of av-cam.bin (optional steps; not counted)",
+        "== summary",
+        "== done"
+       ],
+       "problems": 0,
+       "complete": true,
+       "s3": {
+        "header": "a6700read a6700read_v1 check for ILCE-6700 2.00; read-only",
+        "verdict": "VERDICT READY (every identity check same, every site stock or a target of this kit)",
+        "ready": true,
+        "identity_same": 7,
+        "identity_differs": 0,
+        "coprocessor_sites": [
+         {
+          "name": "record_left",
+          "address": "0xd3885c",
+          "length": 3000,
+          "shown": "sha256:9c6992e902e00eab",
+          "state": "STOCK"
+         },
+         {
+          "name": "record_right",
+          "address": "0xd39414",
+          "length": 3000,
+          "shown": "sha256:f0b18f90c47dd895",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell00",
+          "address": "0xd773b2",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell01",
+          "address": "0xd773ca",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell02",
+          "address": "0xd773d6",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell03",
+          "address": "0xd773e2",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell04",
+          "address": "0xd773ee",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell05",
+          "address": "0xdc7c06",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell06",
+          "address": "0xdc7c12",
+          "length": 2,
+          "shown": "0900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell07",
+          "address": "0xdc7c2e",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell08",
+          "address": "0xdc7c3a",
+          "length": 2,
+          "shown": "0900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell09",
+          "address": "0xdc7c42",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell10",
+          "address": "0xdc7c4e",
+          "length": 2,
+          "shown": "0900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell11",
+          "address": "0xdc7c56",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell12",
+          "address": "0xdc7c62",
+          "length": 2,
+          "shown": "0900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell13",
+          "address": "0xdc7c6a",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell14",
+          "address": "0xdc7c76",
+          "length": 2,
+          "shown": "0900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell15",
+          "address": "0xeb4d28",
+          "length": 2,
+          "shown": "140d",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell16",
+          "address": "0xeb4d74",
+          "length": 2,
+          "shown": "140d",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell17",
+          "address": "0xeb4d9a",
+          "length": 2,
+          "shown": "140d",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell18",
+          "address": "0xeb4dc0",
+          "length": 2,
+          "shown": "140d",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell19",
+          "address": "0xeb4de6",
+          "length": 2,
+          "shown": "140d",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell20",
+          "address": "0xeb51c2",
+          "length": 2,
+          "shown": "4400",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell21",
+          "address": "0xeb520e",
+          "length": 2,
+          "shown": "4400",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell22",
+          "address": "0xeb5234",
+          "length": 2,
+          "shown": "4400",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell23",
+          "address": "0xeb525a",
+          "length": 2,
+          "shown": "4400",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell24",
+          "address": "0xeb5280",
+          "length": 2,
+          "shown": "4400",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell25",
+          "address": "0xeb561a",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell26",
+          "address": "0xeb561e",
+          "length": 2,
+          "shown": "c901",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell27",
+          "address": "0xeb5636",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell28",
+          "address": "0xeb563a",
+          "length": 2,
+          "shown": "c901",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell29",
+          "address": "0xeb5644",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell30",
+          "address": "0xeb5648",
+          "length": 2,
+          "shown": "c901",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell31",
+          "address": "0xeb5652",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell32",
+          "address": "0xeb5656",
+          "length": 2,
+          "shown": "c901",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell33",
+          "address": "0xeb5660",
+          "length": 2,
+          "shown": "9601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell34",
+          "address": "0xeb5664",
+          "length": 2,
+          "shown": "c901",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell35",
+          "address": "0xeb57c8",
+          "length": 2,
+          "shown": "2900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell36",
+          "address": "0xeb57d0",
+          "length": 2,
+          "shown": "a806",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell37",
+          "address": "0xeb57e4",
+          "length": 2,
+          "shown": "2900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell38",
+          "address": "0xeb57ec",
+          "length": 2,
+          "shown": "a806",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell39",
+          "address": "0xeb57f2",
+          "length": 2,
+          "shown": "2900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell40",
+          "address": "0xeb57fa",
+          "length": 2,
+          "shown": "a806",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell41",
+          "address": "0xeb5800",
+          "length": 2,
+          "shown": "2900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell42",
+          "address": "0xeb5808",
+          "length": 2,
+          "shown": "a806",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell43",
+          "address": "0xeb580e",
+          "length": 2,
+          "shown": "2900",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell44",
+          "address": "0xeb5816",
+          "length": 2,
+          "shown": "a806",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell45",
+          "address": "0x010cd675",
+          "length": 1,
+          "shown": "e7",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell46",
+          "address": "0x010cd69d",
+          "length": 1,
+          "shown": "90",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell47",
+          "address": "0x010cd6b1",
+          "length": 1,
+          "shown": "06",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell48",
+          "address": "0x010cd6c5",
+          "length": 1,
+          "shown": "09",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell49",
+          "address": "0x010cd6d9",
+          "length": 1,
+          "shown": "22",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50",
+          "address": "0x010cd701",
+          "length": 1,
+          "shown": "29",
+          "state": "STOCK"
+         },
+         {
+          "name": "record50_left",
+          "address": "0xd39fcc",
+          "length": 3000,
+          "shown": "sha256:88a84439fac78034",
+          "state": "STOCK"
+         },
+         {
+          "name": "record50_right",
+          "address": "0xd3ab84",
+          "length": 3000,
+          "shown": "sha256:9d863c91dfae26f2",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_00",
+          "address": "0xd773be",
+          "length": 2,
+          "shown": "f601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_01",
+          "address": "0xdc7c1a",
+          "length": 2,
+          "shown": "f601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_02",
+          "address": "0xdc7c26",
+          "length": 2,
+          "shown": "0b00",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_03",
+          "address": "0xeb4d4e",
+          "length": 2,
+          "shown": "540c",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_04",
+          "address": "0xeb51e8",
+          "length": 2,
+          "shown": "4000",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_05",
+          "address": "0xeb5628",
+          "length": 2,
+          "shown": "f601",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_06",
+          "address": "0xeb562c",
+          "length": 2,
+          "shown": "2902",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_07",
+          "address": "0xeb57d6",
+          "length": 2,
+          "shown": "2800",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_08",
+          "address": "0xeb57de",
+          "length": 2,
+          "shown": "4906",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_09",
+          "address": "0x010cd676",
+          "length": 1,
+          "shown": "47",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_10",
+          "address": "0x010cd68a",
+          "length": 1,
+          "shown": "02",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_11",
+          "address": "0x010cd69e",
+          "length": 1,
+          "shown": "30",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_12",
+          "address": "0x010cd6b2",
+          "length": 1,
+          "shown": "06",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_13",
+          "address": "0x010cd6c6",
+          "length": 1,
+          "shown": "0b",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_14",
+          "address": "0x010cd6da",
+          "length": 1,
+          "shown": "20",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell50_15",
+          "address": "0x010cd702",
+          "length": 1,
+          "shown": "28",
+          "state": "STOCK"
+         },
+         {
+          "name": "cell32_00",
+          "address": "0x010cd689",
+          "length": 1,
+          "shown": "01",
+          "state": "STOCK"
+         },
+         {
+          "name": "rawbuf_size0",
+          "address": "0x02580cd8",
+          "length": 4,
+          "shown": "00123401",
+          "state": "STOCK"
+         },
+         {
+          "name": "rawbuf_size1",
+          "address": "0x02580cec",
+          "length": 4,
+          "shown": "00123401",
+          "state": "STOCK"
+         },
+         {
+          "name": "rawbuf_size2",
+          "address": "0x02580d00",
+          "length": 4,
+          "shown": "00123401",
+          "state": "STOCK"
+         },
+         {
+          "name": "rawbuf_size3",
+          "address": "0x02580df0",
+          "length": 4,
+          "shown": "00123401",
+          "state": "STOCK"
+         },
+         {
+          "name": "stored_record_0x820",
+          "address": "0x025daeac",
+          "length": 368,
+          "shown": "sha256:f27962cdca0d9572",
+          "state": "OTHER (not counted: filled at run time)"
+         },
+         {
+          "name": "stored_record_0x880",
+          "address": "0x025db18c",
+          "length": 368,
+          "shown": "sha256:3b599b07e03ce93f",
+          "state": "OTHER (not counted: filled at run time)"
+         },
+         {
+          "name": "stored_record_0x890",
+          "address": "0x025db2fc",
+          "length": 368,
+          "shown": "sha256:198178f5b5e85ab2",
+          "state": "OTHER (not counted: filled at run time)"
+         },
+         {
+          "name": "stored_record_0x8c0",
+          "address": "0x025db46c",
+          "length": 368,
+          "shown": "sha256:46ff45f058199e2b",
+          "state": "OTHER (not counted: filled at run time)"
+         },
+         {
+          "name": "stored_record_0x8d0",
+          "address": "0x025db5dc",
+          "length": 368,
+          "shown": "sha256:bea9d3e0558d50b7",
+          "state": "OTHER (not counted: filled at run time)"
+         },
+         {
+          "name": "stored_record_0x830",
+          "address": "0x025db01c",
+          "length": 368,
+          "shown": "sha256:10efa842e2dca462",
+          "state": "OTHER (not counted: filled at run time)"
+         },
+         {
+          "name": "outsize",
+          "address": "0x0199ecc4",
+          "length": 4,
+          "shown": "000f7008",
+          "state": "STOCK"
+         },
+         {
+          "name": "outsize_guard0",
+          "address": "0x0199ecbc",
+          "length": 8,
+          "shown": "000f70083e040000",
+          "state": "STOCK"
+         },
+         {
+          "name": "outsize_guard1",
+          "address": "0x0199ecc8",
+          "length": 4,
+          "shown": "d9020000",
+          "state": "STOCK"
+         },
+         {
+          "name": "k16_word0",
+          "address": "0x0199eeb0",
+          "length": 4,
+          "shown": "00000000",
+          "state": "STOCK"
+         },
+         {
+          "name": "k16_word1",
+          "address": "0x025b71dc",
+          "length": 4,
+          "shown": "d8915b02",
+          "state": "STOCK"
+         },
+         {
+          "name": "k16_word2",
+          "address": "0x025b71d8",
+          "length": 4,
+          "shown": "46040000",
+          "state": "STOCK"
+         },
+         {
+          "name": "k16_word3",
+          "address": "0x0199ecc8",
+          "length": 4,
+          "shown": "d9020000",
+          "state": "STOCK"
+         },
+         {
+          "name": "k16_word4",
+          "address": "0x0199ecc4",
+          "length": 4,
+          "shown": "000f7008",
+          "state": "STOCK"
+         },
+         {
+          "name": "screen0",
+          "address": "0x1f5f9c",
+          "length": 4,
+          "shown": "03000000",
+          "state": "STOCK"
+         },
+         {
+          "name": "screen1",
+          "address": "0xe99e68",
+          "length": 4,
+          "shown": "00002600",
+          "state": "STOCK"
+         },
+         {
+          "name": "screen2",
+          "address": "0xe99e6c",
+          "length": 4,
+          "shown": "80029401",
+          "state": "STOCK"
+         },
+         {
+          "name": "screen3",
+          "address": "0xe99ec8",
+          "length": 4,
+          "shown": "00002600",
+          "state": "STOCK"
+         },
+         {
+          "name": "screen4",
+          "address": "0xe99ecc",
+          "length": 4,
+          "shown": "80029401",
+          "state": "STOCK"
+         }
+        ],
+        "libmpr": {
+         "spans": 13,
+         "stock": 13,
+         "other": 0,
+         "designs": [
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "avcam": {
+         "spans": 621,
+         "stock": 621,
+         "other": 0,
+         "designs": [
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "playback_words": {
+         "stock": 8,
+         "target": 0,
+         "other": 0
+        },
+        "avcam_guards": [
+         "guard unit_rows_0_2 0x393648 len 48  SAME",
+         "guard clip_rows_2_7 0x39158c len 96  SAME",
+         "guard descriptors_0_3 0x3936e8 len 576  SAME"
+        ],
+        "problem_lines": [],
+        "pages": 0,
+        "encoder_designs": {
+         "L19": {
+          "design": "ogfile2560_hs_s_a6700_v2",
+          "spans_holding_it": 0,
+          "of": 107,
+          "state": "not applied"
+         },
+         "I19": {
+          "design": "ogfilesi2560_a6700_v1",
+          "spans_holding_it": 0,
+          "of": 17,
+          "state": "not applied"
+         },
+         "M19": {
+          "design": "ogfile2560_full_a6700_v1",
+          "spans_holding_it": 0,
+          "of": 483,
+          "state": "not applied"
+         },
+         "K19": {
+          "design": "ogfile57r260_a6700_v1",
+          "spans_holding_it": 0,
+          "of": 455,
+          "state": "not applied"
+         },
+         "R19": {
+          "design": "pbmpr_a6700_v1",
+          "spans_holding_it": 0,
+          "of": 1,
+          "state": "not applied"
+         }
+        },
+        "encoder_state": "stock",
+        "stored_records": {
+         "0x820": "stock (NTSC)",
+         "0x880": "stock (NTSC)",
+         "0x890": "stock (NTSC)",
+         "0x8c0": "stock (NTSC)",
+         "0x8d0": "stock (NTSC)",
+         "0x830": "stock (NTSC)"
+        },
+        "kernel_command_line": "init=/sbin/init ramdisk_size=8192 rw noatime slab_max_order=0 page_alloc.minkb=128 page_alloc.lokb=2048 page_alloc.hikb=3072 swiotlb=noforce threadirqs manage.irqd=129 pcie_pme=nomsi pcie_hp=nomsi coredump.coremode=1 heap_profile.records=0 adrs_conv.debug=1 adrs_conv.null=Y wdt.timeout=500 warm.mode=2 warm.zerolen=64 basic.prof_path=/log/ssbi_prof.bin udif.perr_enable=0 coherent_pool=384K cfg.uart=1 exception.stop=1 error.remote=2 pm.pasr0=0xFC dwc3.dwc3_typec_flipped=1 pcie.noaer1=1 pcie.noaer2=1 pcie.vboost1=4 pcie.vboost2=4 pcie.aspm0=3 pcie.aspm1=3 pcie.aspm2=3 pcie.aspm4=3 pcie.tmo1=1 pcie.axitmo1=1 pcie.tmo2=1 pcie.axitmo2=1 pcie.prsntmo1=50 pcie.prsntH_1=50 pcie.prsntL1_1=0 pcie.prsntL2_1=0 pcie.prsntmo2=50 pcie.prsntH_2=50 pcie.prsntL1_2=0 pcie.prsntL2_2=0 error.abt_o=17,6 error.abt_i0=17,5 error.led=18,0 pm.poff=18,6 error.alg_i=17,17 ip=off root=/dev/ram0 rootfstype=ext2 console=ttynull0 exception.reboot=1 wdt.mode=1 stack_usage=0 initrd=0x408000000,0x1000000 boottime=0x00020000@0x400020000 klog.addr=0x400040000 klog.size=0x40000 pm.resume=0x403E21050 pm.sus_error=0x403E21064 wbi_memclr=0x403E210EC mem=4G memrsv=0x400000@0x402000000 tmonitor.addr=0x402000000 tmonitor.size=0x400000 tmonitor.mask=0xF memrsv=0x00001000@0x400000000 memrsv=0x00060000@0x400020000 memrsv=0x01000000@0x401000000:ex memrsv=0x00200000@0x403e00000:uc memrsv=0x00C00000@0x404000000 memrsv=0x00400000@0x404C00000:uc memrsv=0x01000000@0x405000000 memrsv=0x00200000@0x410000000 memrsv=0x0BE00000@0x410200000:uc memrsv=0x02000000@0x422000000 memrsv=0x0C400000@0x424000000 memrsv=0xCFC00000@0x430400000:uc wbimem=0x00022000@0x403E00000 wbimem=0x00780000@0x405000000 wbimem=0x00224000@0x410200000 wbimem=0x00BA0000@0x410524000",
+        "kernel_version": "Linux version 4.9.337-scel+ (jp10239@dic-build-scm-u20-005) (gcc version 6.4.0 (20201211 (Sony CE Linux 14.0.1.0)) ) #1 SMP PREEMPT Sat May 24 03:39:03 JST 2025"
+       }
+      }
+     }
+    },
+    {
+     "step": "L13",
+     "what": "apply the raw write buffer dmmwb_a6700_v1 (four memory-manager words: the movie raw write buffer holds 3,980 rows of 6,016 bytes)",
+     "sha256": "5bc0dfa7c0a9d27b72f18ab85f26edfb3ae5687eb46e6a86709119eae34500a0",
+     "ok": true,
+     "text": "DONE",
+     "ct6": {
+      "library_bytes": 19864,
+      "library_sha256": "5bc0dfa7c0a9d27b72f18ab85f26edfb3ae5687eb46e6a86709119eae34500a0",
+      "library_sent": true,
+      "clear_status": 0,
+      "write_status": 0,
+      "remove_status": 0,
+      "library_on_camera_after": false,
+      "result_found": true,
+      "result": {
+       "bytes": 90817,
+       "sha256": "e6499f97ce1f1382bb8688dbd377f74197cd035b245680184f791f027a424922",
+       "header_ok": true,
+       "euid": "see the result",
+       "sections": [
+        "== file /proc/version",
+        "== end 161 bytes",
+        "== file /proc/cmdline",
+        "== end 1724 bytes",
+        "== file /proc/mounts",
+        "== end 2702 bytes",
+        "== file /proc/iomem",
+        "== end 1130 bytes",
+        "== file /proc/modules",
+        "== end 2897 bytes",
+        "== file /proc/self/status",
+        "== end 931 bytes",
+        "== file /proc/self/maps",
+        "== end 78932 bytes",
+        "== dir /sys/module/liro/parameters",
+        "== file /sys/module/liro/parameters/load",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/delay",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/adr",
+        "== end 12 bytes",
+        "== file /sys/module/liro/parameters/resume_cpu",
+        "== end 3 bytes",
+        "== file /sys/module/liro/parameters/debug",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/liro_resume_async",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/fn",
+        "== end 0 bytes",
+        "== dir /proc/driver/pcie",
+        "== file /proc/driver/pcie/0",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/1",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/2",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/3",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/4",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_c",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_i",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_n",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_m0",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_m1",
+        "== end 0 bytes",
+        "== level 13: apply the four memory-manager words (the movie raw write buffer size in both layouts) of dmmwb_a6700_v1",
+        "== done, bytes written before this line: 90811"
+       ],
+       "problems": 10,
+       "complete": true,
+       "s3": {
+        "step": "L13",
+        "what": "apply the raw write buffer dmmwb_a6700_v1 (four memory-manager words: the movie raw write buffer holds 3,980 rows of 6,016 bytes)",
+        "outcome": "DONE",
+        "ok": true,
+        "outcome_line": "DONE: all four sites hold the target bytes (apply)",
+        "timing_variant": null,
+        "problem_lines": [
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "step": "L5",
+     "what": "apply the sensor-side design ogsq_a6700_v1 (the 4K window 5952x3876 from row 214 in modes 0x820/0x880/0x890/0x8c0/0x8d0: 51 table cells, the two picture records and the five stored records, NTSC or PAL as the camera holds them)",
+     "sha256": "5e9fddbba754c1f0c30f2903eb34c8827d895247da090a6f89f82a330709ae46",
+     "ok": true,
+     "text": "DONE",
+     "ct6": {
+      "library_bytes": 38712,
+      "library_sha256": "5e9fddbba754c1f0c30f2903eb34c8827d895247da090a6f89f82a330709ae46",
+      "library_sent": true,
+      "clear_status": 0,
+      "write_status": 0,
+      "remove_status": 0,
+      "library_on_camera_after": false,
+      "result_found": true,
+      "result": {
+       "bytes": 95692,
+       "sha256": "6cb449574e9c9ed347a871a6dce78d3fc7d06222fd17b0b58287c5a8507b2842",
+       "header_ok": true,
+       "euid": "see the result",
+       "sections": [
+        "== file /proc/version",
+        "== end 161 bytes",
+        "== file /proc/cmdline",
+        "== end 1724 bytes",
+        "== file /proc/mounts",
+        "== end 2702 bytes",
+        "== file /proc/iomem",
+        "== end 1130 bytes",
+        "== file /proc/modules",
+        "== end 2897 bytes",
+        "== file /proc/self/status",
+        "== end 931 bytes",
+        "== file /proc/self/maps",
+        "== end 78932 bytes",
+        "== dir /sys/module/liro/parameters",
+        "== file /sys/module/liro/parameters/load",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/delay",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/adr",
+        "== end 12 bytes",
+        "== file /sys/module/liro/parameters/resume_cpu",
+        "== end 3 bytes",
+        "== file /sys/module/liro/parameters/debug",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/liro_resume_async",
+        "== end 2 bytes",
+        "== file /sys/module/liro/parameters/fn",
+        "== end 0 bytes",
+        "== dir /proc/driver/pcie",
+        "== file /proc/driver/pcie/0",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/1",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/2",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/3",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/4",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_c",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_i",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_n",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_m0",
+        "== end 0 bytes",
+        "== file /proc/driver/pcie/pcie_m1",
+        "== end 0 bytes",
+        "== level 5: apply the 53 sites of ogsq_a6700_v1 and the stored record",
+        "== done, bytes written before this line: 95686"
+       ],
+       "problems": 10,
+       "complete": true,
+       "s3": {
+        "step": "L5",
+        "what": "apply the sensor-side design ogsq_a6700_v1 (the 4K window 5952x3876 from row 214 in modes 0x820/0x880/0x890/0x8c0/0x8d0: 51 table cells, the two picture records and the five stored records, NTSC or PAL as the camera holds them)",
+        "outcome": "DONE",
+        "ok": true,
+        "outcome_line": "DONE: all 58 sites hold the target bytes (apply)",
+        "timing_variant": "the stored records are the NTSC (60 Hz) variant; 29 bytes of each are a site",
+        "problem_lines": [
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21",
+         "!! read failed -21"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "done": 3,
+   "soft_refused": [],
+   "stopped_at": null
+  },
+  "ct6": {
+   "library_bytes": 38712,
+   "library_sha256": "5e9fddbba754c1f0c30f2903eb34c8827d895247da090a6f89f82a330709ae46",
+   "library_sent": true,
+   "clear_status": 0,
+   "write_status": 0,
+   "remove_status": 0,
+   "library_on_camera_after": false,
+   "result_found": true,
+   "result": {
+    "bytes": 95692,
+    "sha256": "6cb449574e9c9ed347a871a6dce78d3fc7d06222fd17b0b58287c5a8507b2842",
+    "header_ok": true,
+    "euid": "see the result",
+    "sections": [
+     "== file /proc/version",
+     "== end 161 bytes",
+     "== file /proc/cmdline",
+     "== end 1724 bytes",
+     "== file /proc/mounts",
+     "== end 2702 bytes",
+     "== file /proc/iomem",
+     "== end 1130 bytes",
+     "== file /proc/modules",
+     "== end 2897 bytes",
+     "== file /proc/self/status",
+     "== end 931 bytes",
+     "== file /proc/self/maps",
+     "== end 78932 bytes",
+     "== dir /sys/module/liro/parameters",
+     "== file /sys/module/liro/parameters/load",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/delay",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/adr",
+     "== end 12 bytes",
+     "== file /sys/module/liro/parameters/resume_cpu",
+     "== end 3 bytes",
+     "== file /sys/module/liro/parameters/debug",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/liro_resume_async",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/fn",
+     "== end 0 bytes",
+     "== dir /proc/driver/pcie",
+     "== file /proc/driver/pcie/0",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/1",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/2",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/3",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/4",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/pcie_c",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/pcie_i",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/pcie_n",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/pcie_m0",
+     "== end 0 bytes",
+     "== file /proc/driver/pcie/pcie_m1",
+     "== end 0 bytes",
+     "== level 5: apply the 53 sites of ogsq_a6700_v1 and the stored record",
+     "== done, bytes written before this line: 95686"
+    ],
+    "problems": 10,
+    "complete": true,
+    "s3": {
+     "step": "L5",
+     "what": "apply the sensor-side design ogsq_a6700_v1 (the 4K window 5952x3876 from row 214 in modes 0x820/0x880/0x890/0x8c0/0x8d0: 51 table cells, the two picture records and the five stored records, NTSC or PAL as the camera holds them)",
+     "outcome": "DONE",
+     "ok": true,
+     "outcome_line": "DONE: all 58 sites hold the target bytes (apply)",
+     "timing_variant": "the stored records are the NTSC (60 Hz) variant; 29 bytes of each are a site",
+     "problem_lines": [
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21",
+      "!! read failed -21"
+     ]
+    }
+   }
+  }
+ }
+}

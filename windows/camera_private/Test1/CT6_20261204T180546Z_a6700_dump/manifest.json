@@ -1,0 +1,2788 @@
+{
+ "test": "CT6",
+ "stage": "a6700_dump",
+ "started_utc": "20261204T180546Z",
+ "status": "completed",
+ "error": null,
+ "pmca_commit": "a82f5baaa8e9c3d9f28f94699e860fb2e48cc8e0",
+ "predictions_sha256": "2adfd2030801396a2ffe77986aaf41fb63f47f5ae4f21947c50d7a008f48a834",
+ "python": "3.12.2",
+ "files": {
+  "readcheck_result.txt": {
+   "bytes": 675277,
+   "sha256": "ec19800e35694febcf060989ed79195d45f727a0e9cdf0279e3b6175dd441106"
+  },
+  "cp_bootlog_000c0000.bin": {
+   "bytes": 4096,
+   "sha256": "b12b6dc9b65af4f68a510545f47beecd7d1844de7f16f99fc0fe9e265caff4b7"
+  },
+  "cp_bootlog_000c1000.bin": {
+   "bytes": 4096,
+   "sha256": "1ce6faf5731349e75103317a9170095210e85b217cc3e79bd5c385003398f2a2"
+  },
+  "cp_bootlog_000c2000.bin": {
+   "bytes": 4096,
+   "sha256": "0d4231c6e4d3aeaba04f303e41de2b20d1fea439889a08cfe191efe8f56ab912"
+  },
+  "cp_bootlog_000c3000.bin": {
+   "bytes": 4096,
+   "sha256": "f8e3896892bcd4c092dd077e8d13fa1d17e83b62f24fb9fbce9dbc3b6487d55f"
+  },
+  "cp_bootlog_000c4000.bin": {
+   "bytes": 4096,
+   "sha256": "9ea213481f83f3e5d02bada7ac9c38021a62354efa7455fd7978ca830a306fea"
+  },
+  "cp_bootlog_000c5000.bin": {
+   "bytes": 4096,
+   "sha256": "e1ecc22d5d032ffb983920c46bf3ce2c829cf30dcb9d9367ffbd42aa9bac4410"
+  },
+  "cp_bootlog_000c6000.bin": {
+   "bytes": 4096,
+   "sha256": "8580c5bd1fe7c03d41f9f82a3214b69b4b33fae2790fab5f9c4757fd3df20c5d"
+  },
+  "cp_bootlog_000c7000.bin": {
+   "bytes": 4096,
+   "sha256": "99bf0e6999df427e1458065f16c787af170d5dae5a853a41c4634f98c965f465"
+  },
+  "cp_kprint_000e0000.bin": {
+   "bytes": 4096,
+   "sha256": "e95c194121abcf6e94b687091ce1dcc18f6f9bd03b544609785db7d2d6245203"
+  },
+  "cp_kprint_000e1000.bin": {
+   "bytes": 4096,
+   "sha256": "647028e6646bcec9fa9fbca9a5548d07c39f426d4378c58ab4c81dc2f311017d"
+  },
+  "cp_kprint_000e2000.bin": {
+   "bytes": 4096,
+   "sha256": "0102fb632af0f7c9b77892749cd1f24f4b3c6c19fd9d6ceb321cbbb08bfce5a0"
+  },
+  "cp_kprint_000e3000.bin": {
+   "bytes": 4096,
+   "sha256": "f1267151e7347bfefa82c650a990cfa82905d640eeda3c6ebb474569958b8afb"
+  },
+  "cp_kprint_000e4000.bin": {
+   "bytes": 4096,
+   "sha256": "8b25401db9f28ed92a934af575a40861b41f0108116db1d778b349eea623116a"
+  },
+  "cp_kprint_000e5000.bin": {
+   "bytes": 4096,
+   "sha256": "77e40b8b89040d45b62c9f5f8c9d81603b8c7d0b996975d398043390ef563585"
+  },
+  "cp_kprint_000e6000.bin": {
+   "bytes": 4096,
+   "sha256": "f45496b4b86014d2455ffe2a5a286647e00a0882092668b6e7a89f87b56715ba"
+  },
+  "cp_kprint_000e7000.bin": {
+   "bytes": 4096,
+   "sha256": "818c818e65ff316f7229c4a52d883d632a542ffea51c62eb864954582db14228"
+  },
+  "cp_kprint_000e8000.bin": {
+   "bytes": 4096,
+   "sha256": "3415d86c961828bac381d146eb55f7e5de4942ae2835a964fb099a89237065d4"
+  },
+  "cp_kprint_000e9000.bin": {
+   "bytes": 4096,
+   "sha256": "40b765a00644a26979d3edd861059b3c58e4d9e49bfe7c1afcaafd7e856c9f76"
+  },
+  "cp_kprint_000ea000.bin": {
+   "bytes": 4096,
+   "sha256": "ee4ae912bfba957214b2fd85875e62604a46e23813add9d21f1a43fd54ff3115"
+  },
+  "cp_kprint_000eb000.bin": {
+   "bytes": 4096,
+   "sha256": "6f7e9937cf20bb331cb9608f88abddcbdfa68981d3d3e5f990b977f2c9fb9fa9"
+  },
+  "cp_kprint_000ec000.bin": {
+   "bytes": 4096,
+   "sha256": "b9ba0e69a82416a250858fff121de51e29b08434a47d1daa08c01b8c4cf577a7"
+  },
+  "cp_kprint_000ed000.bin": {
+   "bytes": 4096,
+   "sha256": "870668e809437362a0a1da95b8f157aee8158eff62f183e4489fa8ce8a5061fc"
+  },
+  "cp_kprint_000ee000.bin": {
+   "bytes": 4096,
+   "sha256": "2e1ce388e668ff851b677913a6f2ea3d461145e1e2a1b01e52a16e00c0f4a97b"
+  },
+  "cp_kprint_000ef000.bin": {
+   "bytes": 4096,
+   "sha256": "d3cf8729839231ced270e99b8d9c2eb05944d770b21e34bf512c45a94c2bce05"
+  },
+  "cp_kprint_000f0000.bin": {
+   "bytes": 4096,
+   "sha256": "b9cda24269cea55c6a6317d0249a5bcf69743dc8a65ea8ffd05114db112beeee"
+  },
+  "cp_kprint_000f1000.bin": {
+   "bytes": 4096,
+   "sha256": "1839538d2d3e7bc11db272d62d503c5cea08e4cdf120bc3bec9276393b63cc2f"
+  },
+  "cp_kprint_000f2000.bin": {
+   "bytes": 4096,
+   "sha256": "1e28582467f52eeddbe283aa2bb83eb3891d9ebe78809731a07202446273a6ba"
+  },
+  "cp_kprint_000f3000.bin": {
+   "bytes": 4096,
+   "sha256": "e5e34dfa80639808bdceb11b15c120e2799b6ed22a4e753d5fde7fbbf7d7b0e5"
+  },
+  "cp_kprint_000f4000.bin": {
+   "bytes": 4096,
+   "sha256": "1e32d5a052a7fab7d3e84c78186aaca665d6313643acba579b9eb2b1cf3ea684"
+  },
+  "cp_kprint_000f5000.bin": {
+   "bytes": 4096,
+   "sha256": "a40c9f166b11ef4ceb6e94a88f21190ce0869bb0376387f927f8495ac34fd362"
+  },
+  "cp_kprint_000f6000.bin": {
+   "bytes": 4096,
+   "sha256": "35c05eaa93077710ae489b8a19aec5c9a59468c70d6baf8219b4f07dc96aedd7"
+  },
+  "cp_kprint_000f7000.bin": {
+   "bytes": 4096,
+   "sha256": "084cf50b2d215f0bab67b59895665f0f3139d9f2e0bdc625135ed1895452c9f9"
+  },
+  "cp_kprint_000f8000.bin": {
+   "bytes": 4096,
+   "sha256": "7eeaca94272107c0665183236a736e067902a612a57b7afc9f92d2bacd4cdd6e"
+  },
+  "cp_kprint_000f9000.bin": {
+   "bytes": 4096,
+   "sha256": "758a3f74e7af6fa92b0d7ed732251dfd0caf5a94fc71a7f7e31386ffc54ff774"
+  },
+  "cp_kprint_000fa000.bin": {
+   "bytes": 4096,
+   "sha256": "011513833ce89fa1d1d632f24ef361985259e4b7756535c6ffdacc14e431ca18"
+  },
+  "cp_kprint_000fb000.bin": {
+   "bytes": 4096,
+   "sha256": "936254ec043f1398279c713135c75d0f703c05245bf1440ab2392332e330367b"
+  },
+  "cp_kprint_000fc000.bin": {
+   "bytes": 4096,
+   "sha256": "26a6ef94cf827a7942be61cf7269473e8bf95a0b7fc0fe7808e1ba019b1a5573"
+  },
+  "cp_kprint_000fd000.bin": {
+   "bytes": 4096,
+   "sha256": "86df0804afc72798efba7b04e6c7e951470a2208334eb141d74dd1617790c0ad"
+  },
+  "cp_kprint_000fe000.bin": {
+   "bytes": 4096,
+   "sha256": "69189d25b3f84f662b09b2c33f552917e202ac42c0bc4d669517a9fb2816526c"
+  },
+  "cp_kprint_000ff000.bin": {
+   "bytes": 4096,
+   "sha256": "b620f51a241c0ab9f9ac99c0ca15f3fbd9287c1e112817d2a0485d3153df3db1"
+  },
+  "cp_display0_001f5000.bin": {
+   "bytes": 4096,
+   "sha256": "3c50639ae9461cfb16b74012e14fce51ea653a126036230e875199c88f93a71c"
+  },
+  "cp_display1_001f6000.bin": {
+   "bytes": 4096,
+   "sha256": "8c541f4a04b5f77d87947babb1b029d2e75cc41681603335f4506b2a68b7b435"
+  },
+  "cp_display2_00e99000.bin": {
+   "bytes": 4096,
+   "sha256": "c2f393b243e5b603abde1ce3a9fbb603bd80f3df80e7762772612371234c02df"
+  },
+  "cp_matrix_010cd000.bin": {
+   "bytes": 4096,
+   "sha256": "1c748b80ff5ad509edcfacff7462a2fd58ca76229eb40eec0c40871d98472cb7"
+  },
+  "cp_matrix_010ce000.bin": {
+   "bytes": 4096,
+   "sha256": "ec31cd526b21f92c4e6d3cf912f93a74612b480840094fffe4715aed159abba5"
+  },
+  "cp_shadow0_011c7000.bin": {
+   "bytes": 4096,
+   "sha256": "b642363fa72c6eb24b7d37bff68b2486fb1dafc88b541679b50001071686143b"
+  },
+  "cp_resizework_016a7000.bin": {
+   "bytes": 4096,
+   "sha256": "efb5936842b0ac44918ac091745f96cfb66bdd0c894e67f50712695b74d05da4"
+  },
+  "cp_sizetable_0199e000.bin": {
+   "bytes": 4096,
+   "sha256": "a6471c8a20146cfa365d9068e9fb0c01ebd9ddb0558436901b3564def2c7d1f2"
+  },
+  "cp_resizestate_019b7000.bin": {
+   "bytes": 4096,
+   "sha256": "67d5af62b695591f97c78364ef4d4d2a2794affbccf53ac97e4ff83561b67ae6"
+  },
+  "cp_dmmglobals_019d7000.bin": {
+   "bytes": 4096,
+   "sha256": "8c6ea61a82faafd6b6f350ee6e5c3f8675f650cdd871292f8350a2c9f7c5488f"
+  },
+  "cp_dmmglobals_019d8000.bin": {
+   "bytes": 4096,
+   "sha256": "a8de841427eec000e7efdbfbfd7aa147780da6b067998314b2f0ef42abb3b20f"
+  },
+  "cp_display3_01a7c000.bin": {
+   "bytes": 4096,
+   "sha256": "0e9c4f5e1316c0b9f86b951a09139c072447020ccc681914e56d27b13964569a"
+  },
+  "cp_dmmparents_0257e000.bin": {
+   "bytes": 4096,
+   "sha256": "3b865eeb82c6bcad4b9e74c842d8bbe497723639a4ec43daabdb854e11c0f1c1"
+  },
+  "cp_dmmrecs_02580000.bin": {
+   "bytes": 4096,
+   "sha256": "a0b06ddc7150b78b6da67292dd778ac5a597a91a7accebb0205685dd16628d9c"
+  },
+  "cp_dmmids_025b7000.bin": {
+   "bytes": 4096,
+   "sha256": "4caba9a9389f71f4dd2ec2bee07869282a0519bf5986c5fd2fe6ece9d8baf00a"
+  },
+  "cp_dmmkeys_025b9000.bin": {
+   "bytes": 4096,
+   "sha256": "1109194048996f7170e1d24100fc085d17fee0e4e96d864e77d5d80ac5c0fb55"
+  },
+  "cp_records_025da000.bin": {
+   "bytes": 4096,
+   "sha256": "fd1f8ee1197d3a1da2dbe9018ffbfc04398c182a5bd88db8dc60e36b1973bea2"
+  },
+  "cp_records_025db000.bin": {
+   "bytes": 4096,
+   "sha256": "a69c82743475539e3562b695ad14d6f7d74972bca1fa585ccaf64d62ff98f34b"
+  },
+  "cp_records_025dc000.bin": {
+   "bytes": 4096,
+   "sha256": "6d470a8e5b53f87c2d5ba3ba7c79600629a5f3dc815c8473cc6da705ed5f3444"
+  },
+  "cp_records_025dd000.bin": {
+   "bytes": 4096,
+   "sha256": "1a1357ac3de04abae4149e52eee8280412c8030a66ba5b09b3a7eb935f0a444f"
+  },
+  "a6700_report.txt": {
+   "bytes": 12534,
+   "sha256": "8a1f4c073a4af7a31e7bc4a96e4d535e9bd8baee8318fd762c8dee0869a1f4f2"
+  }
+ },
+ "results": {
+  "firmware_shown_on_camera": "2.00",
+  "model": "ILCE-6700",
+  "which": "dump",
+  "library_sha256": "03f32661cd4ce93d7584a77a6452948b42fc2606cdd2bd70101cfa8bbb66dafe",
+  "pc": {
+   "platform": "Windows-11-10.0.26300-SP0",
+   "python": "3.12.2"
+  },
+  "libusb_backend": "usb.backend.libusb0",
+  "msc_usb_id": "054c:0e76",
+  "msc_inquiry": {
+   "manufacturer": "Sony",
+   "model": "DSC"
+  },
+  "auth_msc": {
+   "answers": [
+    8,
+    4,
+    8,
+    4,
+    8,
+    4,
+    6
+   ],
+   "rounds_passed": 3,
+   "closed": true,
+   "variant": "sha256"
+  },
+  "service_interface_class": 255,
+  "service_usb_id": "054c:0336",
+  "ct6": {
+   "library_bytes": 65112,
+   "library_sha256": "03f32661cd4ce93d7584a77a6452948b42fc2606cdd2bd70101cfa8bbb66dafe",
+   "library_sent": true,
+   "clear_status": 0,
+   "write_status": 0,
+   "remove_status": 0,
+   "library_on_camera_after": false,
+   "result_found": true,
+   "result": {
+    "bytes": 675277,
+    "sha256": "ec19800e35694febcf060989ed79195d45f727a0e9cdf0279e3b6175dd441106",
+    "header_ok": true,
+    "euid": "not read",
+    "sections": [
+     "== file /proc/version",
+     "== end 161 bytes",
+     "== file /proc/cmdline",
+     "== end 1724 bytes",
+     "== file /proc/iomem",
+     "== end 1130 bytes",
+     "== file /proc/mounts",
+     "== end 2702 bytes",
+     "== file /proc/modules",
+     "== end 2897 bytes",
+     "== file /proc/meminfo",
+     "== end 1081 bytes",
+     "== file /proc/self/status",
+     "== end 931 bytes",
+     "== file /proc/self/maps",
+     "== end 79086 bytes",
+     "== dir /sys/module/liro/parameters",
+     "== file /sys/module/liro/parameters/load",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/delay",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/adr",
+     "== end 12 bytes",
+     "== file /sys/module/liro/parameters/resume_cpu",
+     "== end 3 bytes",
+     "== file /sys/module/liro/parameters/debug",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/liro_resume_async",
+     "== end 2 bytes",
+     "== file /sys/module/liro/parameters/fn",
+     "== end 0 bytes",
+     "== dir /log",
+     "== file /log/AccessLog.dat",
+     "== end 2048 bytes",
+     "== file /log/AccessLog.bak",
+     "== end 2048 bytes",
+     "== identity: files of this process",
+     "== coprocessor memory, read-only",
+     "== identity: coprocessor code pages",
+     "== coprocessor sites",
+     "== coprocessor pages",
+     "== main-processor sites: libmpr.so in this process",
+     "== main-processor sites: av-cam.bin in kernel memory",
+     "== playback words of av-cam.bin (optional steps; not counted)",
+     "== main-processor log (playback), read-only",
+     "== end of the main-processor log",
+     "== summary",
+     "== done"
+    ],
+    "problems": 2,
+    "complete": true,
+    "s3": {
+     "header": "a6700read a6700read_v1 dump for ILCE-6700 2.00; read-only",
+     "verdict": "VERDICT READY (every identity check same, every site stock or a target of this kit)",
+     "ready": true,
+     "identity_same": 7,
+     "identity_differs": 0,
+     "coprocessor_sites": [
+      {
+       "name": "record_left",
+       "address": "0xd3885c",
+       "length": 3000,
+       "shown": "sha256:ec3787d20c6f8e74",
+       "state": "TARGET"
+      },
+      {
+       "name": "record_right",
+       "address": "0xd39414",
+       "length": 3000,
+       "shown": "sha256:465b43ac56c4633b",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell00",
+       "address": "0xd773b2",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell01",
+       "address": "0xd773ca",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell02",
+       "address": "0xd773d6",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell03",
+       "address": "0xd773e2",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell04",
+       "address": "0xd773ee",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell05",
+       "address": "0xdc7c06",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell06",
+       "address": "0xdc7c12",
+       "length": 2,
+       "shown": "0500",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell07",
+       "address": "0xdc7c2e",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell08",
+       "address": "0xdc7c3a",
+       "length": 2,
+       "shown": "0500",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell09",
+       "address": "0xdc7c42",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell10",
+       "address": "0xdc7c4e",
+       "length": 2,
+       "shown": "0500",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell11",
+       "address": "0xdc7c56",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell12",
+       "address": "0xdc7c62",
+       "length": 2,
+       "shown": "0500",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell13",
+       "address": "0xdc7c6a",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell14",
+       "address": "0xdc7c76",
+       "length": 2,
+       "shown": "0500",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell15",
+       "address": "0xeb4d28",
+       "length": 2,
+       "shown": "240f",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell16",
+       "address": "0xeb4d74",
+       "length": 2,
+       "shown": "240f",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell17",
+       "address": "0xeb4d9a",
+       "length": 2,
+       "shown": "240f",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell18",
+       "address": "0xeb4dc0",
+       "length": 2,
+       "shown": "240f",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell19",
+       "address": "0xeb4de6",
+       "length": 2,
+       "shown": "240f",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell20",
+       "address": "0xeb51c2",
+       "length": 2,
+       "shown": "5000",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell21",
+       "address": "0xeb520e",
+       "length": 2,
+       "shown": "5000",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell22",
+       "address": "0xeb5234",
+       "length": 2,
+       "shown": "5000",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell23",
+       "address": "0xeb525a",
+       "length": 2,
+       "shown": "5000",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell24",
+       "address": "0xeb5280",
+       "length": 2,
+       "shown": "5000",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell25",
+       "address": "0xeb561a",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell26",
+       "address": "0xeb561e",
+       "length": 2,
+       "shown": "0901",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell27",
+       "address": "0xeb5636",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell28",
+       "address": "0xeb563a",
+       "length": 2,
+       "shown": "0901",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell29",
+       "address": "0xeb5644",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell30",
+       "address": "0xeb5648",
+       "length": 2,
+       "shown": "0901",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell31",
+       "address": "0xeb5652",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell32",
+       "address": "0xeb5656",
+       "length": 2,
+       "shown": "0901",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell33",
+       "address": "0xeb5660",
+       "length": 2,
+       "shown": "d600",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell34",
+       "address": "0xeb5664",
+       "length": 2,
+       "shown": "0901",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell35",
+       "address": "0xeb57c8",
+       "length": 2,
+       "shown": "2f00",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell36",
+       "address": "0xeb57d0",
+       "length": 2,
+       "shown": "b007",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell37",
+       "address": "0xeb57e4",
+       "length": 2,
+       "shown": "2f00",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell38",
+       "address": "0xeb57ec",
+       "length": 2,
+       "shown": "b007",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell39",
+       "address": "0xeb57f2",
+       "length": 2,
+       "shown": "2f00",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell40",
+       "address": "0xeb57fa",
+       "length": 2,
+       "shown": "b007",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell41",
+       "address": "0xeb5800",
+       "length": 2,
+       "shown": "2f00",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell42",
+       "address": "0xeb5808",
+       "length": 2,
+       "shown": "b007",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell43",
+       "address": "0xeb580e",
+       "length": 2,
+       "shown": "2f00",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell44",
+       "address": "0xeb5816",
+       "length": 2,
+       "shown": "b007",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell45",
+       "address": "0x010cd675",
+       "length": 1,
+       "shown": "27",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell46",
+       "address": "0x010cd69d",
+       "length": 1,
+       "shown": "98",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell47",
+       "address": "0x010cd6b1",
+       "length": 1,
+       "shown": "07",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell48",
+       "address": "0x010cd6c5",
+       "length": 1,
+       "shown": "05",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell49",
+       "address": "0x010cd6d9",
+       "length": 1,
+       "shown": "28",
+       "state": "TARGET"
+      },
+      {
+       "name": "cell50",
+       "address": "0x010cd701",
+       "length": 1,
+       "shown": "2f",
+       "state": "TARGET"
+      },
+      {
+       "name": "record50_left",
+       "address": "0xd39fcc",
+       "length": 3000,
+       "shown": "sha256:88a84439fac78034",
+       "state": "STOCK"
+      },
+      {
+       "name": "record50_right",
+       "address": "0xd3ab84",
+       "length": 3000,
+       "shown": "sha256:9d863c91dfae26f2",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_00",
+       "address": "0xd773be",
+       "length": 2,
+       "shown": "f601",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_01",
+       "address": "0xdc7c1a",
+       "length": 2,
+       "shown": "f601",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_02",
+       "address": "0xdc7c26",
+       "length": 2,
+       "shown": "0b00",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_03",
+       "address": "0xeb4d4e",
+       "length": 2,
+       "shown": "540c",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_04",
+       "address": "0xeb51e8",
+       "length": 2,
+       "shown": "4000",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_05",
+       "address": "0xeb5628",
+       "length": 2,
+       "shown": "f601",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_06",
+       "address": "0xeb562c",
+       "length": 2,
+       "shown": "2902",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_07",
+       "address": "0xeb57d6",
+       "length": 2,
+       "shown": "2800",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_08",
+       "address": "0xeb57de",
+       "length": 2,
+       "shown": "4906",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_09",
+       "address": "0x010cd676",
+       "length": 1,
+       "shown": "47",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_10",
+       "address": "0x010cd68a",
+       "length": 1,
+       "shown": "02",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_11",
+       "address": "0x010cd69e",
+       "length": 1,
+       "shown": "30",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_12",
+       "address": "0x010cd6b2",
+       "length": 1,
+       "shown": "06",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_13",
+       "address": "0x010cd6c6",
+       "length": 1,
+       "shown": "0b",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_14",
+       "address": "0x010cd6da",
+       "length": 1,
+       "shown": "20",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell50_15",
+       "address": "0x010cd702",
+       "length": 1,
+       "shown": "28",
+       "state": "STOCK"
+      },
+      {
+       "name": "cell32_00",
+       "address": "0x010cd689",
+       "length": 1,
+       "shown": "01",
+       "state": "STOCK"
+      },
+      {
+       "name": "rawbuf_size0",
+       "address": "0x02580cd8",
+       "length": 4,
+       "shown": "005a6d01",
+       "state": "TARGET"
+      },
+      {
+       "name": "rawbuf_size1",
+       "address": "0x02580cec",
+       "length": 4,
+       "shown": "005a6d01",
+       "state": "TARGET"
+      },
+      {
+       "name": "rawbuf_size2",
+       "address": "0x02580d00",
+       "length": 4,
+       "shown": "005a6d01",
+       "state": "TARGET"
+      },
+      {
+       "name": "rawbuf_size3",
+       "address": "0x02580df0",
+       "length": 4,
+       "shown": "005a6d01",
+       "state": "TARGET"
+      },
+      {
+       "name": "stored_record_0x820",
+       "address": "0x025daeac",
+       "length": 368,
+       "shown": "sha256:7b9e09496fe9828d",
+       "state": "OTHER (not counted: filled at run time)"
+      },
+      {
+       "name": "stored_record_0x880",
+       "address": "0x025db18c",
+       "length": 368,
+       "shown": "sha256:f69b9f891aa2cb0b",
+       "state": "OTHER (not counted: filled at run time)"
+      },
+      {
+       "name": "stored_record_0x890",
+       "address": "0x025db2fc",
+       "length": 368,
+       "shown": "sha256:aa15a0450b63be22",
+       "state": "OTHER (not counted: filled at run time)"
+      },
+      {
+       "name": "stored_record_0x8c0",
+       "address": "0x025db46c",
+       "length": 368,
+       "shown": "sha256:8603a0dc6c3caf20",
+       "state": "OTHER (not counted: filled at run time)"
+      },
+      {
+       "name": "stored_record_0x8d0",
+       "address": "0x025db5dc",
+       "length": 368,
+       "shown": "sha256:1c730bb751153325",
+       "state": "OTHER (not counted: filled at run time)"
+      },
+      {
+       "name": "stored_record_0x830",
+       "address": "0x025db01c",
+       "length": 368,
+       "shown": "sha256:10efa842e2dca462",
+       "state": "OTHER (not counted: filled at run time)"
+      },
+      {
+       "name": "outsize",
+       "address": "0x0199ecc4",
+       "length": 4,
+       "shown": "000f7008",
+       "state": "STOCK"
+      },
+      {
+       "name": "outsize_guard0",
+       "address": "0x0199ecbc",
+       "length": 8,
+       "shown": "000f70083e040000",
+       "state": "STOCK"
+      },
+      {
+       "name": "outsize_guard1",
+       "address": "0x0199ecc8",
+       "length": 4,
+       "shown": "d9020000",
+       "state": "STOCK"
+      },
+      {
+       "name": "k16_word0",
+       "address": "0x0199eeb0",
+       "length": 4,
+       "shown": "00000000",
+       "state": "STOCK"
+      },
+      {
+       "name": "k16_word1",
+       "address": "0x025b71dc",
+       "length": 4,
+       "shown": "d8915b02",
+       "state": "STOCK"
+      },
+      {
+       "name": "k16_word2",
+       "address": "0x025b71d8",
+       "length": 4,
+       "shown": "46040000",
+       "state": "STOCK"
+      },
+      {
+       "name": "k16_word3",
+       "address": "0x0199ecc8",
+       "length": 4,
+       "shown": "d9020000",
+       "state": "STOCK"
+      },
+      {
+       "name": "k16_word4",
+       "address": "0x0199ecc4",
+       "length": 4,
+       "shown": "000f7008",
+       "state": "STOCK"
+      },
+      {
+       "name": "screen0",
+       "address": "0x1f5f9c",
+       "length": 4,
+       "shown": "03000000",
+       "state": "STOCK"
+      },
+      {
+       "name": "screen1",
+       "address": "0xe99e68",
+       "length": 4,
+       "shown": "00002600",
+       "state": "STOCK"
+      },
+      {
+       "name": "screen2",
+       "address": "0xe99e6c",
+       "length": 4,
+       "shown": "80029401",
+       "state": "STOCK"
+      },
+      {
+       "name": "screen3",
+       "address": "0xe99ec8",
+       "length": 4,
+       "shown": "00002600",
+       "state": "STOCK"
+      },
+      {
+       "name": "screen4",
+       "address": "0xe99ecc",
+       "length": 4,
+       "shown": "80029401",
+       "state": "STOCK"
+      }
+     ],
+     "libmpr": {
+      "spans": 13,
+      "stock": 13,
+      "other": 0,
+      "designs": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "avcam": {
+      "spans": 621,
+      "stock": 621,
+      "other": 0,
+      "designs": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "playback_words": {
+      "stock": 8,
+      "target": 0,
+      "other": 0
+     },
+     "avcam_guards": [
+      "guard unit_rows_0_2 0x393648 len 48  SAME",
+      "guard clip_rows_2_7 0x39158c len 96  SAME",
+      "guard descriptors_0_3 0x3936e8 len 576  SAME"
+     ],
+     "problem_lines": [
+      "!! truncated at 2048 bytes",
+      "!! truncated at 2048 bytes"
+     ],
+     "pages": 60,
+     "encoder_designs": {
+      "L19": {
+       "design": "ogfile2560_hs_s_a6700_v2",
+       "spans_holding_it": 0,
+       "of": 107,
+       "state": "not applied"
+      },
+      "I19": {
+       "design": "ogfilesi2560_a6700_v1",
+       "spans_holding_it": 0,
+       "of": 17,
+       "state": "not applied"
+      },
+      "M19": {
+       "design": "ogfile2560_full_a6700_v1",
+       "spans_holding_it": 0,
+       "of": 483,
+       "state": "not applied"
+      },
+      "K19": {
+       "design": "ogfile57r260_a6700_v1",
+       "spans_holding_it": 0,
+       "of": 455,
+       "state": "not applied"
+      },
+      "R19": {
+       "design": "pbmpr_a6700_v1",
+       "spans_holding_it": 0,
+       "of": 1,
+       "state": "not applied"
+      }
+     },
+     "encoder_state": "stock",
+     "stored_records": {
+      "0x820": "applied (NTSC)",
+      "0x880": "applied (NTSC)",
+      "0x890": "applied (NTSC)",
+      "0x8c0": "applied (NTSC)",
+      "0x8d0": "applied (NTSC)",
+      "0x830": "stock (NTSC)"
+     },
+     "kernel_command_line": "init=/sbin/init ramdisk_size=8192 rw noatime slab_max_order=0 page_alloc.minkb=128 page_alloc.lokb=2048 page_alloc.hikb=3072 swiotlb=noforce threadirqs manage.irqd=129 pcie_pme=nomsi pcie_hp=nomsi coredump.coremode=1 heap_profile.records=0 adrs_conv.debug=1 adrs_conv.null=Y wdt.timeout=500 warm.mode=2 warm.zerolen=64 basic.prof_path=/log/ssbi_prof.bin udif.perr_enable=0 coherent_pool=384K cfg.uart=1 exception.stop=1 error.remote=2 pm.pasr0=0xFC dwc3.dwc3_typec_flipped=1 pcie.noaer1=1 pcie.noaer2=1 pcie.vboost1=4 pcie.vboost2=4 pcie.aspm0=3 pcie.aspm1=3 pcie.aspm2=3 pcie.aspm4=3 pcie.tmo1=1 pcie.axitmo1=1 pcie.tmo2=1 pcie.axitmo2=1 pcie.prsntmo1=50 pcie.prsntH_1=50 pcie.prsntL1_1=0 pcie.prsntL2_1=0 pcie.prsntmo2=50 pcie.prsntH_2=50 pcie.prsntL1_2=0 pcie.prsntL2_2=0 error.abt_o=17,6 error.abt_i0=17,5 error.led=18,0 pm.poff=18,6 error.alg_i=17,17 ip=off root=/dev/ram0 rootfstype=ext2 console=ttynull0 exception.reboot=1 wdt.mode=1 stack_usage=0 initrd=0x408000000,0x1000000 boottime=0x00020000@0x400020000 klog.addr=0x400040000 klog.size=0x40000 pm.resume=0x403E21050 pm.sus_error=0x403E21064 wbi_memclr=0x403E210EC mem=4G memrsv=0x400000@0x402000000 tmonitor.addr=0x402000000 tmonitor.size=0x400000 tmonitor.mask=0xF memrsv=0x00001000@0x400000000 memrsv=0x00060000@0x400020000 memrsv=0x01000000@0x401000000:ex memrsv=0x00200000@0x403e00000:uc memrsv=0x00C00000@0x404000000 memrsv=0x00400000@0x404C00000:uc memrsv=0x01000000@0x405000000 memrsv=0x00200000@0x410000000 memrsv=0x0BE00000@0x410200000:uc memrsv=0x02000000@0x422000000 memrsv=0x0C400000@0x424000000 memrsv=0xCFC00000@0x430400000:uc wbimem=0x00022000@0x403E00000 wbimem=0x00780000@0x405000000 wbimem=0x00224000@0x410200000 wbimem=0x00BA0000@0x410524000",
+     "kernel_version": "Linux version 4.9.337-scel+ (jp10239@dic-build-scm-u20-005) (gcc version 6.4.0 (20201211 (Sony CE Linux 14.0.1.0)) ) #1 SMP PREEMPT Sat May 24 03:39:03 JST 2025",
+     "main_log_lines": 626,
+     "decoded": {
+      "sensor_registers": {
+       "rows": 154,
+       "rows_equal_per_column": [
+        84,
+        145,
+        144,
+        132,
+        86,
+        131,
+        128,
+        132,
+        144,
+        144,
+        128,
+        43,
+        84,
+        79
+       ],
+       "closest_column": 1,
+       "modes_using_it": [
+        "0x820",
+        "0x880",
+        "0x890",
+        "0x8c0",
+        "0x8d0"
+       ],
+       "columns_with_the_same_score": [
+        1
+       ],
+       "rows_differing_from_it": [
+        [
+         3,
+         "0x11c7b84",
+         231,
+         39
+        ],
+        [
+         5,
+         "0x11c7b8c",
+         144,
+         152
+        ],
+        [
+         6,
+         "0x11c7b90",
+         6,
+         7
+        ],
+        [
+         7,
+         "0x11c7ba4",
+         9,
+         5
+        ],
+        [
+         8,
+         "0x11c7bac",
+         34,
+         40
+        ],
+        [
+         9,
+         "0x11c7bc4",
+         2,
+         121
+        ],
+        [
+         10,
+         "0x11c7bd0",
+         41,
+         47
+        ],
+        [
+         12,
+         "0x11c7bf8",
+         2,
+         10
+        ],
+        [
+         35,
+         "0x11c7cd8",
+         0,
+         8
+        ]
+       ],
+       "design_rows": {
+        "L5": {
+         "stock": 0,
+         "applied": 6,
+         "of": 6
+        },
+        "T5": {
+         "stock": 1,
+         "applied": 1,
+         "of": 7
+        }
+       }
+      },
+      "matrix": {
+       "other_bytes_as_file": true,
+       "steps": {
+        "L5": {
+         "stock": 0,
+         "applied": 6,
+         "of": 6
+        },
+        "Q5": {
+         "stock": 7,
+         "applied": 0,
+         "of": 7
+        },
+        "T5": {
+         "stock": 1,
+         "applied": 1,
+         "of": 7
+        }
+       }
+      },
+      "stored_records": {
+       "0x7e0": {
+        "index": 0,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "0000000001010101009c20880000000001000a0100a3a4ac010000000600000000000071e007000008010000de08000001e3840008010000de08000001e384000000000003000000000000000000100002000c00000f0c0006000000000012001800020008007008080002000000000000000000100010000000fc0e04000c0000000400120018000200080070080800020000000000000000000000030000000100000000000800008f01000000470c101300005a070000b9000000b1a100000000020002856f046f04030d00100010ab9520000026630e0100000000000100020002000102050572011f006f04a4ad57083800f0073800f0070101a604e40302002dbf37000000000000000000000000000000300115000005a58c101300005a070000b9000000b1a100000000010002856f046f04030d00100010ab9520000026630e0100000000000100020001000102050572011f006f04a4ad57083800f0073800f0070101a5040904ffff20a9"
+       },
+       "0x7e2": {
+        "index": 1,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "00000000010101010095a1200000000001000a01003595bc010000000600000000000084e207000008010000c61100000000000008010000c6110000000000000000000003000000000000000000100002000c00000f0c0006000000000012001800020008007008080002000000000000000000100010000000fc0e04000c0000000400120018000200080070080800020000000000000000000000030000000100000000000800002d0100000005220813000056070000b900000056a1000000000200014ce308e308030d00100010562b410000b4630e0100000000000100020002000102870400f01e00e308af09af103800ec073800ec070101a604e40302002bad3700000000000000000000000000000030011500002785150813000056070000b900000056a1000000000100014ce308e308030d00100010562b410000b4630e0100000000000100020001000102870400f01e00e308af09af103800ec073800ec070101a5040904ffff07ff"
+       },
+       "0x820": {
+        "index": 2,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 57,
+        "offsets": [
+         "0x6",
+         "0x7",
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0x66",
+         "0x67",
+         "0x8c",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xbc",
+         "0xbd",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xe8",
+         "0xe9",
+         "0xea",
+         "0xee",
+         "0xef",
+         "0xf2",
+         "0xf4",
+         "0xf5",
+         "0xf6",
+         "0xf8",
+         "0xf9",
+         "0xfe",
+         "0xff",
+         "0x102",
+         "0x103",
+         "0x10a",
+         "0x10b",
+         "0x116",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x148",
+         "0x149",
+         "0x152",
+         "0x153"
+        ],
+        "record": "000000000101a5bf0029152f0000000001000b0101a4a56f02000000060000000001012e2008000054010000c80d000001150a0054010000c80d000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400240f040002000000000000000000080038000000ce0b020000000000a00b0e000400000000005000000000000000000000000600000003000000020000000000010000cb01000000a5acf217000076090000b90000003ed80200000002000161e406e406040c00100010562b41000084630e0100c40900000100020002000102b525f8984700e406ac02af10ce005412ce00541201018600d60002002021010000008600d60000000000000000001c00050000ed6027f217000076090000b9000000945e0000000001000161e406e406040c00100010562b41000084630e0100c409b0070100020001000102b5254f7a0100e406ac02af101f0061001f006100010165000901ffffe520"
+       },
+       "0x830": {
+        "index": 3,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "000000000101010100e425ad0000000001000b0101c521a10200000006000000000101a53008000068010000040d000001773c0068010000040d000001773c0006000000030000000000000000001000cc000c00ec150c00d000000000002200180002000400540c040002000000000000000000080038000000ce0b020000000000a00b0e000400000000004000000002000000000000000600000003000000020000000000010000e001000000e4f00f190000040a0000b9000000fbbc02000000020001ad82068206040c00100010562b410000e8630e0100c40900000100020002000102d45d1aba3d00820620e3af10c800cd0fc800cd0f01013001f601020091c5010000003001f60100000000000000001c000b0000a5bdb10f190000040a0000b9000000246400000000010001ad82068206040c00100010562b410000e8630e0100c40949060100020001000102d45d73400100820620e3af102100520021005200010165002902ffffc204"
+       },
+       "0x880": {
+        "index": 4,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 55,
+        "offsets": [
+         "0x6",
+         "0x7",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0x66",
+         "0x67",
+         "0x8c",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xbc",
+         "0xbd",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xe8",
+         "0xe9",
+         "0xea",
+         "0xee",
+         "0xef",
+         "0xf2",
+         "0xf4",
+         "0xf5",
+         "0xf6",
+         "0xf8",
+         "0xf9",
+         "0xfe",
+         "0xff",
+         "0x102",
+         "0x103",
+         "0x10a",
+         "0x10b",
+         "0x116",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x148",
+         "0x149",
+         "0x152",
+         "0x153",
+         "0x154"
+        ],
+        "record": "000000000101a5bf000027050000000001000b0101b1b3210200000006000000000101818008000054010000c80d000001150a0054010000c80d000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400240f040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000050000000000000000000000006000000030000000200000000000100008101000000b944f217000076090000b90000003ed80200000002000125e406e406040c00100010562b410000a9630e0100c40900000100020002000102a5a9f8984700e4069591af10ce005412ce00541201018600d600020011b5010000008600d60000000000000000001c00050000a415e1f217000076090000b9000000945e0000000001000125e406e406040c00100010562b410000a9630e0100c409b0070100020001000102a5a94f7a0100e4069591af101f0061001f006100010165000901ffff00b0"
+       },
+       "0x890": {
+        "index": 5,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 58,
+        "offsets": [
+         "0x6",
+         "0x7",
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0x66",
+         "0x67",
+         "0x8c",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xbc",
+         "0xbd",
+         "0xbe",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xe8",
+         "0xe9",
+         "0xea",
+         "0xee",
+         "0xef",
+         "0xf2",
+         "0xf4",
+         "0xf5",
+         "0xf6",
+         "0xf8",
+         "0xf9",
+         "0xfe",
+         "0xff",
+         "0x102",
+         "0x103",
+         "0x10a",
+         "0x10b",
+         "0x116",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x148",
+         "0x149",
+         "0x152"
+        ],
+        "record": "000000000101a5bf000b260f0000000002000b01013107a10200000006000000000101429008000068010000040d000001773c0068010000040d000001773c000600000003000000000000000000100022000c0040170c002600000000002200180002000400240f040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000050000000000000000000000006000000030000000200000000000100000501000000a03d0f190000040a0000b9000000150303000000020001a4040d040d040c00100010ab56820000e5630e0100c40900000100020002000102a1a525cf4b00040dabf85e21da006813da00681301018600d6000200b7ac010000008600d60000000000000000001c0005000005e5b60f190000040a0000b9000000246400000000010001a4040d040d040c00100010ab56820000e5630e0100c409b0070100020001000102a1a58f900100040dabf85e212100670021006700010165000901ffff21b1"
+       },
+       "0x8c0": {
+        "index": 6,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 57,
+        "offsets": [
+         "0x6",
+         "0x7",
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0x66",
+         "0x67",
+         "0x8c",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xbc",
+         "0xbd",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xe8",
+         "0xe9",
+         "0xea",
+         "0xee",
+         "0xef",
+         "0xf2",
+         "0xf4",
+         "0xf5",
+         "0xf6",
+         "0xf8",
+         "0xf9",
+         "0xfe",
+         "0xff",
+         "0x102",
+         "0x103",
+         "0x10a",
+         "0x10b",
+         "0x116",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x148",
+         "0x149",
+         "0x152",
+         "0x153"
+        ],
+        "record": "000000000101a5bf00a325470000000001000b0101a0862d020000000600000000010134c0080000540100003a11000001150a00540100003a11000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400240f040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000050000000000000000000000006000000030000000200000000000100002101000000cda5f217000076090000b90000003ed802000000020001ac9d089d08040c001000102b76510000a1630e0100c409000001000200020001020285f89847009d08a7a1db14ce005412ce00541201018600d60002000403010000008600d60000000000000000001c00050000ec81aff217000076090000b9000000945e00000000010001ac9d089d08040c001000102b76510000a1630e0100c409b007010002000100010202854f7a01009d08a7a1db141f0061001f006100010165000901ffff85f4"
+       },
+       "0x8d0": {
+        "index": 7,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 56,
+        "offsets": [
+         "0x6",
+         "0x7",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x23",
+         "0x66",
+         "0x67",
+         "0x8c",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xbc",
+         "0xbd",
+         "0xbe",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xe8",
+         "0xe9",
+         "0xea",
+         "0xee",
+         "0xef",
+         "0xf2",
+         "0xf4",
+         "0xf5",
+         "0xf6",
+         "0xf8",
+         "0xf9",
+         "0xfe",
+         "0xff",
+         "0x102",
+         "0x103",
+         "0x10a",
+         "0x10b",
+         "0x116",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x148",
+         "0x149",
+         "0x152",
+         "0x153",
+         "0x154"
+        ],
+        "record": "000000000101a5bf0000010d0000000001000b010188e8000200000006000000000101a5d0080000680100004a100000018b0a00680100004a100000018b0a000600000003000000000000000000100022000c0040170c002600000000002200180002000400240f040002000000000000000000080038000000ce0b020000000000a00b0e000400000000005000000000000000000000000600000003000000020000000000010000a501000000e7a109190000010a0000b90000002802030000000200012725082508040c001000102b765100008f630e0100c409000001000200020001028085dfb74b002508a745db14da006213da00621301018600d6000200a5f7010000008600d60000000000000000001c00050000054dec09190000010a0000b90000000664000000000100012725082508040c001000102b765100008f630e0100c409b00701000200010001028085149001002508a745db142100660021006600010165000901ffff31a4"
+       },
+       "0xaa0": {
+        "index": 8,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "000000000301030100dc043d0000000001000b01018192240200000006000000000101a0a00a00004601000098030000012e13004601000098030000012e1300000000000200000000000000000004005c0104006c0504006c05000000001c000800020004000c03040002000000000000000000080000000600320c00000000000000000e00040000000000300000000a0000000000000000000000020000000200000000000100002301000000a5052a17000012090000b9000000e40d02000000020004a4cc01cc01040c00100010d64a10000034630e0100c40900000100020002000102a9ec24d00d00cc01a5612c049200890392008903030206048503020081b11200000056012c01000000000000000000001300003534a52a17000012090000b9000000ac5a00000000010004a4cc01cc01040c00100010d64a10000034630e0100c4099e010100020001000102a9ec9cd90000cc01a5612c041e0038001e00380001010100a903ffff8595"
+       },
+       "0xae0": {
+        "index": 9,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "00000000030103010005e3e60000000001000c0101096dc50200000006000000000101ace00a0000b801000054050000011f0a00b801000054050000011f0a000000000002000000000000000000040032000400c00704004204000000001c000800020004005c04040002000000000000000000080000000600320c00000000000000000a000400000000004400000000000000000000000000000002000000020000000000010000a5010000008820691e00003c0c0000b90000001bea0200000002000260aa02aa02050b00100010ab9520000026630e0100d007000001000200020001029fc400a91a00aa028ea55708cf00d306cf00d306030288008d0102002580120000002c00840000000000000000000000090000046955691e00003c0c0000b9000000da610000000001000260aa02aa02050b00100010ab9520000026630e0100d007410201000200010001029fc4dc9f0100aa028ea5570822006a0022006a0001010100c901ffff1104"
+       },
+       "0xb20": {
+        "index": 10,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "000000000301030100eca4a70000000001000c0101d7ada50200000006000000000101a4200b0000b8010000aa0a000000000000b8010000aa0a0000000000000000000002000000000000000000040032000400c00704004204000000001c000800020004005c04040002000000000000000000080000000600320c00000000000000000a000400000000004400000000000000000000000000000002000000020000000000010000b101000000f1e5641e0000390c0000b90000008fe9020000000200013455055505050b00100010562b4100007d630e0100d00700000100020002000102caa400a41a005505f784af10cf00d206cf00d206030288008d010200a528120000002c00840000000000000000000000090000b78825641e0000390c0000b9000000c861000000000100013455055505050b00100010562b4100007d630e0100d00741020100020001000102caa48e9f01005505f784af1022006a0022006a0001010100c901ffffd5b5"
+       },
+       "0xbc0": {
+        "index": 11,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "000000000301030100a5112e0000000001000c010105a19d020000000600000000010189c00b0000b8010000520d0000011f0a00b8010000520d0000011f0a000000000002000000000000000000040032000400c00704004204000000001c000800020004005c04040002000000000000000000080000000600320c00000000000000000a000400000000004400000000000000000000000000000002000000020000000000010000c7010000008d25691e00003c0c0000b90000001bea0200000002000104a906a906050b001000102b76510000b3630e0100d00700000100020002000102af3500a91a00a906e72ddb14cf00d306cf00d306030288008d01020025fd120000002c008400000000000000000000000900001f6daf691e00003c0c0000b9000000da610000000001000104a906a906050b001000102b76510000b3630e0100d00741020100020001000102af35dc9f0100a906e72ddb1422006a0022006a0001010100c901ffffc502"
+       },
+       "0x2820": {
+        "index": 12,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "0000000001010101000437600000000001000b01019035930200000006000000000101812028000054010000c80d000001150a0054010000c80d000001150a0006000000030000000000000000001000ae020c0028120c00b202000000002200180002000600380a060002000000000000000000080038000000ce0b020000000000a00b0e0004000000000036000000000000000000000006000000030000000200000000000100002e0100000037b6f217000076090000b9000000c0660200000002000103e406e406040c00100010562b41000085630e0100c409000001000200020001022bafa3523000e4062181af10b1005f0cb1005f0c010112030203020095a1010000001203020300000000000000001c00100000a7a487f217000076090000b9000000945e0000000001000103e406e406040c00100010562b41000085630e0100c4093c0501000200010001022baf5bff0000e4062181af101f0041001f004100010165001903ffff2d37"
+       },
+       "0x2830": {
+        "index": 13,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "000000000101010100aca4450000000001000b0101a9670d0200000006000000000101133028000068010000040d000001773c0068010000040d000001773c0006000000030000000000000000001000ae020c0028120c00b202000000002200180002000600380a060002000000000000000000080038000000ce0b020000000000a00b0e0004000000000036000000000000000000000006000000030000000200000000000100008401000000c2810f190000040a0000b9000000ea8a020000000200018d82068206040c00100010562b41000084630e0100c4090000010002000200010284a0522a33008206e8f4af10bb00190dbb00190d010112030203020067a7010000001203020300000000000000001c001000009da4e80f190000040a0000b90000002464000000000100018d82068206040c00100010562b41000084630e0100c4093c05010002000100010284a0610e01008206e8f4af102100450021004500010165001903ffff3d0f"
+       },
+       "0x28c0": {
+        "index": 14,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 28,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "000000000101010100e510240000000001000b010174ebec020000000600000000010181c0280000540100003a11000001150a00540100003a11000001150a0006000000030000000000000000001000ae020c0028120c00b202000000002200180002000600380a060002000000000000000000080038000000ce0b020000000000a00b0e00040000000000360000000000000000000000060000000300000002000000000001000095010000008489f217000076090000b9000000c06602000000020001b59d089d08040c001000102b7651000024630e0100c40900000100020002000102b5eba35230009d08e166db14b1005f0cb1005f0c0101120302030200bd35010000001203020300000000000000001c0010000000f10df217000076090000b9000000945e00000000010001b59d089d08040c001000102b7651000024630e0100c4093c050100020001000102b5eb5bff00009d08e166db141f0041001f004100010165001903ffff2de5"
+       },
+       "0x28d0": {
+        "index": 15,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "00000000010101010025e9800000000001000b0101014481020000000600000000010165d0280000680100004a100000018b0a00680100004a100000018b0a0006000000030000000000000000001000ae020c0028120c00b202000000002200180002000600380a060002000000000000000000080038000000ce0b020000000000a00b0e000400000000003600000000000000000000000600000003000000020000000000010000a50100000083b009190000010a0000b9000000228a02000000020001f925082508040c001000102b76510000f2630e0100c409000001000200020001029c359d1a330025088db1db14bb00150dbb00150d01011203020302002791010000001203020300000000000000001c0010000007cca009190000010a0000b9000000066400000000010001f925082508040c001000102b76510000f2630e0100c4093c0501000200010001029c350e0e010025088db1db142100450021004500010165001903ffffb698"
+       },
+       "0x5c0": {
+        "index": 16,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "0500000001010101008429a10000000001000b0101a4a5a5020000000600000000010181c0050000540100003a11000001150a00540100003a11000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400440c040002000000000000000000080038000000ce0b020000000000a00b0e00040000000000400000000000000000000000060000000300000002000000000001000034010000002195f217000076090000b9000000958c02000000020001a09d089d08040c001000102b76510000a0630e0100c40900000100020002000102850f8c003a009d08f164db14ba00d90eba00d90e01018600fe0102000434010000008600fe0100000000000000001c000b0000a4a419f217000076090000b9000000945e00000000010001a09d089d08040c001000102b76510000a0630e0100c40940060100020001000102850fa52e01009d08f164db141f004d001f004d00010165002902ffff35a7"
+       },
+       "0x5d0": {
+        "index": 17,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "05000000010101010044a2250000000001000b010185af220200000006000000000101e2d0050000680100004a100000018b0a00680100004a100000018b0a000600000003000000000000000000100022000c0040170c002600000000002200180002000400440c040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000040000000000000000000000006000000030000000200000000000100008c01000000c5dc09190000010a0000b900000024b202000000020001a725082508040c001000102b76510000a0630e0100c40900000100020002000102c04523573d002508e581db14c500b40fc500b40f01018600fe0102006801010000008600fe0100000000000000001c000b00008124ed09190000010a0000b9000000066400000000010001a725082508040c001000102b76510000a0630e0100c40940060100020001000102c045104001002508e581db142100520021005200010165002902ffffa484"
+       },
+       "0x5000": {
+        "index": 18,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 27,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "0200000003010601001405c70000000001000b01010401e50200000006000000000101e50050000046010000600e0000012e130046010000600e0000012e1300000000000200000000000000000004000a000400100804001a04000000001800040004000200ae02020004000000000000000000080000000600320c00000000000000000e000400000000005600000000000000000000000000000002000000020000000000010000870100000099032a17000012090000b9000000b27a02000000020001af30073007040c00100010562b41000081630e0100401f0000010002000200010200a4fe250c003007a705af10a9001c03a9001c03030410000f000200a5ef340000000400000000000000000000000000000000213daf2a17000012090000b9000000ac5a00000000010001af30073007040c00100010562b41000081630e0100401f6601010002000100010200a4e28501003007a705af101e0064001e006400010101001900ffff62d9"
+       },
+       "0x5002": {
+        "index": 19,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000201020100ed1c450000000001000b01012123840200000006000000000101ad0250000046010000600e0000012e130046010000600e0000012e1300000000000200000000000000000008000a000800180c08000600000000001c000a00080006001008060006000000000000000000080000000600320c00000000000000001000040000000000b0020000000000000000000000000000020000000200000000000800000e01000000a5243b20000012090000b900000057630d0000000300010530073007040c00100010562b410000a7630e0100d00700000100020003000102c2212d8d2400300729c0af107b035b097b035b09020209000900020070a504000000000000003600000002000400000000000076e3f13b20000012090000b9000000ac5a000000000100010530073007040c00100010562b410000a7630e0100d00722040100020001000102c2210f2f0c00300729c0af1020001e0320001e03010101001900ffff4f14"
+       },
+       "0x5020": {
+        "index": 20,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000301030100f3a9b40000000001000b01011325a40200000006000000000101142050000046010000600e0000012e130046010000600e0000012e1300000000000200000000000000000004000a000400100804001a04000000001c000800060004005e05040006000000000000000000080000000600320c00000000000000000e0004000000000056000000000000000000000000000000020000000200000000000100002301000000af872a17000012090000b9000000f69e020000000200017630073007040c00100010562b41000024630e010088130000010002000200010287240d55180030078d86af10b7003b06b7003b06030210000d0002004ea5120000000400040000000000000000000000000000e8a0b52a17000012090000b9000000ac5a000000000100017630073007040c00100010562b41000024630e01008813c60201000200010001028724e285010030078d86af101e0064001e006400010101001900ffff856c"
+       },
+       "0x5200": {
+        "index": 21,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 28,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000301060100a5d1a20000000001000b01010080c10200000006000000000101a4005200004601000030070000012e13004601000030070000012e1300000000000200000000000000000004000a000400100804001a04000000001800040004000200ae02020004000000000000000000080000000600320c00000000000000000e000400000000005600000000000000000000000000000002000000020000000000010000800100000028a52a17000012090000b9000000b27a02000000020002ac98039803040c00100010ab9520000020630e0100401f000001000200020001023119fe250c009803b9345708a9001c03a9001c03030410000f00020080bd3400000004000000000000000000000000000000008609212a17000012090000b9000000ac5a00000000010002ac98039803040c00100010ab9520000020630e0100401f660101000200010001023119e28501009803b93457081e0064001e006400010101001900ffffa1b1"
+       },
+       "0x5220": {
+        "index": 22,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000301030100b3e1010000000001000b0101a3ada4020000000600000000010123205200004601000030070000012e13004601000030070000012e1300000000000200000000000000000004000a000400100804001a04000000001c000800060004005e05040006000000000000000000080000000600320c00000000000000000e0004000000000056000000000000000000000000000000020000000200000000000100002501000000cd712a17000012090000b9000000f69e020000000200022598039803040c00100010ab9520000001630e010088130000010002000200010205b10d5518009803c18c5708b7003b06b7003b06030210000d000200c527120000000400040000000000000000000000000000052d8d2a17000012090000b9000000ac5a000000000100022598039803040c00100010ab9520000001630e01008813c602010002000100010205b1e28501009803c18c57081e0064001e006400010101001900ffffa7e7"
+       },
+       "0x5400": {
+        "index": 23,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 28,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e"
+        ],
+        "record": "020000000301060100c5059d0000000001000b01012ca5bd0200000006000000000101af005400004601000098030000012e13004601000098030000012e1300000000000200000000000000000004000a000400100804001a04000000001800040004000200ae02020004000000000000000000080000000600320c00000000000000000e00040000000000560000000000000000000000000000000200000002000000000001000086010000001cb52a17000012090000b9000000b27a0200000002000491cc01cc01040c00100010d64a100000ed630e0100401f0000010002000200010205a7fe250c00cc012fad2c04a9001c03a9001c03030410000f0002008508340000000400000000000000000000000000000000e789052a17000012090000b9000000ac5a0000000001000491cc01cc01040c00100010d64a100000ed630e0100401f6601010002000100010205a7e2850100cc012fad2c041e0064001e006400010101001900ffff8700"
+       },
+       "0x8000": {
+        "index": 24,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 22,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000101010100a794010000000001000b0100952d0100000000060000000000002d00800000a2010000360b000001291600a2010000360b000001291600000000000200000000000000000010000c001a0000041a003814000000001200180008001400aa0214000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000100008401000000ec2b481c0000a10b0000b9000000696801000000020001649b059b05040c00100010562b41000027630e0100000000000100020002000102a115797c0f009b054565af107400f7037400f703010100000000020009c9010000000000000000000000000000000000000000238300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000404"
+       },
+       "0xa000": {
+        "index": 25,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 27,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000101010100a531240000000001000e0101849d080200000006000000000101a500a00000600400000a11000000000000600400000a11000000000000000000000100000000000000000010000c001a0030181a0008000000000022001800080014002010140008000000000000000000080000000600320c000002000000460c080004000000000056000000000000000000000000000000010000000200000000000100002d01000000f5e0884800001d1f0000b9000000c8b10a0000000200010085088508060a00100010560d090100e4630e0100200300000100020002000102068755d5fa008508a423da43fd023740fd023740010100000000020087a501000000000000002a0000000000000000000000001b75c5884800001d1f0000b9000000c8d9000000000100010085088508060a00100010560d090100e4630e01002003000001000200010001020687c73905008508a423da435000560150005601010101001900ffff252d"
+       },
+       "0xa100": {
+        "index": 26,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 28,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000101010100a9c1400000000001000c010124002f0200000006000000000101c700a10000b80100000c11000000000000b80100000c11000000000000000000000200000000000000000010000c001a0030181a0008000000000022001800080014002010140008000000000000000000080000000600320c000002000000460c0a0004000000000056000000000000000000000000000000020000000200000000000100002801000000df10641e0000390c0000b9000000c83f040000000200012486088608050b00100010e42c680000b0630e010040060000010002000200010291d4ab8a62008608f825ab1a30013a1930013a190101000000000200a58501000000000000002a00000000000000000000000024b4a5641e0000390c0000b9000000c861000000000100012486088608050b00100010e42c680000b0630e010040060000010002000100010291d48e0d02008608f825ab1a2200870022008700010101001900ffffc9b6"
+       },
+       "0xc000": {
+        "index": 27,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000301060100e0bfa60000000001000b0101a49c850200000006000000000101a100c00000460100005403000000000000460100005403000000000000000000000200000000000000000004000a000400100804001a04000000001800040004000200ae02020004000000000000000000080000000600320c00000000000000000e0004000000000056000000000000000000000000000000020000000200000000000100000501000000b8ce241700000f090000b9000000e4790200000002000164aa01aa01040c00100010ab110f0000b4630e0100401f0000010002000200010265e30e220c00aa016485dc03a9001b03a9001b03030410000f000200c58834000000040000000000000000000000000000000065a0a4241700000f090000b90000008f5a0000000001000164aa01aa01040c00100010ab110f0000b4630e0100401f6601010002000100010265e364850100aa016485dc031e0064001e006400010101001900ffff2f9d"
+       },
+       "0xc100": {
+        "index": 28,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 28,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000301060100b502a60000000001000b0101a5a72f02000000060000000001012000c10000460100005403000000000000460100005403000000000000000000000200000000000000000004000a000400100804001a04000000001800040004000200ae02020004000000000000000000080000000600320c00000000000000000e000400000000005600000000000000000000000000000002000000020000000000010000ac010000000f2d241700000f090000b9000000e47902000000020001adaa01aa01040c00100010ab110f0000b7630e0100401f0000010002000200010287090e220c00aa018484dc03a9001b03a9001b03030410000f0002000565340000000400000000000000000000000000000000b50091241700000f090000b90000008f5a00000000010001adaa01aa01040c00100010ab110f0000b7630e0100401f66010100020001000102870964850100aa018484dc031e0064001e006400010101001900ffff08a5"
+       },
+       "0xe000": {
+        "index": 29,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 23,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "020000000101010100b32df30000000001000c010002a34100000000060000000000000500e00000b8010000d402000000000000b8010000d4020000000000000000000001000000000000000000080000000600320c00000000000000000a00040000000000b00200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000800002e01000000a98d2b120000390c0000b9000000c861000000000300012f6a016a01050b0010001072481100007f630e010000000000010002000100010206c5726c10006a01a5f56d0422003404220034040101010019000200afa70000000000000000000000000000000000000000008113b100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000658d"
+       },
+       "0xe010": {
+        "index": 30,
+        "all_zero": false,
+        "closest_emulation": "ntsc",
+        "bytes_differing_from_emulation": 29,
+        "offsets": [
+         "0x9",
+         "0xa",
+         "0xb",
+         "0x15",
+         "0x16",
+         "0x17",
+         "0x23",
+         "0xa9",
+         "0xae",
+         "0xaf",
+         "0xc5",
+         "0xd5",
+         "0xe6",
+         "0xe7",
+         "0xee",
+         "0xef",
+         "0x102",
+         "0x103",
+         "0x119",
+         "0x11a",
+         "0x11b",
+         "0x131",
+         "0x141",
+         "0x152",
+         "0x153",
+         "0x15a",
+         "0x15b",
+         "0x16e",
+         "0x16f"
+        ],
+        "record": "0000000001010101002537970000000001000a0100a590c101000000060000000000000610e0000008010000c40800000000000008010000c4080000000000000000000003000000000000000000100002000c00000f0c0006000000000012001800020008007008080002000000000000000000100010000000fc0e04000c0000000400120018000200080070080800020000000000000000000000030000000100000000000800008501000000ad810813000056070000b900000056a100000000020002e162046204030d0010001000242000002d630e0100000000000100020002000102708500f01e006204cc013a083800ec073800ec070101a604e4030200a526370000000000000000000000000000003001150000b5f5ac0813000056070000b900000056a100000000010002e162046204030d0010001000242000002d630e0100000000000100020001000102708500f01e006204cc013a083800ec073800ec070101a5040904fffff5a7"
+       }
+      },
+      "design_mode_windows": {
+       "0x820": {
+        "state": "applied (NTSC)",
+        "window": [
+         3876,
+         214
+        ],
+        "pdaf_rows": 80,
+        "sampling_ratio": [
+         1,
+         1,
+         165,
+         191
+        ]
+       },
+       "0x830": {
+        "state": "stock (NTSC)",
+        "window": [
+         3156,
+         502
+        ],
+        "pdaf_rows": 64,
+        "sampling_ratio": [
+         1,
+         1,
+         1,
+         1
+        ]
+       },
+       "0x880": {
+        "state": "applied (NTSC)",
+        "window": [
+         3876,
+         214
+        ],
+        "pdaf_rows": 80,
+        "sampling_ratio": [
+         1,
+         1,
+         165,
+         191
+        ]
+       },
+       "0x890": {
+        "state": "applied (NTSC)",
+        "window": [
+         3876,
+         214
+        ],
+        "pdaf_rows": 80,
+        "sampling_ratio": [
+         1,
+         1,
+         165,
+         191
+        ]
+       },
+       "0x8c0": {
+        "state": "applied (NTSC)",
+        "window": [
+         3876,
+         214
+        ],
+        "pdaf_rows": 80,
+        "sampling_ratio": [
+         1,
+         1,
+         165,
+         191
+        ]
+       },
+       "0x8d0": {
+        "state": "applied (NTSC)",
+        "window": [
+         3876,
+         214
+        ],
+        "pdaf_rows": 80,
+        "sampling_ratio": [
+         1,
+         1,
+         165,
+         191
+        ]
+       }
+      },
+      "size_table": [
+       [
+        1024,
+        682,
+        662
+       ],
+       [
+        1024,
+        682,
+        662
+       ],
+       [
+        8192,
+        4320,
+        1182
+       ],
+       [
+        8192,
+        4320,
+        1087
+       ],
+       [
+        7680,
+        4320,
+        1182
+       ],
+       [
+        7680,
+        4320,
+        1087
+       ],
+       [
+        4096,
+        2160,
+        1086
+       ],
+       [
+        4096,
+        2160,
+        729
+       ],
+       [
+        3840,
+        2160,
+        1086
+       ],
+       [
+        3840,
+        2160,
+        729
+       ],
+       [
+        2048,
+        1080,
+        1086
+       ],
+       [
+        2048,
+        1080,
+        661
+       ],
+       [
+        1920,
+        1080,
+        1086
+       ],
+       [
+        1920,
+        1080,
+        661
+       ],
+       [
+        1920,
+        1080,
+        1086
+       ],
+       [
+        1920,
+        1080,
+        1274
+       ],
+       [
+        1920,
+        1080,
+        1086
+       ],
+       [
+        1440,
+        1080,
+        661
+       ],
+       [
+        1280,
+        720,
+        1086
+       ],
+       [
+        1280,
+        720,
+        661
+       ],
+       [
+        720,
+        480,
+        1086
+       ],
+       [
+        1440,
+        1080,
+        661
+       ],
+       [
+        720,
+        576,
+        1086
+       ],
+       [
+        1440,
+        1080,
+        661
+       ]
+      ],
+      "raw_write_buffer_words": {
+       "stock": 0,
+       "new": 4,
+       "other": 0,
+       "held": [
+        "005a6d01",
+        "005a6d01",
+        "005a6d01",
+        "005a6d01"
+       ]
+      },
+      "output_words": {
+       "stock": 1,
+       "new": 0,
+       "other": 0,
+       "held": [
+        "000f7008"
+       ]
+      },
+      "k16_words": {
+       "stock": 5,
+       "new": 0,
+       "other": 0,
+       "held": [
+        "00000000",
+        "d8915b02",
+        "46040000",
+        "d9020000",
+        "000f7008"
+       ]
+      },
+      "display": {
+       "panel_types": {
+        "rear": 3,
+        "rear_aspect": "3:2",
+        "second": 2,
+        "second_aspect": "4:3"
+       },
+       "fit_16x9_picture": {
+        "on_4x3_panel": 3,
+        "on_3x2_panel": 3
+       },
+       "frame_rectangles_16x9_picture": {
+        "cpActAfWindow": {
+         "row0": [
+          0,
+          60,
+          640,
+          360
+         ],
+         "row1": [
+          0,
+          38,
+          640,
+          404
+         ],
+         "row2": [
+          0,
+          60,
+          640,
+          360
+         ]
+        },
+        "cpActTrackingFrame": {
+         "row0": [
+          0,
+          60,
+          640,
+          360
+         ],
+         "row1": [
+          0,
+          38,
+          640,
+          404
+         ],
+         "row2": [
+          0,
+          60,
+          640,
+          360
+         ]
+        }
+       },
+       "screen_words": {
+        "stock": 5,
+        "new": 0,
+        "other": 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
