@@ -1,0 +1,13 @@
+A6700 2.00 step K16: apply the 5.76K coprocessor words og57cp_a6700_v1 (output 5760x3840, four scaler units, the larger output buffer: 5 words)
+OUTCOME: DONE
+DONE: every site holds the target bytes (apply)
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

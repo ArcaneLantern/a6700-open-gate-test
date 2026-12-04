@@ -1,0 +1,14 @@
+A6700 2.00 step T5: apply the exact 3:2 sensor-side TEST design ogsq32_a6700_v1 (the window 5952x3968 from row 94 in the same five modes: 52 table cells, the two picture records and the five stored records)
+OUTCOME: DONE
+DONE: all 59 sites hold the target bytes (apply)
+the stored records are the NTSC (60 Hz) variant; 30 bytes of each are a site
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

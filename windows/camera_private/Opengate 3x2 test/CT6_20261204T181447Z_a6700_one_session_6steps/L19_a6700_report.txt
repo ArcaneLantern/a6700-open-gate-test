@@ -1,0 +1,13 @@
+A6700 2.00 step L19: apply the encoder-side design ogfile2560_hs_s_a6700_v2 (101 + 4 sites, and the MP4 headers say 3840x2560: 2 more)
+OUTCOME: DONE
+DONE: every site holds the target bytes (apply)
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

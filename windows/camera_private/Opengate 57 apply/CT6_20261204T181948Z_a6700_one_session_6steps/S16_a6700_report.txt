@@ -1,0 +1,13 @@
+A6700 2.00 step S16: apply the screen words lcdfill_a6700_v2 (the 3:2 rear screen filled with the whole picture, and the focus-frame rectangles: 5 words)
+OUTCOME: DONE
+DONE: every site holds the target bytes (apply)
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

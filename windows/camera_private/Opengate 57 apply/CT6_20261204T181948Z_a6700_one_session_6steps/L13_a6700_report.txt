@@ -1,0 +1,13 @@
+A6700 2.00 step L13: apply the raw write buffer dmmwb_a6700_v1 (four memory-manager words: the movie raw write buffer holds 3,980 rows of 6,016 bytes)
+OUTCOME: DONE
+DONE: all four sites hold the target bytes (apply)
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

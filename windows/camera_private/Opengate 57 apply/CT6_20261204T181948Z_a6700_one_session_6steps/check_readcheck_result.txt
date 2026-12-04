@@ -1,0 +1,2000 @@
+a6700read a6700read_v1 check for ILCE-6700 2.00; read-only
+== file /proc/version
+Linux version 4.9.337-scel+ (jp10239@dic-build-scm-u20-005) (gcc version 6.4.0 (20201211 (Sony CE Linux 14.0.1.0)) ) #1 SMP PREEMPT Sat May 24 03:39:03 JST 2025
+
+== end 161 bytes
+== file /proc/cmdline
+ init=/sbin/init ramdisk_size=8192 rw noatime slab_max_order=0 page_alloc.minkb=128 page_alloc.lokb=2048 page_alloc.hikb=3072 swiotlb=noforce threadirqs manage.irqd=129 pcie_pme=nomsi pcie_hp=nomsi coredump.coremode=1 heap_profile.records=0 adrs_conv.debug=1 adrs_conv.null=Y wdt.timeout=500 warm.mode=2 warm.zerolen=64 basic.prof_path=/log/ssbi_prof.bin udif.perr_enable=0 coherent_pool=384K cfg.uart=1 exception.stop=1 error.remote=2 pm.pasr0=0xFC dwc3.dwc3_typec_flipped=1 pcie.noaer1=1 pcie.noaer2=1 pcie.vboost1=4 pcie.vboost2=4 pcie.aspm0=3 pcie.aspm1=3 pcie.aspm2=3 pcie.aspm4=3 pcie.tmo1=1 pcie.axitmo1=1 pcie.tmo2=1 pcie.axitmo2=1 pcie.prsntmo1=50 pcie.prsntH_1=50 pcie.prsntL1_1=0 pcie.prsntL2_1=0 pcie.prsntmo2=50 pcie.prsntH_2=50 pcie.prsntL1_2=0 pcie.prsntL2_2=0 error.abt_o=17,6 error.abt_i0=17,5 error.led=18,0 pm.poff=18,6 error.alg_i=17,17 ip=off root=/dev/ram0 rootfstype=ext2 console=ttynull0 exception.reboot=1 wdt.mode=1 stack_usage=0 initrd=0x408000000,0x1000000 boottime=0x00020000@0x400020000 klog.addr=0x400040000 klog.size=0x40000 pm.resume=0x403E21050 pm.sus_error=0x403E21064 wbi_memclr=0x403E210EC mem=4G memrsv=0x400000@0x402000000 tmonitor.addr=0x402000000 tmonitor.size=0x400000 tmonitor.mask=0xF memrsv=0x00001000@0x400000000 memrsv=0x00060000@0x400020000 memrsv=0x01000000@0x401000000:ex memrsv=0x00200000@0x403e00000:uc memrsv=0x00C00000@0x404000000 memrsv=0x00400000@0x404C00000:uc memrsv=0x01000000@0x405000000 memrsv=0x00200000@0x410000000 memrsv=0x0BE00000@0x410200000:uc memrsv=0x02000000@0x422000000 memrsv=0x0C400000@0x424000000 memrsv=0xCFC00000@0x430400000:uc wbimem=0x00022000@0x403E00000 wbimem=0x00780000@0x405000000 wbimem=0x00224000@0x410200000 wbimem=0x00BA0000@0x410524000
+
+== end 1724 bytes
+== file /proc/iomem
+dffe0000-dffeffff : MEM
+  dffe0000-dffeffff : 0000:00:00.0
+f1000000-f1000fff : /soc/serial@f1000000
+  f1000000-f1000fff : /soc/serial@f1000000
+f1001000-f1001fff : /soc/serial@f1001000
+  f1001000-f1001fff : /soc/serial@f1001000
+f1002000-f1002fff : /soc/serial@f1002000
+  f1002000-f1002fff : /soc/serial@f1002000
+f1003000-f1003fff : /soc/serial@f1003000
+  f1003000-f1003fff : /soc/serial@f1003000
+f1004000-f1004fff : /soc/serial@f1004000
+  f1004000-f1004fff : /soc/serial@f1004000
+f1012000-f1012fff : /soc/i2c0
+f1013000-f1013fff : /soc/i2c1
+f1017000-f1017fff : /soc/spi0@F1017000
+  f1017000-f1017fff : ssp-pl022
+f1018000-f1018fff : /soc/spi1@F1018000
+  f1018000-f1018fff : ssp-pl022
+f1019000-f1019fff : /soc/spi2@F1019000
+  f1019000-f1019fff : ssp-pl022
+f101a000-f101afff : /soc/spi3@F101A000
+  f101a000-f101afff : ssp-pl022
+f101b000-f101bfff : /soc/spi4@F101B000
+  f101b000-f101bfff : ssp-pl022
+f1057000-f1057fff : /soc/mdma@F1057000
+f10cc100-f10d0fff : /soc/usbs/usb@0
+f11c0000-f11fffff : phy_reg
+f7000000-f737ffff : ctrlreg
+400000000-4ffffffff : System RAM
+  400080000-40062ffff : Kernel code
+  400680000-40072efff : Kernel data
+
+== end 1130 bytes
+== file /proc/mounts
+devtmpfs /dev devtmpfs rw,relatime,size=108768k,nr_inodes=27192,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+/dev/nflasha7 / ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+none /sys sysfs rw,relatime 0 0
+none /sys/kernel/debug debugfs rw,relatime 0 0
+/dev/nflasha2 /setting vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha3 /system vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha8 /cp vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha12 /cert vfat rw,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,batch_sync,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha18 /lens vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha10 /tmp vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha15 /usr ext2 ro,sync,noatime,nodiratime,errors=continue 0 0
+/dev/nflasha10 /etc vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha10 /var vfat rw,sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+none /tmp_wbshd tmpfs rw,relatime 0 0
+nodev /dev/cgroup cgroup rw,relatime,cpuset 0 0
+/dev/nflasha11 /log vfat rw,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,batch_sync,posix_attr,avoid_dlink,errors=remount-ro 0 0
+none /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+/dev/nflasha22 /usr/data/ai_dict/usr vfat rw,dirsync,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+none /tmp_ipsec tmpfs rw,sync,dirsync,noatime,size=128k 0 0
+none /tmp_cloud tmpfs rw,sync,dirsync,noatime,size=128k 0 0
+none /tmp_network tmpfs rw,sync,dirsync,noatime,size=1024k 0 0
+none /tmp_bt tmpfs rw,sync,dirsync,noatime,size=1024k 0 0
+/dev/nflasha30 /usr/data/lut vfat rw,dirsync,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro 0 0
+/dev/nflasha6 /tmp/jiritsu vfat rw,sync,dirsync,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,avoid_dlink,errors=remount-ro 0 0
+
+== end 2702 bytes
+== file /proc/modules
+usbg_storage 81920 0 - Live 0xffffff8000cc0000
+usbg_stillimage 32768 0 - Live 0xffffff8000cb2000
+wlanMemoryAllocator 16384 0 - Live 0xffffff8000caa000 (PO)
+usb_storage 32768 0 - Live 0xffffff8000c9c000
+sd_mod 40960 0 - Live 0xffffff8000c8c000
+sr_mod 24576 0 - Live 0xffffff8000c81000
+cdrom 32768 1 sr_mod, Live 0xffffff8000c74000
+scsi_mod 135168 3 usb_storage,sd_mod,sr_mod, Live 0xffffff8000c44000
+usb_current 16384 0 - Live 0xffffff8000c3c000 (P)
+xhci_plat_hcd 16384 0 - Live 0xffffff8000c33000
+xhci_hcd 126976 1 xhci_plat_hcd, Live 0xffffff8000c0b000
+liro 90112 0 - Live 0xffffff8000bea000 (PO)
+usb_buspwr 24576 1 - Live 0xffffff8000bdf000 (PO)
+usb_beets 86016 1 usb_buspwr, Live 0xffffff8000bc2000 (PO)
+usbg_buspower 20480 0 - Live 0xffffff8000bb8000
+codec_drv 20480 0 - Live 0xffffff8000baf000 (PO)
+mmc_drv 327680 1 - Live 0xffffff8000b47000 (PO)
+ms_drv 147456 0 - Live 0xffffff8000b15000 (PO)
+nvme 28672 0 - Live 0xffffff8000b09000
+nvme_core 32768 1 nvme, Live 0xffffff8000afb000
+mcmn_drv 172032 5 mmc_drv,ms_drv, Live 0xffffff8000ac2000 (PO)
+compass 12288 0 - Live 0xffffff8000abc000 (PO)
+grm_ma 36864 0 - Live 0xffffff8000aae000 (PO)
+upm 327680 0 - Live 0xffffff8000a47000 (PO)
+kikilog 73728 1 - Live 0xffffff8000a2e000 (PO)
+usb_extcmd 20480 0 - Live 0xffffff8000a24000
+usbg_sen 49152 0 - Live 0xffffff8000a12000
+usb_portMonitor 36864 0 - Live 0xffffff8000a04000 (PO)
+icdt 20480 1 liro, Live 0xffffff80009fa000 (PO)
+dmm 3600384 1 liro, Live 0xffffff8000682000 (PO)
+stream2 16384 2 - Live 0xffffff800067a000 (PO)
+stream 16384 0 - Live 0xffffff8000672000 (PO)
+udate 32768 0 - Live 0xffffff8000665000 (PO)
+indctr 20480 0 - Live 0xffffff800065b000 (PO)
+ioexp 24576 1 indctr, Live 0xffffff8000650000 (PO)
+input 45056 0 - Live 0xffffff800063f000 (PO)
+osal_ulogio 53248 0 - Live 0xffffff800062a000 (PO)
+backup 106496 12 liro,usb_beets,mcmn_drv,upm,kikilog,usb_portMonitor,dmm,udate,indctr,ioexp,input,osal_ulogio, Live 0xffffff8000606000 (PO)
+utimer 45056 0 - Live 0xffffff80005f5000 (PO)
+pcie_if 45056 0 - Live 0xffffff80005e3000 (PO)
+osal_uipc 77824 23 liro,usb_buspwr,usb_beets,codec_drv,mmc_drv,ms_drv,mcmn_drv,grm_ma,upm,kikilog,usb_portMonitor,icdt,dmm,udate,indctr,ioexp,input,osal_ulogio,backup,utimer,pcie_if, Live 0xffffff80005c9000 (PO)
+osal_utm 16384 16 liro,usb_buspwr,usb_beets,codec_drv,mcmn_drv,upm,kikilog,usb_portMonitor,icdt,dmm,udate,osal_ulogio,backup,utimer,pcie_if,osal_uipc, Live 0xffffff80005c1000 (PO)
+ldec 20480 0 - Live 0xffffff80005b7000 (PO)
+pcieatu 20480 1 liro, Live 0xffffff80005ad000 (PO)
+pci_ep_cp 16384 0 - Live 0xffffff80005a5000 (PO)
+emmc 233472 12 - Live 0xffffff8000557000 (PO)
+crypt_emmc 16384 1 emmc, Live 0xffffff800054f000 (PO)
+dma330 598016 4 liro,ldec,emmc, Live 0xffffff80004b6000 (PO)
+devno 12288 14 usb_buspwr,usb_beets,mmc_drv,ms_drv,mcmn_drv,kikilog,usb_portMonitor,stream2,stream,backup,osal_uipc,ldec,emmc,dma330, Live 0xffffff80004b0000 (PO)
+
+== end 2897 bytes
+== file /proc/meminfo
+MemTotal:         234240 kB
+MemFree:            2808 kB
+MemAvailable:      83300 kB
+Buffers:            1292 kB
+Cached:            85896 kB
+SwapCached:            0 kB
+Active:           128548 kB
+Inactive:          45216 kB
+Active(anon):      86836 kB
+Inactive(anon):     3588 kB
+Active(file):      41712 kB
+Inactive(file):    41628 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 8 kB
+Writeback:             0 kB
+AnonPages:         86820 kB
+Mapped:          3705880 kB
+Shmem:              3620 kB
+Slab:              27528 kB
+SReclaimable:       4320 kB
+SUnreclaim:        23208 kB
+KernelStack:        8000 kB
+PageTables:         8644 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      117120 kB
+Committed_AS:    1973684 kB
+VmallocTotal:   263061440 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+
+== end 1081 bytes
+== file /proc/self/status
+Name:	im.elf
+Umask:	0022
+State:	S (sleeping)
+Tgid:	534
+Ngid:	0
+Pid:	534
+PPid:	1
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	64
+Groups:	 
+VmPeak:	 5772564 kB
+VmSize:	 5740220 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	 3783000 kB
+VmRSS:	 3783000 kB
+RssAnon:	   82856 kB
+RssFile:	 3697920 kB
+RssShmem:	    2224 kB
+VmData:	 1859128 kB
+VmStk:	     132 kB
+VmExe:	      36 kB
+VmLib:	  104168 kB
+VmPTE:	    8516 kB
+VmPMD:	      32 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+Threads:	186
+SigQ:	0/849
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000180030000
+CapInh:	0000000000000000
+CapPrm:	0000003fffffffff
+CapEff:	0000003fffffffff
+CapBnd:	0000003fffffffff
+CapAmb:	0000000000000000
+Speculation_Store_Bypass:	unknown
+Cpus_allowed:	7
+Cpus_allowed_list:	0-2
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	16660
+nonvoluntary_ctxt_switches:	3217
+
+== end 930 bytes
+== file /proc/self/maps
+00400000-00409000 r-xp 00000000 fc:8f 56908                              /usr/bin/im.elf
+00418000-00419000 r--p 00008000 fc:8f 56908                              /usr/bin/im.elf
+00419000-0041a000 rw-p 00009000 fc:8f 56908                              /usr/bin/im.elf
+0041a000-013ef000 rw-p 00000000 00:00 0                                  [heap]
+7e567d0000-7e567d1000 ---p 00000000 00:00 0 
+7e567d1000-7e56fd0000 rw-p 00000000 00:00 0 
+7e58fd0000-7e58fd1000 ---p 00000000 00:00 0 
+7e58fd1000-7e597d0000 rw-p 00000000 00:00 0 
+7e597d0000-7e597d1000 ---p 00000000 00:00 0 
+7e597d1000-7e59fd0000 rw-p 00000000 00:00 0 
+7e59fd0000-7e59fd1000 ---p 00000000 00:00 0 
+7e59fd1000-7e5a7d0000 rw-p 00000000 00:00 0 
+7e5a7d0000-7e5a7d1000 ---p 00000000 00:00 0 
+7e5a7d1000-7e5afd0000 rw-p 00000000 00:00 0 
+7e5afd0000-7e5afd1000 ---p 00000000 00:00 0 
+7e5afd1000-7e5b7d0000 rw-p 00000000 00:00 0 
+7e5b7d0000-7e5b7d1000 ---p 00000000 00:00 0 
+7e5b7d1000-7e5bfd0000 rw-p 00000000 00:00 0 
+7e5bfd0000-7e5bfd1000 ---p 00000000 00:00 0 
+7e5bfd1000-7e5c7d0000 rw-p 00000000 00:00 0 
+7e5c7d0000-7e607d0000 rw-s 416000000 00:06 2170                          /dev/stream2
+7e607d0000-7e607d1000 ---p 00000000 00:00 0 
+7e607d1000-7e60fd0000 rw-p 00000000 00:00 0 
+7e60fd0000-7e60fd1000 ---p 00000000 00:00 0 
+7e60fd1000-7e617d0000 rw-p 00000000 00:00 0 
+7e617d0000-7e617d1000 ---p 00000000 00:00 0 
+7e617d1000-7e61fd0000 rw-p 00000000 00:00 0 
+7e6273d000-7e62fd0000 r--p 00000000 fc:8f 10267                          /usr/share/app/image_02_32_IPSX.uxc
+7e62fd0000-7e62fd1000 ---p 00000000 00:00 0 
+7e62fd1000-7e637d0000 rw-p 00000000 00:00 0 
+7e637d0000-7e637d1000 ---p 00000000 00:00 0 
+7e637d1000-7e63fd0000 rw-p 00000000 00:00 0 
+7e63fd0000-7e63fd1000 ---p 00000000 00:00 0 
+7e63fd1000-7e647d0000 rw-p 00000000 00:00 0 
+7e647d0000-7e66002000 r--p 00000000 fc:8f 10322                          /usr/share/app/image_01_32_IPSX.uxc
+7e66002000-7e67996000 r--p 00000000 fc:8f 10254                          /usr/share/app/image_00_32_IPSX.uxc
+7e67996000-7e67997000 ---p 00000000 00:00 0 
+7e67997000-7e68196000 rw-p 00000000 00:00 0 
+7e68196000-7e68197000 ---p 00000000 00:00 0 
+7e68197000-7e68996000 rw-p 00000000 00:00 0 
+7e68a96000-7e68a97000 ---p 00000000 00:00 0 
+7e68a97000-7e69296000 rw-p 00000000 00:00 0 
+7e69296000-7e69297000 ---p 00000000 00:00 0 
+7e69297000-7e69a96000 rw-p 00000000 00:00 0 
+7e69a96000-7e69a97000 ---p 00000000 00:00 0 
+7e69a97000-7e6a296000 rw-p 00000000 00:00 0 
+7e6a296000-7e6a297000 ---p 00000000 00:00 0 
+7e6a297000-7e6bf0e000 rw-p 00000000 00:00 0 
+7e6bf0e000-7e6bf0f000 ---p 00000000 00:00 0 
+7e6bf0f000-7e6c70e000 rw-p 00000000 00:00 0 
+7e6c70e000-7e6c70f000 ---p 00000000 00:00 0 
+7e6c70f000-7e6cf0e000 rw-p 00000000 00:00 0 
+7e6cf0e000-7e6cf0f000 ---p 00000000 00:00 0 
+7e6cf0f000-7e6d70e000 rw-p 00000000 00:00 0 
+7e6d70e000-7e6d70f000 ---p 00000000 00:00 0 
+7e6d70f000-7e6df0e000 rw-p 00000000 00:00 0 
+7e6df0e000-7e6df0f000 ---p 00000000 00:00 0 
+7e6df0f000-7e6e75e000 rw-p 00000000 00:00 0 
+7e6e75e000-7e6e75f000 ---p 00000000 00:00 0 
+7e6e75f000-7e6efae000 rw-p 00000000 00:00 0 
+7e6efae000-7e6efaf000 ---p 00000000 00:00 0 
+7e6efaf000-7e6f7fe000 rw-p 00000000 00:00 0 
+7e6f7fe000-7e6f7ff000 ---p 00000000 00:00 0 
+7e6f7ff000-7e7004e000 rw-p 00000000 00:00 0 
+7e7004e000-7e7004f000 ---p 00000000 00:00 0 
+7e7004f000-7e7089e000 rw-p 00000000 00:00 0 
+7e7089e000-7e7089f000 ---p 00000000 00:00 0 
+7e7089f000-7e710ee000 rw-p 00000000 00:00 0 
+7e710ee000-7e710ef000 ---p 00000000 00:00 0 
+7e710ef000-7e7193e000 rw-p 00000000 00:00 0 
+7e7193e000-7e7193f000 ---p 00000000 00:00 0 
+7e7193f000-7e7218e000 rw-p 00000000 00:00 0 
+7e7218e000-7e7218f000 ---p 00000000 00:00 0 
+7e7218f000-7e7298e000 rw-p 00000000 00:00 0 
+7e7298e000-7e7298f000 ---p 00000000 00:00 0 
+7e7298f000-7e7318e000 rw-p 00000000 00:00 0 
+7e7318e000-7e7320a000 rw-s 410268000 00:06 2057                          /dev/mem
+7e7320a000-7f4f20a000 rw-s 00000000 00:06 2170                           /dev/stream2
+7f4f20a000-7f4f20b000 ---p 00000000 00:00 0 
+7f4f20b000-7f4fa0a000 rw-p 00000000 00:00 0 
+7f4fa0a000-7f4fa0b000 ---p 00000000 00:00 0 
+7f4fa0b000-7f5020a000 rw-p 00000000 00:00 0 
+7f5020a000-7f5020b000 ---p 00000000 00:00 0 
+7f5020b000-7f50a0a000 rw-p 00000000 00:00 0 
+7f50a0a000-7f50a0b000 ---p 00000000 00:00 0 
+7f50a0b000-7f5120a000 rw-p 00000000 00:00 0 
+7f5120a000-7f5120b000 ---p 00000000 00:00 0 
+7f5120b000-7f51a0a000 rw-p 00000000 00:00 0 
+7f51a0a000-7f51a0b000 ---p 00000000 00:00 0 
+7f51a0b000-7f5220a000 rw-p 00000000 00:00 0 
+7f5220a000-7f5220b000 ---p 00000000 00:00 0 
+7f5220b000-7f52a0a000 rw-p 00000000 00:00 0 
+7f52a0a000-7f52a0b000 ---p 00000000 00:00 0 
+7f52a0b000-7f5320a000 rw-p 00000000 00:00 0 
+7f5320a000-7f5320b000 ---p 00000000 00:00 0 
+7f5320b000-7f53a0a000 rw-p 00000000 00:00 0 
+7f53a0a000-7f53a0b000 ---p 00000000 00:00 0 
+7f53a0b000-7f5420a000 rw-p 00000000 00:00 0 
+7f5420a000-7f5420b000 ---p 00000000 00:00 0 
+7f5420b000-7f54a0a000 rw-p 00000000 00:00 0 
+7f54a0a000-7f54a0b000 ---p 00000000 00:00 0 
+7f54a0b000-7f5520a000 rw-p 00000000 00:00 0 
+7f5520a000-7f5520b000 ---p 00000000 00:00 0 
+7f5520b000-7f55a0a000 rw-p 00000000 00:00 0 
+7f55a0a000-7f55a0b000 ---p 00000000 00:00 0 
+7f55a0b000-7f5620a000 rw-p 00000000 00:00 0 
+7f5620a000-7f5620b000 ---p 00000000 00:00 0 
+7f5620b000-7f56a0a000 rw-p 00000000 00:00 0 
+7f56a0a000-7f56a0b000 ---p 00000000 00:00 0 
+7f56a0b000-7f5720a000 rw-p 00000000 00:00 0 
+7f5720a000-7f5720b000 ---p 00000000 00:00 0 
+7f5720b000-7f57a0a000 rw-p 00000000 00:00 0 
+7f57a0a000-7f57a0b000 ---p 00000000 00:00 0 
+7f57a0b000-7f5820a000 rw-p 00000000 00:00 0 
+7f5820a000-7f5820b000 ---p 00000000 00:00 0 
+7f5820b000-7f58a0a000 rw-p 00000000 00:00 0 
+7f58a0a000-7f58a0b000 ---p 00000000 00:00 0 
+7f58a0b000-7f5920a000 rw-p 00000000 00:00 0 
+7f5920a000-7f5920b000 ---p 00000000 00:00 0 
+7f5920b000-7f59a0a000 rw-p 00000000 00:00 0 
+7f59a0a000-7f59a0b000 ---p 00000000 00:00 0 
+7f59a0b000-7f5a20a000 rw-p 00000000 00:00 0 
+7f5a20a000-7f5a20b000 ---p 00000000 00:00 0 
+7f5a20b000-7f5aa0a000 rw-p 00000000 00:00 0 
+7f5aa0a000-7f5aa0b000 ---p 00000000 00:00 0 
+7f5aa0b000-7f5b20a000 rw-p 00000000 00:00 0 
+7f5b20a000-7f5b20b000 ---p 00000000 00:00 0 
+7f5b20b000-7f5ba0a000 rw-p 00000000 00:00 0 
+7f5ba0a000-7f5ba0b000 ---p 00000000 00:00 0 
+7f5ba0b000-7f5c20a000 rw-p 00000000 00:00 0 
+7f5c20a000-7f5c20b000 ---p 00000000 00:00 0 
+7f5c20b000-7f5ca0a000 rw-p 00000000 00:00 0 
+7f5ca0a000-7f5ca0b000 ---p 00000000 00:00 0 
+7f5ca0b000-7f5d20a000 rw-p 00000000 00:00 0 
+7f5d20a000-7f5d20b000 ---p 00000000 00:00 0 
+7f5d20b000-7f5da0a000 rw-p 00000000 00:00 0 
+7f5da0a000-7f5da0b000 ---p 00000000 00:00 0 
+7f5da0b000-7f5e20a000 rw-p 00000000 00:00 0 
+7f5e20a000-7f5e20b000 ---p 00000000 00:00 0 
+7f5e20b000-7f5ea0a000 rw-p 00000000 00:00 0 
+7f5ea0a000-7f5ea0b000 ---p 00000000 00:00 0 
+7f5ea0b000-7f5f20a000 rw-p 00000000 00:00 0 
+7f5f20a000-7f5f20b000 ---p 00000000 00:00 0 
+7f5f20b000-7f5fa0a000 rw-p 00000000 00:00 0 
+7f5fa0a000-7f5fa0b000 ---p 00000000 00:00 0 
+7f5fa0b000-7f6020a000 rw-p 00000000 00:00 0 
+7f6020a000-7f6020b000 ---p 00000000 00:00 0 
+7f6020b000-7f60a0a000 rw-p 00000000 00:00 0 
+7f60a0a000-7f60a0b000 ---p 00000000 00:00 0 
+7f60a0b000-7f6120a000 rw-p 00000000 00:00 0 
+7f6120a000-7f6120b000 ---p 00000000 00:00 0 
+7f6120b000-7f61a0a000 rw-p 00000000 00:00 0 
+7f61a0a000-7f61a0b000 ---p 00000000 00:00 0 
+7f61a0b000-7f6220a000 rw-p 00000000 00:00 0 
+7f6220a000-7f6220b000 ---p 00000000 00:00 0 
+7f6220b000-7f62a0a000 rw-p 00000000 00:00 0 
+7f62a0a000-7f62a0b000 ---p 00000000 00:00 0 
+7f62a0b000-7f6320a000 rw-p 00000000 00:00 0 
+7f6320a000-7f6320b000 ---p 00000000 00:00 0 
+7f6320b000-7f63a0a000 rw-p 00000000 00:00 0 
+7f63a0a000-7f63a29000 r-xp 00000000 fc:8f 24537                          /usr/lib/libInfraBluetoothClassic.so
+7f63a29000-7f63a39000 ---p 0001f000 fc:8f 24537                          /usr/lib/libInfraBluetoothClassic.so
+7f63a39000-7f63a3a000 r--p 0001f000 fc:8f 24537                          /usr/lib/libInfraBluetoothClassic.so
+7f63a3a000-7f63a3c000 rw-p 00020000 fc:8f 24537                          /usr/lib/libInfraBluetoothClassic.so
+7f63a3c000-7f63a3d000 ---p 00000000 00:00 0 
+7f63a3d000-7f6423c000 rw-p 00000000 00:00 0 
+7f6423c000-7f64243000 r-xp 00000000 fc:87 103                            /lib/libcrypt-2.25.so
+7f64243000-7f64252000 ---p 00007000 fc:87 103                            /lib/libcrypt-2.25.so
+7f64252000-7f64253000 r--p 00006000 fc:87 103                            /lib/libcrypt-2.25.so
+7f64253000-7f64254000 rw-p 00007000 fc:87 103                            /lib/libcrypt-2.25.so
+7f64254000-7f64282000 rw-p 00000000 00:00 0 
+7f64282000-7f6428f000 r-xp 00000000 fc:8f 24519                          /usr/lib/libInfraSSHManager.so
+7f6428f000-7f6429f000 ---p 0000d000 fc:8f 24519                          /usr/lib/libInfraSSHManager.so
+7f6429f000-7f642a0000 r--p 0000d000 fc:8f 24519                          /usr/lib/libInfraSSHManager.so
+7f642a0000-7f642a1000 rw-p 0000e000 fc:8f 24519                          /usr/lib/libInfraSSHManager.so
+7f642a1000-7f642a2000 ---p 00000000 00:00 0 
+7f642a2000-7f64aa1000 rw-p 00000000 00:00 0 
+7f64aa1000-7f64aa2000 ---p 00000000 00:00 0 
+7f64aa2000-7f652a1000 rw-p 00000000 00:00 0 
+7f652a1000-7f652a2000 ---p 00000000 00:00 0 
+7f652a2000-7f65aa1000 rw-p 00000000 00:00 0 
+7f65aa1000-7f65aa2000 ---p 00000000 00:00 0 
+7f65aa2000-7f662a1000 rw-p 00000000 00:00 0 
+7f662a1000-7f662a2000 ---p 00000000 00:00 0 
+7f662a2000-7f66aa1000 rw-p 00000000 00:00 0 
+7f66aa1000-7f66aa2000 ---p 00000000 00:00 0 
+7f66aa2000-7f672a1000 rw-p 00000000 00:00 0 
+7f672a1000-7f672a2000 ---p 00000000 00:00 0 
+7f672a2000-7f67aa1000 rw-p 00000000 00:00 0 
+7f67aa1000-7f67aa2000 ---p 00000000 00:00 0 
+7f67aa2000-7f682a1000 rw-p 00000000 00:00 0 
+7f682a1000-7f682f6000 r-xp 00000000 fc:8f 24459                          /usr/lib/libwebsockets.so.18
+7f682f6000-7f68305000 ---p 00055000 fc:8f 24459                          /usr/lib/libwebsockets.so.18
+7f68305000-7f68307000 r--p 00054000 fc:8f 24459                          /usr/lib/libwebsockets.so.18
+7f68307000-7f68308000 rw-p 00056000 fc:8f 24459                          /usr/lib/libwebsockets.so.18
+7f68308000-7f68335000 r-xp 00000000 fc:8f 24739                          /usr/lib/libkvsWebrtcSignalingClient.so
+7f68335000-7f68344000 ---p 0002d000 fc:8f 24739                          /usr/lib/libkvsWebrtcSignalingClient.so
+7f68344000-7f68345000 r--p 0002c000 fc:8f 24739                          /usr/lib/libkvsWebrtcSignalingClient.so
+7f68345000-7f68347000 rw-p 0002d000 fc:8f 24739                          /usr/lib/libkvsWebrtcSignalingClient.so
+7f68347000-7f68453000 r-xp 00000000 fc:8f 24585                          /usr/lib/libkvsWebrtcClient.so
+7f68453000-7f68463000 ---p 0010c000 fc:8f 24585                          /usr/lib/libkvsWebrtcClient.so
+7f68463000-7f68464000 r--p 0010c000 fc:8f 24585                          /usr/lib/libkvsWebrtcClient.so
+7f68464000-7f68467000 rw-p 0010d000 fc:8f 24585                          /usr/lib/libkvsWebrtcClient.so
+7f68467000-7f68468000 rw-p 00000000 00:00 0 
+7f68468000-7f68471000 r-xp 00000000 fc:8f 24416                          /usr/lib/libawsiotsdk.so
+7f68471000-7f68480000 ---p 00009000 fc:8f 24416                          /usr/lib/libawsiotsdk.so
+7f68480000-7f68481000 r--p 00008000 fc:8f 24416                          /usr/lib/libawsiotsdk.so
+7f68481000-7f68482000 rw-p 00009000 fc:8f 24416                          /usr/lib/libawsiotsdk.so
+7f68482000-7f6849e000 r-xp 00000000 fc:8f 24521                          /usr/lib/libInfraCCPFStatic.so
+7f6849e000-7f684ad000 ---p 0001c000 fc:8f 24521                          /usr/lib/libInfraCCPFStatic.so
+7f684ad000-7f684ae000 r--p 0001b000 fc:8f 24521                          /usr/lib/libInfraCCPFStatic.so
+7f684ae000-7f684af000 rw-p 0001c000 fc:8f 24521                          /usr/lib/libInfraCCPFStatic.so
+7f684af000-7f684b0000 rw-p 00000000 00:00 0 
+7f684b0000-7f685d1000 r-xp 00000000 fc:8f 24527                          /usr/lib/libInfraCCPF.so
+7f685d1000-7f685e1000 ---p 00121000 fc:8f 24527                          /usr/lib/libInfraCCPF.so
+7f685e1000-7f685e4000 r--p 00121000 fc:8f 24527                          /usr/lib/libInfraCCPF.so
+7f685e4000-7f685e8000 rw-p 00124000 fc:8f 24527                          /usr/lib/libInfraCCPF.so
+7f685e8000-7f685e9000 rw-p 00000000 00:00 0 
+7f685e9000-7f685ea000 ---p 00000000 00:00 0 
+7f685ea000-7f68de9000 rw-p 00000000 00:00 0 
+7f68de9000-7f68dea000 ---p 00000000 00:00 0 
+7f68dea000-7f695e9000 rw-p 00000000 00:00 0 
+7f695e9000-7f69602000 rw-s 410008000 00:06 2057                          /dev/mem
+7f69602000-7f69603000 ---p 00000000 00:00 0 
+7f69603000-7f69e02000 rw-p 00000000 00:00 0 
+7f69e02000-7f69e04000 r-xp 00000000 fc:8f 24718                          /usr/lib/libInfraAppRemoteBoard.so
+7f69e04000-7f69e13000 ---p 00002000 fc:8f 24718                          /usr/lib/libInfraAppRemoteBoard.so
+7f69e13000-7f69e14000 r--p 00001000 fc:8f 24718                          /usr/lib/libInfraAppRemoteBoard.so
+7f69e14000-7f69e15000 rw-p 00002000 fc:8f 24718                          /usr/lib/libInfraAppRemoteBoard.so
+7f69e15000-7f69e16000 ---p 00000000 00:00 0 
+7f69e16000-7f6a615000 rw-p 00000000 00:00 0 
+7f6a615000-7f6a625000 r-xp 00000000 fc:8f 24720                          /usr/lib/libptp.so
+7f6a625000-7f6a634000 ---p 00010000 fc:8f 24720                          /usr/lib/libptp.so
+7f6a634000-7f6a635000 r--p 0000f000 fc:8f 24720                          /usr/lib/libptp.so
+7f6a635000-7f6a637000 rw-p 00010000 fc:8f 24720                          /usr/lib/libptp.so
+7f6a637000-7f6a657000 rw-p 00000000 00:00 0 
+7f6a657000-7f6a78a000 r-xp 00000000 fc:8f 24420                          /usr/lib/libInfraRemote.so
+7f6a78a000-7f6a79a000 ---p 00133000 fc:8f 24420                          /usr/lib/libInfraRemote.so
+7f6a79a000-7f6a7a2000 r--p 00133000 fc:8f 24420                          /usr/lib/libInfraRemote.so
+7f6a7a2000-7f6a7a6000 rw-p 0013b000 fc:8f 24420                          /usr/lib/libInfraRemote.so
+7f6a7a6000-7f6a7cd000 rw-p 00000000 00:00 0 
+7f6a7cd000-7f6a7d6000 r-xp 00000000 fc:8f 24402                          /usr/lib/libInfraNetConnectionManager.so
+7f6a7d6000-7f6a7e5000 ---p 00009000 fc:8f 24402                          /usr/lib/libInfraNetConnectionManager.so
+7f6a7e5000-7f6a7e6000 r--p 00008000 fc:8f 24402                          /usr/lib/libInfraNetConnectionManager.so
+7f6a7e6000-7f6a7e7000 rw-p 00009000 fc:8f 24402                          /usr/lib/libInfraNetConnectionManager.so
+7f6a7e7000-7f6a7e8000 ---p 00000000 00:00 0 
+7f6a7e8000-7f6afe7000 rw-p 00000000 00:00 0 
+7f6afe7000-7f6afe8000 ---p 00000000 00:00 0 
+7f6afe8000-7f6b7e7000 rw-p 00000000 00:00 0 
+7f6b7e7000-7f6b7e8000 ---p 00000000 00:00 0 
+7f6b7e8000-7f6bfe7000 rw-p 00000000 00:00 0 
+7f6bfe7000-7f6bfe8000 ---p 00000000 00:00 0 
+7f6bfe8000-7f6c7e7000 rw-p 00000000 00:00 0 
+7f6c7e7000-7f6c7e8000 ---p 00000000 00:00 0 
+7f6c7e8000-7f6cfe7000 rw-p 00000000 00:00 0 
+7f6cfe7000-7f6cfe8000 ---p 00000000 00:00 0 
+7f6cfe8000-7f6d7e7000 rw-p 00000000 00:00 0 
+7f6d7e7000-7f6d7e8000 ---p 00000000 00:00 0 
+7f6d7e8000-7f6dfe7000 rw-p 00000000 00:00 0 
+7f6dfe7000-7f6dfe8000 ---p 00000000 00:00 0 
+7f6dfe8000-7f6e7e7000 rw-p 00000000 00:00 0 
+7f6e7e7000-7f6e7e8000 ---p 00000000 00:00 0 
+7f6e7e8000-7f6efe7000 rw-p 00000000 00:00 0 
+7f6efe7000-7f6efe8000 ---p 00000000 00:00 0 
+7f6efe8000-7f6f7e7000 rw-p 00000000 00:00 0 
+7f6f7e7000-7f6f81d000 r-xp 00000000 fc:8f 24437                          /usr/lib/libInfraFtpClient.so
+7f6f81d000-7f6f82d000 ---p 00036000 fc:8f 24437                          /usr/lib/libInfraFtpClient.so
+7f6f82d000-7f6f82e000 r--p 00036000 fc:8f 24437                          /usr/lib/libInfraFtpClient.so
+7f6f82e000-7f6f830000 rw-p 00037000 fc:8f 24437                          /usr/lib/libInfraFtpClient.so
+7f6f830000-7f6f831000 ---p 00000000 00:00 0 
+7f6f831000-7f70030000 rw-p 00000000 00:00 0 
+7f70030000-7f70034000 r-xp 00000000 fc:8f 24395                          /usr/lib/libInfraCertificate.so
+7f70034000-7f70044000 ---p 00004000 fc:8f 24395                          /usr/lib/libInfraCertificate.so
+7f70044000-7f70045000 r--p 00004000 fc:8f 24395                          /usr/lib/libInfraCertificate.so
+7f70045000-7f70046000 rw-p 00005000 fc:8f 24395                          /usr/lib/libInfraCertificate.so
+7f70046000-7f70048000 r-xp 00000000 fc:8f 24528                          /usr/lib/libupdatermedia.so
+7f70048000-7f70057000 ---p 00002000 fc:8f 24528                          /usr/lib/libupdatermedia.so
+7f70057000-7f70058000 r--p 00001000 fc:8f 24528                          /usr/lib/libupdatermedia.so
+7f70058000-7f70059000 rw-p 00002000 fc:8f 24528                          /usr/lib/libupdatermedia.so
+7f70059000-7f7005a000 r-xp 00000000 fc:8f 24446                          /usr/lib/libupdatertalk.so
+7f7005a000-7f70069000 ---p 00001000 fc:8f 24446                          /usr/lib/libupdatertalk.so
+7f70069000-7f7006a000 r--p 00000000 fc:8f 24446                          /usr/lib/libupdatertalk.so
+7f7006a000-7f7006b000 rw-p 00001000 fc:8f 24446                          /usr/lib/libupdatertalk.so
+7f7006b000-7f7006f000 r-xp 00000000 fc:8f 24510                          /usr/lib/libupdaterufp.so
+7f7006f000-7f7007f000 ---p 00004000 fc:8f 24510                          /usr/lib/libupdaterufp.so
+7f7007f000-7f70080000 r--p 00004000 fc:8f 24510                          /usr/lib/libupdaterufp.so
+7f70080000-7f70081000 rw-p 00005000 fc:8f 24510                          /usr/lib/libupdaterufp.so
+7f70081000-7f70091000 rw-p 00000000 00:00 0 
+7f70091000-7f70092000 ---p 00000000 00:00 0 
+7f70092000-7f70891000 rw-p 00000000 00:00 0 
+7f70891000-7f70924000 r-xp 00000000 fc:8f 24433                          /usr/lib/libInfraBluetoothLowEnergy.so
+7f70924000-7f70934000 ---p 00093000 fc:8f 24433                          /usr/lib/libInfraBluetoothLowEnergy.so
+7f70934000-7f70935000 r--p 00093000 fc:8f 24433                          /usr/lib/libInfraBluetoothLowEnergy.so
+7f70935000-7f7093e000 rw-p 00094000 fc:8f 24433                          /usr/lib/libInfraBluetoothLowEnergy.so
+7f7093e000-7f7098a000 rw-p 00000000 00:00 0 
+7f7098a000-7f7098b000 ---p 00000000 00:00 0 
+7f7098b000-7f7118a000 rw-p 00000000 00:00 0 
+7f7118a000-7f7118b000 ---p 00000000 00:00 0 
+7f7118b000-7f7198a000 rw-p 00000000 00:00 0 
+7f7198a000-7f7198b000 ---p 00000000 00:00 0 
+7f7198b000-7f7218a000 rw-p 00000000 00:00 0 
+7f7218a000-7f7218b000 ---p 00000000 00:00 0 
+7f7218b000-7f7298a000 rw-p 00000000 00:00 0 
+7f7298e000-7f72b8e000 rw-s 410db0000 00:06 2057                          /dev/mem
+7f72b8e000-7f72ece000 rw-s 410a70000 00:06 2057                          /dev/mem
+7f72ece000-7f7341a000 rw-s 410524000 00:06 2057                          /dev/mem
+7f7341a000-7f734b1000 rw-s 438fb4000 00:06 2057                          /dev/mem
+7f734b1000-7f73548000 rw-s 437216000 00:06 2057                          /dev/mem
+7f73548000-7f73549000 ---p 00000000 00:00 0 
+7f73549000-7f73d48000 rw-p 00000000 00:00 0 
+7f73d48000-7f73d49000 ---p 00000000 00:00 0 
+7f73d49000-7f74548000 rw-p 00000000 00:00 0 
+7f74548000-7f74570000 r-xp 00000000 fc:8f 24724                          /usr/lib/libzbar.so.0
+7f74570000-7f7457f000 ---p 00028000 fc:8f 24724                          /usr/lib/libzbar.so.0
+7f7457f000-7f74580000 r--p 00027000 fc:8f 24724                          /usr/lib/libzbar.so.0
+7f74580000-7f74581000 rw-p 00028000 fc:8f 24724                          /usr/lib/libzbar.so.0
+7f74581000-7f7458a000 r-xp 00000000 fc:8f 24508                          /usr/lib/libqrencode.so
+7f7458a000-7f74599000 ---p 00009000 fc:8f 24508                          /usr/lib/libqrencode.so
+7f74599000-7f7459a000 r--p 00008000 fc:8f 24508                          /usr/lib/libqrencode.so
+7f7459a000-7f7459b000 rw-p 00009000 fc:8f 24508                          /usr/lib/libqrencode.so
+7f7459b000-7f745ac000 r-xp 00000000 fc:8f 24449                          /usr/lib/libSoundTouch.so.1.0.0
+7f745ac000-7f745bc000 ---p 00011000 fc:8f 24449                          /usr/lib/libSoundTouch.so.1.0.0
+7f745bc000-7f745bd000 r--p 00011000 fc:8f 24449                          /usr/lib/libSoundTouch.so.1.0.0
+7f745bd000-7f745be000 rw-p 00012000 fc:8f 24449                          /usr/lib/libSoundTouch.so.1.0.0
+7f745be000-7f74606000 r-xp 00000000 fc:8f 24746                          /usr/lib/libopus.so.0.8.0
+7f74606000-7f74615000 ---p 00048000 fc:8f 24746                          /usr/lib/libopus.so.0.8.0
+7f74615000-7f74616000 r--p 00047000 fc:8f 24746                          /usr/lib/libopus.so.0.8.0
+7f74616000-7f74617000 rw-p 00048000 fc:8f 24746                          /usr/lib/libopus.so.0.8.0
+7f74617000-7f74629000 r-xp 00000000 fc:8f 24728                          /usr/lib/AdjChkConfig.so
+7f74629000-7f74639000 ---p 00012000 fc:8f 24728                          /usr/lib/AdjChkConfig.so
+7f74639000-7f7463a000 r--p 00012000 fc:8f 24728                          /usr/lib/AdjChkConfig.so
+7f7463a000-7f7463b000 rw-p 00013000 fc:8f 24728                          /usr/lib/AdjChkConfig.so
+7f7463b000-7f7463c000 rw-p 00000000 00:00 0 
+7f7463c000-7f74653000 r-xp 00000000 fc:8f 24498                          /usr/lib/libGOConnectionManager.so
+7f74653000-7f74662000 ---p 00017000 fc:8f 24498                          /usr/lib/libGOConnectionManager.so
+7f74662000-7f74663000 r--p 00016000 fc:8f 24498                          /usr/lib/libGOConnectionManager.so
+7f74663000-7f74665000 rw-p 00017000 fc:8f 24498                          /usr/lib/libGOConnectionManager.so
+7f74665000-7f78aee000 r-xp 00000000 fc:8f 24583                          /usr/lib/appFw.so
+7f78aee000-7f78afe000 ---p 04489000 fc:8f 24583                          /usr/lib/appFw.so
+7f78afe000-7f79584000 r--p 04489000 fc:8f 24583                          /usr/lib/appFw.so
+7f79584000-7f79b5c000 rw-p 04f0f000 fc:8f 24583                          /usr/lib/appFw.so
+7f79b5c000-7f88f4e000 rw-p 00000000 00:00 0 
+7f88f4e000-7f88f4f000 ---p 00000000 00:00 0 
+7f88f4f000-7f8974e000 rw-p 00000000 00:00 0 
+7f8974e000-7f89750000 r-xp 00000000 fc:8f 24463                          /usr/lib/libNetworkMsgHandler.so
+7f89750000-7f8975f000 ---p 00002000 fc:8f 24463                          /usr/lib/libNetworkMsgHandler.so
+7f8975f000-7f89760000 r--p 00001000 fc:8f 24463                          /usr/lib/libNetworkMsgHandler.so
+7f89760000-7f89761000 rw-p 00002000 fc:8f 24463                          /usr/lib/libNetworkMsgHandler.so
+7f89761000-7f89779000 r-xp 00000000 fc:8f 24487                          /usr/lib/libInfraNetworkCommon.so
+7f89779000-7f89789000 ---p 00018000 fc:8f 24487                          /usr/lib/libInfraNetworkCommon.so
+7f89789000-7f8978a000 r--p 00018000 fc:8f 24487                          /usr/lib/libInfraNetworkCommon.so
+7f8978a000-7f8978b000 rw-p 00019000 fc:8f 24487                          /usr/lib/libInfraNetworkCommon.so
+7f8978b000-7f8978c000 r-xp 00000000 fc:8f 24577                          /usr/lib/libCurlResourcePermission.so
+7f8978c000-7f8979c000 ---p 00001000 fc:8f 24577                          /usr/lib/libCurlResourcePermission.so
+7f8979c000-7f8979d000 r--p 00001000 fc:8f 24577                          /usr/lib/libCurlResourcePermission.so
+7f8979d000-7f8979e000 rw-p 00002000 fc:8f 24577                          /usr/lib/libCurlResourcePermission.so
+7f8979e000-7f897ae000 r-xp 00000000 fc:87 90                             /lib/libresolv-2.25.so
+7f897ae000-7f897be000 ---p 00010000 fc:87 90                             /lib/libresolv-2.25.so
+7f897be000-7f897bf000 r--p 00010000 fc:87 90                             /lib/libresolv-2.25.so
+7f897bf000-7f897c0000 rw-p 00011000 fc:87 90                             /lib/libresolv-2.25.so
+7f897c0000-7f897c2000 rw-p 00000000 00:00 0 
+7f897c2000-7f897c5000 r-xp 00000000 fc:87 101                            /lib/libanl-2.25.so
+7f897c5000-7f897d4000 ---p 00003000 fc:87 101                            /lib/libanl-2.25.so
+7f897d4000-7f897d5000 r--p 00002000 fc:87 101                            /lib/libanl-2.25.so
+7f897d5000-7f897d6000 rw-p 00003000 fc:87 101                            /lib/libanl-2.25.so
+7f897d6000-7f89809000 r-xp 00000000 fc:8f 24538                          /usr/lib/libssh2.so.1.0.1
+7f89809000-7f89819000 ---p 00033000 fc:8f 24538                          /usr/lib/libssh2.so.1.0.1
+7f89819000-7f8981a000 r--p 00033000 fc:8f 24538                          /usr/lib/libssh2.so.1.0.1
+7f8981a000-7f8981b000 rw-p 00034000 fc:8f 24538                          /usr/lib/libssh2.so.1.0.1
+7f8981b000-7f89847000 r-xp 00000000 fc:8f 24548                          /usr/lib/libCertificateManager.so
+7f89847000-7f89856000 ---p 0002c000 fc:8f 24548                          /usr/lib/libCertificateManager.so
+7f89856000-7f89857000 r--p 0002b000 fc:8f 24548                          /usr/lib/libCertificateManager.so
+7f89857000-7f89859000 rw-p 0002c000 fc:8f 24548                          /usr/lib/libCertificateManager.so
+7f89859000-7f8985b000 rw-p 00000000 00:00 0 
+7f8985b000-7f8985f000 r-xp 00000000 fc:8f 24389                          /usr/lib/libInfraHttpClientUtil.so
+7f8985f000-7f8986e000 ---p 00004000 fc:8f 24389                          /usr/lib/libInfraHttpClientUtil.so
+7f8986e000-7f8986f000 r--p 00003000 fc:8f 24389                          /usr/lib/libInfraHttpClientUtil.so
+7f8986f000-7f89870000 rw-p 00004000 fc:8f 24389                          /usr/lib/libInfraHttpClientUtil.so
+7f89870000-7f898eb000 r-xp 00000000 fc:8f 24443                          /usr/lib/libcurl.so.4.8.0
+7f898eb000-7f898fb000 ---p 0007b000 fc:8f 24443                          /usr/lib/libcurl.so.4.8.0
+7f898fb000-7f898fd000 r--p 0007b000 fc:8f 24443                          /usr/lib/libcurl.so.4.8.0
+7f898fd000-7f89901000 rw-p 0007d000 fc:8f 24443                          /usr/lib/libcurl.so.4.8.0
+7f89901000-7f8990e000 r-xp 00000000 fc:8f 24715                          /usr/lib/libInfraHttpClient.so
+7f8990e000-7f8991d000 ---p 0000d000 fc:8f 24715                          /usr/lib/libInfraHttpClient.so
+7f8991d000-7f8991e000 r--p 0000c000 fc:8f 24715                          /usr/lib/libInfraHttpClient.so
+7f8991e000-7f8991f000 rw-p 0000d000 fc:8f 24715                          /usr/lib/libInfraHttpClient.so
+7f8991f000-7f8993b000 r-xp 00000000 fc:8f 24586                          /usr/lib/libInfraMFi.so
+7f8993b000-7f8994a000 ---p 0001c000 fc:8f 24586                          /usr/lib/libInfraMFi.so
+7f8994a000-7f8994b000 r--p 0001b000 fc:8f 24586                          /usr/lib/libInfraMFi.so
+7f8994b000-7f8994c000 rw-p 0001c000 fc:8f 24586                          /usr/lib/libInfraMFi.so
+7f8994c000-7f8994d000 ---p 00000000 00:00 0 
+7f8994d000-7f8a14c000 rw-p 00000000 00:00 0 
+7f8a14c000-7f8a169000 r-xp 00000000 fc:8f 24744                          /usr/lib/libNetServiceTethering.so
+7f8a169000-7f8a179000 ---p 0001d000 fc:8f 24744                          /usr/lib/libNetServiceTethering.so
+7f8a179000-7f8a17a000 r--p 0001d000 fc:8f 24744                          /usr/lib/libNetServiceTethering.so
+7f8a17a000-7f8a17b000 rw-p 0001e000 fc:8f 24744                          /usr/lib/libNetServiceTethering.so
+7f8a17b000-7f8a17e000 r-xp 00000000 fc:8f 24742                          /usr/lib/libTetheringResource.so
+7f8a17e000-7f8a18d000 ---p 00003000 fc:8f 24742                          /usr/lib/libTetheringResource.so
+7f8a18d000-7f8a18e000 r--p 00002000 fc:8f 24742                          /usr/lib/libTetheringResource.so
+7f8a18e000-7f8a18f000 rw-p 00003000 fc:8f 24742                          /usr/lib/libTetheringResource.so
+7f8a18f000-7f8a190000 ---p 00000000 00:00 0 
+7f8a190000-7f8a9b0000 rw-p 00000000 00:00 0 
+7f8a9b0000-7f8a9be000 r-xp 00000000 fc:8f 24523                          /usr/lib/libInfraIPTC.so
+7f8a9be000-7f8a9ce000 ---p 0000e000 fc:8f 24523                          /usr/lib/libInfraIPTC.so
+7f8a9ce000-7f8a9d0000 r--p 0000e000 fc:8f 24523                          /usr/lib/libInfraIPTC.so
+7f8a9d0000-7f8a9d1000 rw-p 00010000 fc:8f 24523                          /usr/lib/libInfraIPTC.so
+7f8a9d1000-7f8a9d2000 ---p 00000000 00:00 0 
+7f8a9d2000-7f8b1d1000 rw-p 00000000 00:00 0 
+7f8b1d1000-7f8b463000 r-xp 00000000 fc:8f 24515                          /usr/lib/libmpr.so
+7f8b463000-7f8b472000 ---p 00292000 fc:8f 24515                          /usr/lib/libmpr.so
+7f8b472000-7f8b47b000 r--p 00291000 fc:8f 24515                          /usr/lib/libmpr.so
+7f8b47b000-7f8b4ea000 rw-p 0029a000 fc:8f 24515                          /usr/lib/libmpr.so
+7f8b4ea000-7f8b5d0000 rw-p 00000000 00:00 0 
+7f8b5d0000-7f8b5d1000 ---p 00000000 00:00 0 
+7f8b5d1000-7f8bdd0000 rw-p 00000000 00:00 0 
+7f8bdd0000-7f8bdd2000 r-xp 00000000 fc:8f 24535                          /usr/lib/libutil_date.so
+7f8bdd2000-7f8bde1000 ---p 00002000 fc:8f 24535                          /usr/lib/libutil_date.so
+7f8bde1000-7f8bde2000 r--p 00001000 fc:8f 24535                          /usr/lib/libutil_date.so
+7f8bde2000-7f8bde3000 rw-p 00002000 fc:8f 24535                          /usr/lib/libutil_date.so
+7f8bde3000-7f8bde8000 r-xp 00000000 fc:8f 24590                          /usr/lib/libgps_rsrc.so
+7f8bde8000-7f8bdf7000 ---p 00005000 fc:8f 24590                          /usr/lib/libgps_rsrc.so
+7f8bdf7000-7f8bdf8000 r--p 00004000 fc:8f 24590                          /usr/lib/libgps_rsrc.so
+7f8bdf8000-7f8bdf9000 rw-p 00005000 fc:8f 24590                          /usr/lib/libgps_rsrc.so
+7f8bdf9000-7f8bdfc000 r-xp 00000000 fc:8f 24587                          /usr/lib/libInfraNetDeviceInfo.so
+7f8bdfc000-7f8be0b000 ---p 00003000 fc:8f 24587                          /usr/lib/libInfraNetDeviceInfo.so
+7f8be0b000-7f8be0c000 r--p 00002000 fc:8f 24587                          /usr/lib/libInfraNetDeviceInfo.so
+7f8be0c000-7f8be0d000 rw-p 00003000 fc:8f 24587                          /usr/lib/libInfraNetDeviceInfo.so
+7f8be0d000-7f8be0e000 ---p 00000000 00:00 0 
+7f8be0e000-7f8c60d000 rw-p 00000000 00:00 0 
+7f8c60d000-7f8c60e000 ---p 00000000 00:00 0 
+7f8c60e000-7f8ce0d000 rw-p 00000000 00:00 0 
+7f8ce0d000-7f8ce17000 r-xp 00000000 fc:8f 24578                          /usr/lib/libInfraIPsec.so
+7f8ce17000-7f8ce27000 ---p 0000a000 fc:8f 24578                          /usr/lib/libInfraIPsec.so
+7f8ce27000-7f8ce28000 r--p 0000a000 fc:8f 24578                          /usr/lib/libInfraIPsec.so
+7f8ce28000-7f8ce29000 rw-p 0000b000 fc:8f 24578                          /usr/lib/libInfraIPsec.so
+7f8ce29000-7f8ce3f000 r-xp 00000000 fc:8f 24522                          /usr/lib/libInfraMediaDetect.so
+7f8ce3f000-7f8ce4f000 ---p 00016000 fc:8f 24522                          /usr/lib/libInfraMediaDetect.so
+7f8ce4f000-7f8ce50000 r--p 00016000 fc:8f 24522                          /usr/lib/libInfraMediaDetect.so
+7f8ce50000-7f8ce51000 rw-p 00017000 fc:8f 24522                          /usr/lib/libInfraMediaDetect.so
+7f8ce51000-7f8ce52000 ---p 00000000 00:00 0 
+7f8ce52000-7f8d651000 rw-p 00000000 00:00 0 
+7f8d651000-7f8d652000 ---p 00000000 00:00 0 
+7f8d652000-7f8de51000 rw-p 00000000 00:00 0 
+7f8de51000-7f8de52000 ---p 00000000 00:00 0 
+7f8de52000-7f8e651000 rw-p 00000000 00:00 0 
+7f8e651000-7f8e652000 ---p 00000000 00:00 0 
+7f8e652000-7f8ee51000 rw-p 00000000 00:00 0 
+7f8ee51000-7f8ee52000 ---p 00000000 00:00 0 
+7f8ee52000-7f8f651000 rw-p 00000000 00:00 0 
+7f8f651000-7f8f652000 ---p 00000000 00:00 0 
+7f8f652000-7f8fe51000 rw-p 00000000 00:00 0 
+7f8fe51000-7f8fe52000 ---p 00000000 00:00 0 
+7f8fe52000-7f90651000 rw-p 00000000 00:00 0 
+7f90651000-7f9072c000 r-xp 00000000 fc:8f 24768                          /usr/lib/libNetService.so
+7f9072c000-7f9073c000 ---p 000db000 fc:8f 24768                          /usr/lib/libNetService.so
+7f9073c000-7f90741000 r--p 000db000 fc:8f 24768                          /usr/lib/libNetService.so
+7f90741000-7f90748000 rw-p 000e0000 fc:8f 24768                          /usr/lib/libNetService.so
+7f90748000-7f9074f000 rw-p 00000000 00:00 0 
+7f9074f000-7f90750000 ---p 00000000 00:00 0 
+7f90750000-7f90f4f000 rw-p 00000000 00:00 0 
+7f90f4f000-7f90f5d000 r-xp 00000000 fc:8f 24421                          /usr/lib/libInfraMediaMount.so
+7f90f5d000-7f90f6d000 ---p 0000e000 fc:8f 24421                          /usr/lib/libInfraMediaMount.so
+7f90f6d000-7f90f6e000 r--p 0000e000 fc:8f 24421                          /usr/lib/libInfraMediaMount.so
+7f90f6e000-7f90f6f000 rw-p 0000f000 fc:8f 24421                          /usr/lib/libInfraMediaMount.so
+7f90f6f000-7f90f79000 r-xp 00000000 fc:8f 24399                          /usr/lib/libInfraNetConnectionManagerEther.so
+7f90f79000-7f90f88000 ---p 0000a000 fc:8f 24399                          /usr/lib/libInfraNetConnectionManagerEther.so
+7f90f88000-7f90f8a000 r--p 00009000 fc:8f 24399                          /usr/lib/libInfraNetConnectionManagerEther.so
+7f90f8a000-7f90f8b000 rw-p 0000b000 fc:8f 24399                          /usr/lib/libInfraNetConnectionManagerEther.so
+7f90f8b000-7f90f8c000 ---p 00000000 00:00 0 
+7f90f8c000-7f9178b000 rw-p 00000000 00:00 0 
+7f9178b000-7f9178c000 ---p 00000000 00:00 0 
+7f9178c000-7f91f8b000 rw-p 00000000 00:00 0 
+7f91f8b000-7f91fad000 r-xp 00000000 fc:8f 24730                          /usr/lib/libexpat.so.1.6.11
+7f91fad000-7f91fbd000 ---p 00022000 fc:8f 24730                          /usr/lib/libexpat.so.1.6.11
+7f91fbd000-7f91fbf000 r--p 00022000 fc:8f 24730                          /usr/lib/libexpat.so.1.6.11
+7f91fbf000-7f91fc0000 rw-p 00024000 fc:8f 24730                          /usr/lib/libexpat.so.1.6.11
+7f91fc0000-7f9219d000 r-xp 00000000 fc:8f 24441                          /usr/lib/libmintx.so
+7f9219d000-7f921ad000 ---p 001dd000 fc:8f 24441                          /usr/lib/libmintx.so
+7f921ad000-7f921be000 r--p 001dd000 fc:8f 24441                          /usr/lib/libmintx.so
+7f921be000-7f921c4000 rw-p 001ee000 fc:8f 24441                          /usr/lib/libmintx.so
+7f921c4000-7f921c5000 rw-p 00000000 00:00 0 
+7f921c5000-7f921e2000 r-xp 00000000 fc:8f 24461                          /usr/lib/libNetCommon.so
+7f921e2000-7f921f1000 ---p 0001d000 fc:8f 24461                          /usr/lib/libNetCommon.so
+7f921f1000-7f921f2000 r--p 0001c000 fc:8f 24461                          /usr/lib/libNetCommon.so
+7f921f2000-7f921f5000 rw-p 0001d000 fc:8f 24461                          /usr/lib/libNetCommon.so
+7f921f5000-7f9220e000 r-xp 00000000 fc:8f 24592                          /usr/lib/libNetServiceEther.so
+7f9220e000-7f9221e000 ---p 00019000 fc:8f 24592                          /usr/lib/libNetServiceEther.so
+7f9221e000-7f9221f000 r--p 00019000 fc:8f 24592                          /usr/lib/libNetServiceEther.so
+7f9221f000-7f92221000 rw-p 0001a000 fc:8f 24592                          /usr/lib/libNetServiceEther.so
+7f92221000-7f92225000 r-xp 00000000 fc:8f 24595                          /usr/lib/libWiredLanAdjust.so
+7f92225000-7f92235000 ---p 00004000 fc:8f 24595                          /usr/lib/libWiredLanAdjust.so
+7f92235000-7f92236000 r--p 00004000 fc:8f 24595                          /usr/lib/libWiredLanAdjust.so
+7f92236000-7f92237000 rw-p 00005000 fc:8f 24595                          /usr/lib/libWiredLanAdjust.so
+7f92237000-7f92238000 ---p 00000000 00:00 0 
+7f92238000-7f92a37000 rw-p 00000000 00:00 0 
+7f92a37000-7f92a3f000 r-xp 00000000 fc:8f 24398                          /usr/lib/libWiredLanResource.so
+7f92a3f000-7f92a4e000 ---p 00008000 fc:8f 24398                          /usr/lib/libWiredLanResource.so
+7f92a4e000-7f92a4f000 r--p 00007000 fc:8f 24398                          /usr/lib/libWiredLanResource.so
+7f92a4f000-7f92a50000 rw-p 00008000 fc:8f 24398                          /usr/lib/libWiredLanResource.so
+7f92a50000-7f92a54000 r-xp 00000000 fc:8f 24717                          /usr/lib/libWlanControlCommon.so
+7f92a54000-7f92a63000 ---p 00004000 fc:8f 24717                          /usr/lib/libWlanControlCommon.so
+7f92a63000-7f92a64000 r--p 00003000 fc:8f 24717                          /usr/lib/libWlanControlCommon.so
+7f92a64000-7f92a65000 rw-p 00004000 fc:8f 24717                          /usr/lib/libWlanControlCommon.so
+7f92a65000-7f92a75000 r-xp 00000000 fc:8f 24419                          /usr/lib/libWlanAdjust.so
+7f92a75000-7f92a84000 ---p 00010000 fc:8f 24419                          /usr/lib/libWlanAdjust.so
+7f92a84000-7f92a85000 r--p 0000f000 fc:8f 24419                          /usr/lib/libWlanAdjust.so
+7f92a85000-7f92a86000 rw-p 00010000 fc:8f 24419                          /usr/lib/libWlanAdjust.so
+7f92a86000-7f92ab9000 r-xp 00000000 fc:8f 24415                          /usr/lib/libjsoncpp.so.24
+7f92ab9000-7f92ac8000 ---p 00033000 fc:8f 24415                          /usr/lib/libjsoncpp.so.24
+7f92ac8000-7f92ac9000 r--p 00032000 fc:8f 24415                          /usr/lib/libjsoncpp.so.24
+7f92ac9000-7f92aca000 rw-p 00033000 fc:8f 24415                          /usr/lib/libjsoncpp.so.24
+7f92aca000-7f92ada000 r-xp 00000000 fc:8f 24580                          /usr/lib/libAiDictionary.so
+7f92ada000-7f92ae9000 ---p 00010000 fc:8f 24580                          /usr/lib/libAiDictionary.so
+7f92ae9000-7f92aea000 r--p 0000f000 fc:8f 24580                          /usr/lib/libAiDictionary.so
+7f92aea000-7f92aeb000 rw-p 00010000 fc:8f 24580                          /usr/lib/libAiDictionary.so
+7f92aeb000-7f92aec000 ---p 00000000 00:00 0 
+7f92aec000-7f932eb000 rw-p 00000000 00:00 0 
+7f932eb000-7f93320000 r-xp 00000000 fc:8f 24751                          /usr/lib/libInfraOptionInstall.so
+7f93320000-7f9332f000 ---p 00035000 fc:8f 24751                          /usr/lib/libInfraOptionInstall.so
+7f9332f000-7f93330000 r--p 00034000 fc:8f 24751                          /usr/lib/libInfraOptionInstall.so
+7f93330000-7f93332000 rw-p 00035000 fc:8f 24751                          /usr/lib/libInfraOptionInstall.so
+7f93332000-7f93333000 ---p 00000000 00:00 0 
+7f93333000-7f93b32000 rw-p 00000000 00:00 0 
+7f93b32000-7f93b33000 ---p 00000000 00:00 0 
+7f93b33000-7f94332000 rw-p 00000000 00:00 0 
+7f94332000-7f94334000 r-xp 00000000 fc:8f 24529                          /usr/lib/libExternalCommand.so
+7f94334000-7f94343000 ---p 00002000 fc:8f 24529                          /usr/lib/libExternalCommand.so
+7f94343000-7f94344000 r--p 00001000 fc:8f 24529                          /usr/lib/libExternalCommand.so
+7f94344000-7f94345000 rw-p 00002000 fc:8f 24529                          /usr/lib/libExternalCommand.so
+7f94345000-7f94346000 ---p 00000000 00:00 0 
+7f94346000-7f94b45000 rw-p 00000000 00:00 0 
+7f94b45000-7f94ce6000 r-xp 00000000 00:0f 806                            /tmp_wbshd/shared.PPH8vP (deleted)
+7f94ce6000-7f94cfc000 ---p 001a1000 00:0f 806                            /tmp_wbshd/shared.PPH8vP (deleted)
+7f94cfc000-7f94d05000 r--p 001a7000 00:0f 806                            /tmp_wbshd/shared.PPH8vP (deleted)
+7f94d05000-7f94d11000 rw-p 001b0000 00:0f 806                            /tmp_wbshd/shared.PPH8vP (deleted)
+7f94d11000-7f94d12000 rwxp 001bc000 00:0f 806                            /tmp_wbshd/shared.PPH8vP (deleted)
+7f94d12000-7f94d16000 rw-p 001bd000 00:0f 806                            /tmp_wbshd/shared.PPH8vP (deleted)
+7f94d16000-7f94d1e000 rw-p 00000000 00:00 0 
+7f94d1e000-7f94f8a000 rwxp 00000000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f94f8a000-7f94f99000 ---p 0026c000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f94f99000-7f94fe8000 r--p 0027b000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f94fe8000-7f9505e000 rw-p 002ca000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f9505e000-7f9505f000 r-xp 00340000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f9505f000-7f9506e000 ---p 00341000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f9506e000-7f95461000 rw-p 00350000 fc:8f 24533                          /usr/lib/libInfraCryptCore.so
+7f95461000-7f95462000 ---p 00000000 00:00 0 
+7f95462000-7f95c61000 rw-p 00000000 00:00 0 
+7f95c61000-7f95c62000 ---p 00000000 00:00 0 
+7f95c62000-7f96461000 rw-p 00000000 00:00 0 
+7f96461000-7f96462000 ---p 00000000 00:00 0 
+7f96462000-7f96c61000 rw-p 00000000 00:00 0 
+7f96c61000-7f96c62000 ---p 00000000 00:00 0 
+7f96c62000-7f97461000 rw-p 00000000 00:00 0 
+7f97461000-7f97462000 ---p 00000000 00:00 0 
+7f97462000-7f97c61000 rw-p 00000000 00:00 0 
+7f97c61000-7f97c62000 ---p 00000000 00:00 0 
+7f97c62000-7f98461000 rw-p 00000000 00:00 0 
+7f98461000-7f98462000 ---p 00000000 00:00 0 
+7f98462000-7f98c61000 rw-p 00000000 00:00 0 
+7f98c61000-7f98c62000 ---p 00000000 00:00 0 
+7f98c62000-7f99461000 rw-p 00000000 00:00 0 
+7f999a6000-7f999ab000 r-xp 00000000 fc:8f 24756                          /usr/lib/libInfraExtBackupCommunicator.so
+7f999ab000-7f999ba000 ---p 00005000 fc:8f 24756                          /usr/lib/libInfraExtBackupCommunicator.so
+7f999ba000-7f999bb000 r--p 00004000 fc:8f 24756                          /usr/lib/libInfraExtBackupCommunicator.so
+7f999bb000-7f999bc000 rw-p 00005000 fc:8f 24756                          /usr/lib/libInfraExtBackupCommunicator.so
+7f999bc000-7f999c0000 r-xp 00000000 fc:8f 24749                          /usr/lib/libInfraDevInfoSender.so
+7f999c0000-7f999cf000 ---p 00004000 fc:8f 24749                          /usr/lib/libInfraDevInfoSender.so
+7f999cf000-7f999d0000 r--p 00003000 fc:8f 24749                          /usr/lib/libInfraDevInfoSender.so
+7f999d0000-7f999d1000 rw-p 00004000 fc:8f 24749                          /usr/lib/libInfraDevInfoSender.so
+7f999d1000-7f999d9000 r-xp 00000000 fc:8f 24492                          /usr/lib/libInfraPtpExtCmd.so
+7f999d9000-7f999e8000 ---p 00008000 fc:8f 24492                          /usr/lib/libInfraPtpExtCmd.so
+7f999e8000-7f999e9000 r--p 00007000 fc:8f 24492                          /usr/lib/libInfraPtpExtCmd.so
+7f999e9000-7f999ea000 rw-p 00008000 fc:8f 24492                          /usr/lib/libInfraPtpExtCmd.so
+7f999ea000-7f999f0000 r-xp 00000000 fc:8f 24719                          /usr/lib/libusbcmd.so
+7f999f0000-7f999ff000 ---p 00006000 fc:8f 24719                          /usr/lib/libusbcmd.so
+7f999ff000-7f99a00000 r--p 00005000 fc:8f 24719                          /usr/lib/libusbcmd.so
+7f99a00000-7f99a01000 rw-p 00006000 fc:8f 24719                          /usr/lib/libusbcmd.so
+7f99a01000-7f99a07000 r-xp 00000000 fc:8f 24497                          /usr/lib/libInfraExtCmdSvc.so
+7f99a07000-7f99a16000 ---p 00006000 fc:8f 24497                          /usr/lib/libInfraExtCmdSvc.so
+7f99a16000-7f99a17000 r--p 00005000 fc:8f 24497                          /usr/lib/libInfraExtCmdSvc.so
+7f99a17000-7f99a18000 rw-p 00006000 fc:8f 24497                          /usr/lib/libInfraExtCmdSvc.so
+7f99a18000-7f99a26000 r-xp 00000000 fc:8f 24725                          /usr/lib/libInfraMscServer.so
+7f99a26000-7f99a36000 ---p 0000e000 fc:8f 24725                          /usr/lib/libInfraMscServer.so
+7f99a36000-7f99a37000 r--p 0000e000 fc:8f 24725                          /usr/lib/libInfraMscServer.so
+7f99a37000-7f99a38000 rw-p 0000f000 fc:8f 24725                          /usr/lib/libInfraMscServer.so
+7f99a38000-7f99a5e000 r-xp 00000000 fc:8f 24572                          /usr/lib/libInfraPtpControl.so
+7f99a5e000-7f99a6e000 ---p 00026000 fc:8f 24572                          /usr/lib/libInfraPtpControl.so
+7f99a6e000-7f99a6f000 r--p 00026000 fc:8f 24572                          /usr/lib/libInfraPtpControl.so
+7f99a6f000-7f99a70000 rw-p 00027000 fc:8f 24572                          /usr/lib/libInfraPtpControl.so
+7f99a70000-7f99a71000 rw-p 00000000 00:00 0 
+7f99a71000-7f99ab1000 r-xp 00000000 fc:8f 24579                          /usr/lib/libInfraMtpServer.so
+7f99ab1000-7f99ac0000 ---p 00040000 fc:8f 24579                          /usr/lib/libInfraMtpServer.so
+7f99ac0000-7f99ac2000 r--p 0003f000 fc:8f 24579                          /usr/lib/libInfraMtpServer.so
+7f99ac2000-7f99ac4000 rw-p 00041000 fc:8f 24579                          /usr/lib/libInfraMtpServer.so
+7f99ac4000-7f99ac7000 rw-p 00000000 00:00 0 
+7f99ac7000-7f99ae2000 r--p 00000000 fc:8f 10203                          /usr/share/app/string_english_g.uxc
+7f99af9000-7f99b79000 rw-s 4fcaa8000 00:06 2057                          /dev/mem
+7f99b79000-7f99bf9000 rw-s 4fca28000 00:06 2057                          /dev/mem
+7f99bf9000-7f99c61000 rw-s 410200000 00:06 2170                          /dev/stream2
+7f99c61000-7f99c62000 ---p 00000000 00:00 0 
+7f99c62000-7f9a461000 rw-p 00000000 00:00 0 
+7f9a461000-7f9a462000 ---p 00000000 00:00 0 
+7f9a462000-7f9ac61000 rw-p 00000000 00:00 0 
+7f9ac61000-7f9ac62000 ---p 00000000 00:00 0 
+7f9ac62000-7f9b461000 rw-p 00000000 00:00 0 
+7f9b461000-7f9b462000 ---p 00000000 00:00 0 
+7f9b462000-7f9bc61000 rw-p 00000000 00:00 0 
+7f9bc61000-7f9bc62000 ---p 00000000 00:00 0 
+7f9bc62000-7f9c461000 rw-p 00000000 00:00 0 
+7f9c461000-7f9c462000 ---p 00000000 00:00 0 
+7f9c462000-7f9cc61000 rw-p 00000000 00:00 0 
+7f9cc61000-7f9cc62000 ---p 00000000 00:00 0 
+7f9cc62000-7f9d461000 rw-p 00000000 00:00 0 
+7f9d461000-7f9d462000 ---p 00000000 00:00 0 
+7f9d462000-7f9dc61000 rw-p 00000000 00:00 0 
+7f9dc61000-7f9dc62000 ---p 00000000 00:00 0 
+7f9dc62000-7f9e461000 rw-p 00000000 00:00 0 
+7f9e461000-7f9e462000 ---p 00000000 00:00 0 
+7f9e462000-7f9ec61000 rw-p 00000000 00:00 0 
+7f9ec61000-7f9ec62000 ---p 00000000 00:00 0 
+7f9ec62000-7f9f461000 rw-p 00000000 00:00 0 
+7f9f461000-7f9f462000 ---p 00000000 00:00 0 
+7f9f462000-7f9fc61000 rw-p 00000000 00:00 0 
+7f9fc61000-7f9fc62000 ---p 00000000 00:00 0 
+7f9fc62000-7fa0461000 rw-p 00000000 00:00 0 
+7fa0461000-7fa0462000 ---p 00000000 00:00 0 
+7fa0462000-7fa0c61000 rw-p 00000000 00:00 0 
+7fa0c61000-7fa0c62000 ---p 00000000 00:00 0 
+7fa0c62000-7fa1461000 rw-p 00000000 00:00 0 
+7fa1461000-7fa1462000 ---p 00000000 00:00 0 
+7fa1462000-7fa1c61000 rw-p 00000000 00:00 0 
+7fa1c61000-7fa1c62000 ---p 00000000 00:00 0 
+7fa1c62000-7fa2461000 rw-p 00000000 00:00 0 
+7fa2461000-7fa2462000 ---p 00000000 00:00 0 
+7fa2462000-7fa2c61000 rw-p 00000000 00:00 0 
+7fa2c61000-7fa2df7000 r-xp 00000000 fc:8f 24424                          /usr/lib/libInfraAvbbc.so
+7fa2df7000-7fa2e07000 ---p 00196000 fc:8f 24424                          /usr/lib/libInfraAvbbc.so
+7fa2e07000-7fa2e14000 r--p 00196000 fc:8f 24424                          /usr/lib/libInfraAvbbc.so
+7fa2e14000-7fa2e18000 rw-p 001a3000 fc:8f 24424                          /usr/lib/libInfraAvbbc.so
+7fa2e18000-7fa2e19000 rw-p 00000000 00:00 0 
+7fa2e19000-7fa2e1a000 ---p 00000000 00:00 0 
+7fa2e1a000-7fa3619000 rw-p 00000000 00:00 0 
+7fa3619000-7fa361a000 ---p 00000000 00:00 0 
+7fa361a000-7fa3e19000 rw-p 00000000 00:00 0 
+7fa3e19000-7fa3e32000 r-xp 00000000 fc:8f 24755                          /usr/lib/libgpe.so
+7fa3e32000-7fa3e41000 ---p 00019000 fc:8f 24755                          /usr/lib/libgpe.so
+7fa3e41000-7fa3e42000 r--p 00018000 fc:8f 24755                          /usr/lib/libgpe.so
+7fa3e42000-7fa3e43000 rw-p 00019000 fc:8f 24755                          /usr/lib/libgpe.so
+7fa3e43000-7fa3e45000 rw-p 00000000 00:00 0 
+7fa3e45000-7fa3e46000 ---p 00000000 00:00 0 
+7fa3e46000-7fa4645000 rw-p 00000000 00:00 0 
+7fa4645000-7fa4646000 ---p 00000000 00:00 0 
+7fa4646000-7fa4e45000 rw-p 00000000 00:00 0 
+7fa4e45000-7fa4e46000 ---p 00000000 00:00 0 
+7fa4e46000-7fa5645000 rw-p 00000000 00:00 0 
+7fa5645000-7fa5646000 r-xp 00000000 fc:8f 24567                          /usr/lib/libInfraAccessLogWrapper.so
+7fa5646000-7fa5655000 ---p 00001000 fc:8f 24567                          /usr/lib/libInfraAccessLogWrapper.so
+7fa5655000-7fa5656000 r--p 00000000 fc:8f 24567                          /usr/lib/libInfraAccessLogWrapper.so
+7fa5656000-7fa5657000 rw-p 00001000 fc:8f 24567                          /usr/lib/libInfraAccessLogWrapper.so
+7fa5657000-7fa5661000 r-xp 00000000 fc:8f 24457                          /usr/lib/libWlanResource.so
+7fa5661000-7fa5670000 ---p 0000a000 fc:8f 24457                          /usr/lib/libWlanResource.so
+7fa5670000-7fa5671000 r--p 00009000 fc:8f 24457                          /usr/lib/libWlanResource.so
+7fa5671000-7fa5672000 rw-p 0000a000 fc:8f 24457                          /usr/lib/libWlanResource.so
+7fa5672000-7fa5674000 r-xp 00000000 fc:8f 24506                          /usr/lib/libsecvlt.so
+7fa5674000-7fa5683000 ---p 00002000 fc:8f 24506                          /usr/lib/libsecvlt.so
+7fa5683000-7fa5684000 r--p 00001000 fc:8f 24506                          /usr/lib/libsecvlt.so
+7fa5684000-7fa5685000 rw-p 00002000 fc:8f 24506                          /usr/lib/libsecvlt.so
+7fa5685000-7fa568a000 r-xp 00000000 fc:8f 24403                          /usr/lib/libInfraCrypt.so
+7fa568a000-7fa5699000 ---p 00005000 fc:8f 24403                          /usr/lib/libInfraCrypt.so
+7fa5699000-7fa569a000 r--p 00004000 fc:8f 24403                          /usr/lib/libInfraCrypt.so
+7fa569a000-7fa569b000 rw-p 00005000 fc:8f 24403                          /usr/lib/libInfraCrypt.so
+7fa569b000-7fa569f000 r-xp 00000000 fc:8f 24733                          /usr/lib/CameraOnDemandSaver.so
+7fa569f000-7fa56ae000 ---p 00004000 fc:8f 24733                          /usr/lib/CameraOnDemandSaver.so
+7fa56ae000-7fa56af000 r--p 00003000 fc:8f 24733                          /usr/lib/CameraOnDemandSaver.so
+7fa56af000-7fa56b0000 rw-p 00004000 fc:8f 24733                          /usr/lib/CameraOnDemandSaver.so
+7fa56b0000-7fa56b6000 r-xp 00000000 fc:8f 24516                          /usr/lib/libInfraNetInitializer.so
+7fa56b6000-7fa56c5000 ---p 00006000 fc:8f 24516                          /usr/lib/libInfraNetInitializer.so
+7fa56c5000-7fa56c6000 r--p 00005000 fc:8f 24516                          /usr/lib/libInfraNetInitializer.so
+7fa56c6000-7fa56c7000 rw-p 00006000 fc:8f 24516                          /usr/lib/libInfraNetInitializer.so
+7fa56c7000-7fa56ca000 r-xp 00000000 fc:8f 24581                          /usr/lib/libuuid.so.1.3.0
+7fa56ca000-7fa56d9000 ---p 00003000 fc:8f 24581                          /usr/lib/libuuid.so.1.3.0
+7fa56d9000-7fa56da000 r--p 00002000 fc:8f 24581                          /usr/lib/libuuid.so.1.3.0
+7fa56da000-7fa56db000 rw-p 00003000 fc:8f 24581                          /usr/lib/libuuid.so.1.3.0
+7fa56db000-7fa5779000 r-xp 00000000 fc:8f 24483                          /usr/lib/libInfraFsys.so
+7fa5779000-7fa5788000 ---p 0009e000 fc:8f 24483                          /usr/lib/libInfraFsys.so
+7fa5788000-7fa578b000 r--p 0009d000 fc:8f 24483                          /usr/lib/libInfraFsys.so
+7fa578b000-7fa578e000 rw-p 000a0000 fc:8f 24483                          /usr/lib/libInfraFsys.so
+7fa578e000-7fa5832000 rw-p 00000000 00:00 0 
+7fa5832000-7fa5838000 r-xp 00000000 fc:8f 24440                          /usr/lib/libfan.so
+7fa5838000-7fa5847000 ---p 00006000 fc:8f 24440                          /usr/lib/libfan.so
+7fa5847000-7fa5848000 r--p 00005000 fc:8f 24440                          /usr/lib/libfan.so
+7fa5848000-7fa5849000 rw-p 00006000 fc:8f 24440                          /usr/lib/libfan.so
+7fa5849000-7fa584a000 r--p 00000000 fc:8f 10319                          /usr/share/app/color_cmn.uxc
+7fa584a000-7fa584b000 r--p 00000000 fc:8f 10249                          /usr/share/app/style_cmn.uxc
+7fa584b000-7fa584c000 r--p 00000000 fc:8f 10339                          /usr/share/app/lang.uxb
+7fa584c000-7fa586f000 r--p 00000000 fc:8f 10204                          /usr/share/app/string_english.uxc
+7fa5894000-7fa58ad000 rw-s 410008000 00:06 2057                          /dev/mem
+7fa58ad000-7fa58b1000 r--p 00000000 fc:8f 10324                          /usr/share/app/global.xdb
+7fa58b1000-7fa58f6000 r-xp 00000000 fc:8f 24425                          /usr/lib/libInfraBluetoothCore.so
+7fa58f6000-7fa5906000 ---p 00045000 fc:8f 24425                          /usr/lib/libInfraBluetoothCore.so
+7fa5906000-7fa5907000 r--p 00045000 fc:8f 24425                          /usr/lib/libInfraBluetoothCore.so
+7fa5907000-7fa5909000 rw-p 00046000 fc:8f 24425                          /usr/lib/libInfraBluetoothCore.so
+7fa5909000-7fa595f000 rw-p 00000000 00:00 0 
+7fa595f000-7fa5980000 r-xp 00000000 fc:8f 24502                          /usr/lib/libInfraBluetooth.so
+7fa5980000-7fa5990000 ---p 00021000 fc:8f 24502                          /usr/lib/libInfraBluetooth.so
+7fa5990000-7fa5991000 r--p 00021000 fc:8f 24502                          /usr/lib/libInfraBluetooth.so
+7fa5991000-7fa5995000 rw-p 00022000 fc:8f 24502                          /usr/lib/libInfraBluetooth.so
+7fa5995000-7fa5998000 r-xp 00000000 fc:8f 24763                          /usr/lib/libInfraAirplaneMode.so
+7fa5998000-7fa59a7000 ---p 00003000 fc:8f 24763                          /usr/lib/libInfraAirplaneMode.so
+7fa59a7000-7fa59a8000 r--p 00002000 fc:8f 24763                          /usr/lib/libInfraAirplaneMode.so
+7fa59a8000-7fa59a9000 rw-p 00003000 fc:8f 24763                          /usr/lib/libInfraAirplaneMode.so
+7fa59a9000-7fa59aa000 r--p 00000000 fc:8f 10235                          /usr/share/app/lang_cmn.uxc
+7fa59aa000-7fa59ad000 r-xp 00000000 fc:8f 24545                          /usr/lib/libInfraNetRfTest.so
+7fa59ad000-7fa59bc000 ---p 00003000 fc:8f 24545                          /usr/lib/libInfraNetRfTest.so
+7fa59bc000-7fa59bd000 r--p 00002000 fc:8f 24545                          /usr/lib/libInfraNetRfTest.so
+7fa59bd000-7fa59be000 rw-p 00003000 fc:8f 24545                          /usr/lib/libInfraNetRfTest.so
+7fa59be000-7fa59c2000 r-xp 00000000 fc:8f 24393                          /usr/lib/libBTAdjust.so
+7fa59c2000-7fa59d1000 ---p 00004000 fc:8f 24393                          /usr/lib/libBTAdjust.so
+7fa59d1000-7fa59d2000 r--p 00003000 fc:8f 24393                          /usr/lib/libBTAdjust.so
+7fa59d2000-7fa59d3000 rw-p 00004000 fc:8f 24393                          /usr/lib/libBTAdjust.so
+7fa59d3000-7fa59da000 r-xp 00000000 fc:8f 24530                          /usr/lib/libBTUtils.so
+7fa59da000-7fa59e9000 ---p 00007000 fc:8f 24530                          /usr/lib/libBTUtils.so
+7fa59e9000-7fa59ea000 r--p 00006000 fc:8f 24530                          /usr/lib/libBTUtils.so
+7fa59ea000-7fa59eb000 rw-p 00007000 fc:8f 24530                          /usr/lib/libBTUtils.so
+7fa59eb000-7fa59ee000 r-xp 00000000 fc:8f 24404                          /usr/lib/libResourceBluetooth.so
+7fa59ee000-7fa59fd000 ---p 00003000 fc:8f 24404                          /usr/lib/libResourceBluetooth.so
+7fa59fd000-7fa59fe000 r--p 00002000 fc:8f 24404                          /usr/lib/libResourceBluetooth.so
+7fa59fe000-7fa59ff000 rw-p 00003000 fc:8f 24404                          /usr/lib/libResourceBluetooth.so
+7fa59ff000-7fa5a10000 rw-s 4373d6000 00:06 2057                          /dev/mem
+7fa5a10000-7fa5a11000 rw-s 4373d6000 00:06 2057                          /dev/mem
+7fa5a11000-7fa5a12000 rw-s f3400000 00:06 2057                           /dev/mem
+7fa5a12000-7fa5a14000 r-xp 00000000 fc:8f 24594                          /usr/lib/libUniqIDGen.so
+7fa5a14000-7fa5a23000 ---p 00002000 fc:8f 24594                          /usr/lib/libUniqIDGen.so
+7fa5a23000-7fa5a24000 r--p 00001000 fc:8f 24594                          /usr/lib/libUniqIDGen.so
+7fa5a24000-7fa5a25000 rw-p 00002000 fc:8f 24594                          /usr/lib/libUniqIDGen.so
+7fa5a25000-7fa5a45000 rw-s f3090000 00:06 2057                           /dev/mem
+7fa5a45000-7fa5a4b000 r-xp 00000000 fc:8f 24769                          /usr/lib/libosal_udate.so
+7fa5a4b000-7fa5a5a000 ---p 00006000 fc:8f 24769                          /usr/lib/libosal_udate.so
+7fa5a5a000-7fa5a5b000 r--p 00005000 fc:8f 24769                          /usr/lib/libosal_udate.so
+7fa5a5b000-7fa5a5c000 rw-p 00006000 fc:8f 24769                          /usr/lib/libosal_udate.so
+7fa5a5c000-7fa5a5d000 ---p 00000000 00:00 0 
+7fa5a5d000-7fa625c000 rw-p 00000000 00:00 0 
+7fa625c000-7fa639c000 rw-s 438fb4000 00:06 2057                          /dev/mem
+7fa639c000-7fa64dc000 rw-s 437216000 00:06 2057                          /dev/mem
+7fa64dc000-7fa64dd000 ---p 00000000 00:00 0 
+7fa64dd000-7fa6cdc000 rw-p 00000000 00:00 0 
+7fa6cdc000-7fa6cdd000 ---p 00000000 00:00 0 
+7fa6cdd000-7fa74dc000 rw-p 00000000 00:00 0 
+7fa74dc000-7fa74dd000 ---p 00000000 00:00 0 
+7fa74dd000-7fa7cdc000 rw-p 00000000 00:00 0 
+7fa7cdc000-7fa7cdd000 ---p 00000000 00:00 0 
+7fa7cdd000-7fa84dc000 rw-p 00000000 00:00 0 
+7fa84dc000-7fa84dd000 ---p 00000000 00:00 0 
+7fa84dd000-7fa8cdc000 rw-p 00000000 00:00 0 
+7fa8cdc000-7fa8cdd000 ---p 00000000 00:00 0 
+7fa8cdd000-7fa94dc000 rw-p 00000000 00:00 0 
+7fa94dc000-7fa94dd000 ---p 00000000 00:00 0 
+7fa94dd000-7fa9cdc000 rw-p 00000000 00:00 0 
+7fa9e8f000-7fa9e96000 r--p 00000000 fc:86 123                            /tmp/jiritsu/libJit.so
+7fa9e96000-7fa9e9d000 r-xp 00006000 fc:86 123                            /tmp/jiritsu/libJit.so
+7fa9e9d000-7fa9e9f000 r--p 0000c000 fc:86 123                            /tmp/jiritsu/libJit.so
+7fa9e9f000-7fa9ea0000 rw-p 0000d000 fc:86 123                            /tmp/jiritsu/libJit.so
+7fa9ea0000-7fa9f02000 rw-p 00000000 00:00 0 
+7fa9f02000-7faa402000 rw-s 49f300000 00:06 2057                          /dev/mem
+7faa402000-7faacd9000 rw-p 00000000 00:00 0 
+7faacd9000-7faacdc000 rw-s 00000000 00:0c 4820                           /[aio] (deleted)
+7faacdc000-7faace6000 r-xp 00000000 fc:8f 24484                          /usr/lib/libBusPower.so
+7faace6000-7faacf5000 ---p 0000a000 fc:8f 24484                          /usr/lib/libBusPower.so
+7faacf5000-7faacf6000 r--p 00009000 fc:8f 24484                          /usr/lib/libBusPower.so
+7faacf6000-7faacf7000 rw-p 0000a000 fc:8f 24484                          /usr/lib/libBusPower.so
+7faacf7000-7faacf8000 ---p 00000000 00:00 0 
+7faacf8000-7fab4f7000 rw-p 00000000 00:00 0 
+7fab4f7000-7fab4f8000 ---p 00000000 00:00 0 
+7fab4f8000-7fabcf7000 rw-p 00000000 00:00 0 
+7fabcf7000-7fabd02000 r-xp 00000000 fc:8f 24767                          /usr/lib/libUsbBusPower.so
+7fabd02000-7fabd11000 ---p 0000b000 fc:8f 24767                          /usr/lib/libUsbBusPower.so
+7fabd11000-7fabd12000 r--p 0000a000 fc:8f 24767                          /usr/lib/libUsbBusPower.so
+7fabd12000-7fabd13000 rw-p 0000b000 fc:8f 24767                          /usr/lib/libUsbBusPower.so
+7fabd13000-7fabd14000 ---p 00000000 00:00 0 
+7fabd14000-7fac513000 rw-p 00000000 00:00 0 
+7fac513000-7fac6b4000 r-xp 00000000 00:0f 776                            /tmp_wbshd/shared.3EJixd (deleted)
+7fac6b4000-7fac6ca000 ---p 001a1000 00:0f 776                            /tmp_wbshd/shared.3EJixd (deleted)
+7fac6ca000-7fac6d3000 r--p 001a7000 00:0f 776                            /tmp_wbshd/shared.3EJixd (deleted)
+7fac6d3000-7fac6df000 rw-p 001b0000 00:0f 776                            /tmp_wbshd/shared.3EJixd (deleted)
+7fac6df000-7fac6e0000 rwxp 001bc000 00:0f 776                            /tmp_wbshd/shared.3EJixd (deleted)
+7fac6e0000-7fac6e4000 rw-p 001bd000 00:0f 776                            /tmp_wbshd/shared.3EJixd (deleted)
+7fac6e4000-7fac6ec000 rw-p 00000000 00:00 0 
+7fac6ec000-7fac956000 rwxp 00000000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7fac956000-7fac965000 ---p 0026a000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7fac965000-7fac9b4000 r--p 00279000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7fac9b4000-7faca2c000 rw-p 002c8000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7faca2c000-7faca2d000 r-xp 00340000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7faca2d000-7faca3c000 ---p 00341000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7faca3c000-7face2f000 rw-p 00350000 fc:8f 24414                          /usr/lib/libInfraSKD.so
+7face2f000-7face30000 ---p 00000000 00:00 0 
+7face30000-7fad62f000 rw-p 00000000 00:00 0 
+7fad62f000-7fad630000 ---p 00000000 00:00 0 
+7fad630000-7fade2f000 rw-p 00000000 00:00 0 
+7fade2f000-7fade30000 ---p 00000000 00:00 0 
+7fade30000-7fae62f000 rw-p 00000000 00:00 0 
+7fae62f000-7fae630000 ---p 00000000 00:00 0 
+7fae630000-7faee2f000 rw-p 00000000 00:00 0 
+7faee2f000-7faee30000 ---p 00000000 00:00 0 
+7faee30000-7faf62f000 rw-p 00000000 00:00 0 
+7faf62f000-7faf8cd000 r-xp 00000000 fc:8f 24470                          /usr/lib/libObj.so
+7faf8cd000-7faf8dc000 ---p 0029e000 fc:8f 24470                          /usr/lib/libObj.so
+7faf8dc000-7faf8f0000 r--p 0029d000 fc:8f 24470                          /usr/lib/libObj.so
+7faf8f0000-7faf95e000 rw-p 002b1000 fc:8f 24470                          /usr/lib/libObj.so
+7faf95e000-7faff08000 rw-p 00000000 00:00 0 
+7faff08000-7faff09000 ---p 00000000 00:00 0 
+7faff09000-7fb0708000 rw-p 00000000 00:00 0 
+7fb0708000-7fb0725000 r-xp 00000000 fc:8f 24476                          /usr/lib/libSysDef.so
+7fb0725000-7fb0735000 ---p 0001d000 fc:8f 24476                          /usr/lib/libSysDef.so
+7fb0735000-7fb0736000 r--p 0001d000 fc:8f 24476                          /usr/lib/libSysDef.so
+7fb0736000-7fb0cdb000 rw-p 0001e000 fc:8f 24476                          /usr/lib/libSysDef.so
+7fb0cdb000-7fb0cdc000 ---p 00000000 00:00 0 
+7fb0cdc000-7fb14db000 rw-p 00000000 00:00 0 
+7fb14db000-7fb14df000 r-xp 00000000 fc:8f 24727                          /usr/lib/libInfraAccessLog.so
+7fb14df000-7fb14ee000 ---p 00004000 fc:8f 24727                          /usr/lib/libInfraAccessLog.so
+7fb14ee000-7fb14ef000 r--p 00003000 fc:8f 24727                          /usr/lib/libInfraAccessLog.so
+7fb14ef000-7fb14f0000 rw-p 00004000 fc:8f 24727                          /usr/lib/libInfraAccessLog.so
+7fb14f0000-7fb14f2000 r-xp 00000000 fc:8f 24512                          /usr/lib/libInfraGetVersion.so
+7fb14f2000-7fb1501000 ---p 00002000 fc:8f 24512                          /usr/lib/libInfraGetVersion.so
+7fb1501000-7fb1502000 r--p 00001000 fc:8f 24512                          /usr/lib/libInfraGetVersion.so
+7fb1502000-7fb1503000 rw-p 00002000 fc:8f 24512                          /usr/lib/libInfraGetVersion.so
+7fb1503000-7fb1505000 r-xp 00000000 fc:8f 24442                          /usr/lib/libread_refresh.so
+7fb1505000-7fb1515000 ---p 00002000 fc:8f 24442                          /usr/lib/libread_refresh.so
+7fb1515000-7fb1516000 r--p 00002000 fc:8f 24442                          /usr/lib/libread_refresh.so
+7fb1516000-7fb1517000 rw-p 00003000 fc:8f 24442                          /usr/lib/libread_refresh.so
+7fb1517000-7fb1540000 r-xp 00000000 fc:8f 24482                          /usr/lib/libGetLog.so
+7fb1540000-7fb154f000 ---p 00029000 fc:8f 24482                          /usr/lib/libGetLog.so
+7fb154f000-7fb1550000 r--p 00028000 fc:8f 24482                          /usr/lib/libGetLog.so
+7fb1550000-7fb1554000 rw-p 00029000 fc:8f 24482                          /usr/lib/libGetLog.so
+7fb1554000-7fb158c000 r-xp 00000000 fc:8f 24547                          /usr/lib/libJiritsu.so
+7fb158c000-7fb159b000 ---p 00038000 fc:8f 24547                          /usr/lib/libJiritsu.so
+7fb159b000-7fb159c000 r--p 00037000 fc:8f 24547                          /usr/lib/libJiritsu.so
+7fb159c000-7fb159d000 rw-p 00038000 fc:8f 24547                          /usr/lib/libJiritsu.so
+7fb159d000-7fb15a1000 r-xp 00000000 fc:8f 24430                          /usr/lib/libInfraError.so
+7fb15a1000-7fb15b0000 ---p 00004000 fc:8f 24430                          /usr/lib/libInfraError.so
+7fb15b0000-7fb15b1000 r--p 00003000 fc:8f 24430                          /usr/lib/libInfraError.so
+7fb15b1000-7fb15b2000 rw-p 00004000 fc:8f 24430                          /usr/lib/libInfraError.so
+7fb15b2000-7fb15b4000 r-xp 00000000 fc:8f 24453                          /usr/lib/libtestcmd_scn.so
+7fb15b4000-7fb15c3000 ---p 00002000 fc:8f 24453                          /usr/lib/libtestcmd_scn.so
+7fb15c3000-7fb15c4000 r--p 00001000 fc:8f 24453                          /usr/lib/libtestcmd_scn.so
+7fb15c4000-7fb15c5000 rw-p 00002000 fc:8f 24453                          /usr/lib/libtestcmd_scn.so
+7fb15c5000-7fb15c8000 r-xp 00000000 fc:8f 24540                          /usr/lib/libtestcmd.so
+7fb15c8000-7fb15d8000 ---p 00003000 fc:8f 24540                          /usr/lib/libtestcmd.so
+7fb15d8000-7fb15d9000 r--p 00003000 fc:8f 24540                          /usr/lib/libtestcmd.so
+7fb15d9000-7fb15da000 rw-p 00004000 fc:8f 24540                          /usr/lib/libtestcmd.so
+7fb15da000-7fb1656000 r-xp 00000000 fc:8f 24494                          /usr/lib/libInfraMediaCommon.so
+7fb1656000-7fb1665000 ---p 0007c000 fc:8f 24494                          /usr/lib/libInfraMediaCommon.so
+7fb1665000-7fb166d000 r--p 0007b000 fc:8f 24494                          /usr/lib/libInfraMediaCommon.so
+7fb166d000-7fb166e000 rw-p 00083000 fc:8f 24494                          /usr/lib/libInfraMediaCommon.so
+7fb166e000-7fb1671000 rw-p 00000000 00:00 0 
+7fb1671000-7fb1673000 r-xp 00000000 fc:8f 24726                          /usr/lib/libBackupManager.so
+7fb1673000-7fb1682000 ---p 00002000 fc:8f 24726                          /usr/lib/libBackupManager.so
+7fb1682000-7fb1683000 r--p 00001000 fc:8f 24726                          /usr/lib/libBackupManager.so
+7fb1683000-7fb1684000 rw-p 00002000 fc:8f 24726                          /usr/lib/libBackupManager.so
+7fb1684000-7fb16a3000 r-xp 00000000 fc:8f 24390                          /usr/lib/libUsbControl.so
+7fb16a3000-7fb16b3000 ---p 0001f000 fc:8f 24390                          /usr/lib/libUsbControl.so
+7fb16b3000-7fb16b4000 r--p 0001f000 fc:8f 24390                          /usr/lib/libUsbControl.so
+7fb16b4000-7fb16b5000 rw-p 00020000 fc:8f 24390                          /usr/lib/libUsbControl.so
+7fb16b5000-7fb1711000 r-xp 00000000 fc:8f 24518                          /usr/lib/libsencore.so
+7fb1711000-7fb1721000 ---p 0005c000 fc:8f 24518                          /usr/lib/libsencore.so
+7fb1721000-7fb1722000 r--p 0005c000 fc:8f 24518                          /usr/lib/libsencore.so
+7fb1722000-7fb1723000 rw-p 0005d000 fc:8f 24518                          /usr/lib/libsencore.so
+7fb1723000-7fb1745000 r-xp 00000000 fc:8f 24456                          /usr/lib/libInfraUsbCmn.so
+7fb1745000-7fb1755000 ---p 00022000 fc:8f 24456                          /usr/lib/libInfraUsbCmn.so
+7fb1755000-7fb1757000 r--p 00022000 fc:8f 24456                          /usr/lib/libInfraUsbCmn.so
+7fb1757000-7fb175a000 rw-p 00024000 fc:8f 24456                          /usr/lib/libInfraUsbCmn.so
+7fb175a000-7fb175b000 rw-p 00000000 00:00 0 
+7fb175b000-7fb1788000 r-xp 00000000 fc:8f 24565                          /usr/lib/libpng.so.16.37
+7fb1788000-7fb1797000 ---p 0002d000 fc:8f 24565                          /usr/lib/libpng.so.16.37
+7fb1797000-7fb1798000 r--p 0002c000 fc:8f 24565                          /usr/lib/libpng.so.16.37
+7fb1798000-7fb1799000 rw-p 0002d000 fc:8f 24565                          /usr/lib/libpng.so.16.37
+7fb1799000-7fb17e2000 r-xp 00000000 fc:8f 24748                          /usr/lib/dataflowInfraFramework.so
+7fb17e2000-7fb17f1000 ---p 00049000 fc:8f 24748                          /usr/lib/dataflowInfraFramework.so
+7fb17f1000-7fb17f3000 r--p 00048000 fc:8f 24748                          /usr/lib/dataflowInfraFramework.so
+7fb17f3000-7fb17f4000 rw-p 0004a000 fc:8f 24748                          /usr/lib/dataflowInfraFramework.so
+7fb17f4000-7fb17f7000 r-xp 00000000 fc:8f 24571                          /usr/lib/libi2cuipc.so
+7fb17f7000-7fb1806000 ---p 00003000 fc:8f 24571                          /usr/lib/libi2cuipc.so
+7fb1806000-7fb1807000 r--p 00002000 fc:8f 24571                          /usr/lib/libi2cuipc.so
+7fb1807000-7fb1808000 rw-p 00003000 fc:8f 24571                          /usr/lib/libi2cuipc.so
+7fb1808000-7fb1884000 rw-s 410268000 00:06 2057                          /dev/mem
+7fb1884000-7fb18d6000 r-xp 00000000 fc:8f 24465                          /usr/lib/libMWF.so
+7fb18d6000-7fb18e6000 ---p 00052000 fc:8f 24465                          /usr/lib/libMWF.so
+7fb18e6000-7fb18e8000 r--p 00052000 fc:8f 24465                          /usr/lib/libMWF.so
+7fb18e8000-7fb18ea000 rw-p 00054000 fc:8f 24465                          /usr/lib/libMWF.so
+7fb18ea000-7fb18f0000 rw-p 00000000 00:00 0 
+7fb18f0000-7fb1903000 r-xp 00000000 fc:8f 24539                          /usr/lib/libz.so.1.2.11
+7fb1903000-7fb1912000 ---p 00013000 fc:8f 24539                          /usr/lib/libz.so.1.2.11
+7fb1912000-7fb1913000 r--p 00012000 fc:8f 24539                          /usr/lib/libz.so.1.2.11
+7fb1913000-7fb1914000 rw-p 00013000 fc:8f 24539                          /usr/lib/libz.so.1.2.11
+7fb1914000-7fb191a000 r-xp 00000000 fc:8f 24509                          /usr/lib/libInfraKikiLogGenerator.so
+7fb191a000-7fb1929000 ---p 00006000 fc:8f 24509                          /usr/lib/libInfraKikiLogGenerator.so
+7fb1929000-7fb192a000 r--p 00005000 fc:8f 24509                          /usr/lib/libInfraKikiLogGenerator.so
+7fb192a000-7fb192b000 rw-p 00006000 fc:8f 24509                          /usr/lib/libInfraKikiLogGenerator.so
+7fb192b000-7fb1944000 rw-p 00000000 00:00 0 
+7fb1944000-7fb1945000 ---p 00000000 00:00 0 
+7fb1945000-7fb2144000 rw-p 00000000 00:00 0 
+7fb2144000-7fb2155000 r-xp 00000000 fc:8f 24477                          /usr/lib/libOnDemandLoader.so
+7fb2155000-7fb2164000 ---p 00011000 fc:8f 24477                          /usr/lib/libOnDemandLoader.so
+7fb2164000-7fb2165000 r--p 00010000 fc:8f 24477                          /usr/lib/libOnDemandLoader.so
+7fb2165000-7fb2166000 rw-p 00011000 fc:8f 24477                          /usr/lib/libOnDemandLoader.so
+7fb2166000-7fb2167000 ---p 00000000 00:00 0 
+7fb2167000-7fb2966000 rw-p 00000000 00:00 0 
+7fb2966000-7fb296a000 r-xp 00000000 fc:8f 24445                          /usr/lib/libbkdmn.so
+7fb296a000-7fb2979000 ---p 00004000 fc:8f 24445                          /usr/lib/libbkdmn.so
+7fb2979000-7fb297a000 r--p 00003000 fc:8f 24445                          /usr/lib/libbkdmn.so
+7fb297a000-7fb297b000 rw-p 00004000 fc:8f 24445                          /usr/lib/libbkdmn.so
+7fb297b000-7fb297f000 r-xp 00000000 fc:8f 24526                          /usr/lib/libSaveLoadSettings.so
+7fb297f000-7fb298e000 ---p 00004000 fc:8f 24526                          /usr/lib/libSaveLoadSettings.so
+7fb298e000-7fb298f000 r--p 00003000 fc:8f 24526                          /usr/lib/libSaveLoadSettings.so
+7fb298f000-7fb2990000 rw-p 00004000 fc:8f 24526                          /usr/lib/libSaveLoadSettings.so
+7fb2990000-7fb2991000 ---p 00000000 00:00 0 
+7fb2991000-7fb3190000 rw-p 00000000 00:00 0 
+7fb3190000-7fb3191000 ---p 00000000 00:00 0 
+7fb3191000-7fb3990000 rw-p 00000000 00:00 0 
+7fb3990000-7fb3998000 rw-s 405778000 00:06 2057                          /dev/mem
+7fb3998000-7fb3999000 ---p 00000000 00:00 0 
+7fb3999000-7fb4198000 rw-p 00000000 00:00 0 
+7fb4198000-7fb4199000 r-xp 00000000 fc:8f 24759                          /usr/lib/libInfraInterchipDatatrans.so
+7fb4199000-7fb41a8000 ---p 00001000 fc:8f 24759                          /usr/lib/libInfraInterchipDatatrans.so
+7fb41a8000-7fb41a9000 r--p 00000000 fc:8f 24759                          /usr/lib/libInfraInterchipDatatrans.so
+7fb41a9000-7fb41aa000 rw-p 00001000 fc:8f 24759                          /usr/lib/libInfraInterchipDatatrans.so
+7fb41aa000-7fb41ab000 ---p 00000000 00:00 0 
+7fb41ab000-7fb49aa000 rw-p 00000000 00:00 0 
+7fb49aa000-7fb49b3000 r-xp 00000000 fc:8f 24584                          /usr/lib/libosal_ulogio.so
+7fb49b3000-7fb49c2000 ---p 00009000 fc:8f 24584                          /usr/lib/libosal_ulogio.so
+7fb49c2000-7fb49c3000 r--p 00008000 fc:8f 24584                          /usr/lib/libosal_ulogio.so
+7fb49c3000-7fb49c4000 rw-p 00009000 fc:8f 24584                          /usr/lib/libosal_ulogio.so
+7fb49c4000-7fb49c5000 ---p 00000000 00:00 0 
+7fb49c5000-7fb51c4000 rw-p 00000000 00:00 0 
+7fb51c4000-7fb51c5000 ---p 00000000 00:00 0 
+7fb51c5000-7fb59c4000 rw-p 00000000 00:00 0 
+7fb59c4000-7fb59c5000 ---p 00000000 00:00 0 
+7fb59c5000-7fb6244000 rw-p 00000000 00:00 0 
+7fb6244000-7fb6444000 rw-s 00000000 00:06 2167                           /dev/uipc
+7fb6444000-7fb644a000 r-xp 00000000 fc:87 100                            /lib/librt-2.25.so
+7fb644a000-7fb6459000 ---p 00006000 fc:87 100                            /lib/librt-2.25.so
+7fb6459000-7fb645a000 r--p 00005000 fc:87 100                            /lib/librt-2.25.so
+7fb645a000-7fb645b000 rw-p 00006000 fc:87 100                            /lib/librt-2.25.so
+7fb645b000-7fb658d000 r-xp 00000000 fc:87 92                             /lib/libc-2.25.so
+7fb658d000-7fb659d000 ---p 00132000 fc:87 92                             /lib/libc-2.25.so
+7fb659d000-7fb65a1000 r--p 00132000 fc:87 92                             /lib/libc-2.25.so
+7fb65a1000-7fb65a3000 rw-p 00136000 fc:87 92                             /lib/libc-2.25.so
+7fb65a3000-7fb65a7000 rw-p 00000000 00:00 0 
+7fb65a7000-7fb65b8000 r-xp 00000000 fc:8f 24735                          /usr/lib/libgcc_s.so.1
+7fb65b8000-7fb65c7000 ---p 00011000 fc:8f 24735                          /usr/lib/libgcc_s.so.1
+7fb65c7000-7fb65c8000 r--p 00010000 fc:8f 24735                          /usr/lib/libgcc_s.so.1
+7fb65c8000-7fb65c9000 rw-p 00011000 fc:8f 24735                          /usr/lib/libgcc_s.so.1
+7fb65c9000-7fb6669000 r-xp 00000000 fc:87 91                             /lib/libm-2.25.so
+7fb6669000-7fb6678000 ---p 000a0000 fc:87 91                             /lib/libm-2.25.so
+7fb6678000-7fb6679000 r--p 0009f000 fc:87 91                             /lib/libm-2.25.so
+7fb6679000-7fb667a000 rw-p 000a0000 fc:87 91                             /lib/libm-2.25.so
+7fb667a000-7fb67e8000 r-xp 00000000 fc:8f 24558                          /usr/lib/libstdc++.so.6.0.22
+7fb67e8000-7fb67f8000 ---p 0016e000 fc:8f 24558                          /usr/lib/libstdc++.so.6.0.22
+7fb67f8000-7fb6802000 r--p 0016e000 fc:8f 24558                          /usr/lib/libstdc++.so.6.0.22
+7fb6802000-7fb6804000 rw-p 00178000 fc:8f 24558                          /usr/lib/libstdc++.so.6.0.22
+7fb6804000-7fb6808000 rw-p 00000000 00:00 0 
+7fb6808000-7fb6b1d000 r-xp 00000000 fc:8f 24750                          /usr/lib/libcrypto.so.3
+7fb6b1d000-7fb6b2d000 ---p 00315000 fc:8f 24750                          /usr/lib/libcrypto.so.3
+7fb6b2d000-7fb6b82000 r--p 00315000 fc:8f 24750                          /usr/lib/libcrypto.so.3
+7fb6b82000-7fb6b8b000 rw-p 0036a000 fc:8f 24750                          /usr/lib/libcrypto.so.3
+7fb6b8b000-7fb6b8e000 rw-p 00000000 00:00 0 
+7fb6b8e000-7fb6c0d000 r-xp 00000000 fc:8f 24761                          /usr/lib/libssl.so.3
+7fb6c0d000-7fb6c1c000 ---p 0007f000 fc:8f 24761                          /usr/lib/libssl.so.3
+7fb6c1c000-7fb6c25000 r--p 0007e000 fc:8f 24761                          /usr/lib/libssl.so.3
+7fb6c25000-7fb6c2a000 rw-p 00087000 fc:8f 24761                          /usr/lib/libssl.so.3
+7fb6c2a000-7fb6c2b000 r-xp 00000000 fc:87 82                             /lib/libSTMcmdexecute.so
+7fb6c2b000-7fb6c3b000 ---p 00001000 fc:87 82                             /lib/libSTMcmdexecute.so
+7fb6c3b000-7fb6c3c000 r--p 00001000 fc:87 82                             /lib/libSTMcmdexecute.so
+7fb6c3c000-7fb6c3d000 rw-p 00002000 fc:87 82                             /lib/libSTMcmdexecute.so
+7fb6c3d000-7fb6c54000 r-xp 00000000 fc:87 95                             /lib/libpthread-2.25.so
+7fb6c54000-7fb6c64000 ---p 00017000 fc:87 95                             /lib/libpthread-2.25.so
+7fb6c64000-7fb6c65000 r--p 00017000 fc:87 95                             /lib/libpthread-2.25.so
+7fb6c65000-7fb6c66000 rw-p 00018000 fc:87 95                             /lib/libpthread-2.25.so
+7fb6c66000-7fb6c6a000 rw-p 00000000 00:00 0 
+7fb6c6a000-7fb6c6c000 r-xp 00000000 fc:87 83                             /lib/libdl-2.25.so
+7fb6c6c000-7fb6c7b000 ---p 00002000 fc:87 83                             /lib/libdl-2.25.so
+7fb6c7b000-7fb6c7c000 r--p 00001000 fc:87 83                             /lib/libdl-2.25.so
+7fb6c7c000-7fb6c7d000 rw-p 00002000 fc:87 83                             /lib/libdl-2.25.so
+7fb6c7d000-7fb6c87000 r-xp 00000000 fc:8f 24388                          /usr/lib/libosal_uipc.so
+7fb6c87000-7fb6c96000 ---p 0000a000 fc:8f 24388                          /usr/lib/libosal_uipc.so
+7fb6c96000-7fb6c97000 r--p 00009000 fc:8f 24388                          /usr/lib/libosal_uipc.so
+7fb6c97000-7fb6c98000 rw-p 0000a000 fc:8f 24388                          /usr/lib/libosal_uipc.so
+7fb6c98000-7fb6c99000 rw-p 00000000 00:00 0 
+7fb6c99000-7fb6c9b000 r-xp 00000000 fc:8f 24387                          /usr/lib/libosal_utm.so
+7fb6c9b000-7fb6caa000 ---p 00002000 fc:8f 24387                          /usr/lib/libosal_utm.so
+7fb6caa000-7fb6cab000 r--p 00001000 fc:8f 24387                          /usr/lib/libosal_utm.so
+7fb6cab000-7fb6cac000 rw-p 00002000 fc:8f 24387                          /usr/lib/libosal_utm.so
+7fb6cac000-7fb6caf000 r-xp 00000000 fc:8f 24448                          /usr/lib/libbackup.so
+7fb6caf000-7fb6cbe000 ---p 00003000 fc:8f 24448                          /usr/lib/libbackup.so
+7fb6cbe000-7fb6cbf000 r--p 00002000 fc:8f 24448                          /usr/lib/libbackup.so
+7fb6cbf000-7fb6cc0000 rw-p 00003000 fc:8f 24448                          /usr/lib/libbackup.so
+7fb6cc0000-7fb6cce000 r-xp 00000000 fc:8f 24444                          /usr/lib/libIMDB.so
+7fb6cce000-7fb6cdd000 ---p 0000e000 fc:8f 24444                          /usr/lib/libIMDB.so
+7fb6cdd000-7fb6ce2000 r--p 0000d000 fc:8f 24444                          /usr/lib/libIMDB.so
+7fb6ce2000-7fb6ce3000 rw-p 00012000 fc:8f 24444                          /usr/lib/libIMDB.so
+7fb6ce3000-7fb6ce4000 r-xp 00000000 fc:8f 24496                          /usr/lib/libjemalloc_ds.so.2
+7fb6ce4000-7fb6cf3000 ---p 00001000 fc:8f 24496                          /usr/lib/libjemalloc_ds.so.2
+7fb6cf3000-7fb6cf4000 r--p 00000000 fc:8f 24496                          /usr/lib/libjemalloc_ds.so.2
+7fb6cf4000-7fb6cf5000 rw-p 00001000 fc:8f 24496                          /usr/lib/libjemalloc_ds.so.2
+7fb6cf5000-7fb6d11000 r-xp 00000000 fc:87 97                             /lib/ld-2.25.so
+7fb6d11000-7fb6d12000 r--s f13b8000 00:06 2057                           /dev/mem
+7fb6d12000-7fb6d13000 r--s f340f000 00:06 2057                           /dev/mem
+7fb6d13000-7fb6d14000 r--s ffffb000 00:06 2057                           /dev/mem
+7fb6d14000-7fb6d1e000 rw-p 00000000 00:00 0 
+7fb6d1e000-7fb6d1f000 r--p 00000000 00:00 0                              [vvar]
+7fb6d1f000-7fb6d20000 r-xp 00000000 00:00 0                              [vdso]
+7fb6d20000-7fb6d21000 r--p 0001b000 fc:87 97                             /lib/ld-2.25.so
+7fb6d21000-7fb6d23000 rw-p 0001c000 fc:87 97                             /lib/ld-2.25.so
+7fd2ef4000-7fd2f15000 rw-p 00000000 00:00 0                              [stack]
+
+== end 78818 bytes
+== identity: files of this process
+file /libmpr.so path /usr/lib/libmpr.so mapped 0x7f8b1d1000
+  bytes 3180832 sha256 95756ae25a7ca0fbf226918cba37409e0b8c619d28fba8a11e3c73c4800eb99d  SAME as the 2.00 update
+file /libsencore.so path /usr/lib/libsencore.so mapped 0x7fb16b5000
+  bytes 385520 sha256 62241744565abf87a683c94ea8e22357aaf3d5b10adecb0821f0a42192409ba7  SAME as the 2.00 update
+file /libJiritsu.so path /usr/lib/libJiritsu.so mapped 0x7fb1554000
+  bytes 233416 sha256 f515adb30e562b98b5b4dfb4f9925221b78f8a2ccad1e8dfba62a42d4157db0e  SAME as the 2.00 update
+== coprocessor memory, read-only
+buffer physical 0x043abc8000 handle 2417
+== identity: coprocessor code pages
+page 0x128000 sha256 375f20a694aa5807a9b42db9cb1c42cd537485196c28a93f96c7a288c7b30b89  SAME as the 2.00 update
+page 0x793000 sha256 c26429d8d32ff0686c3cceb996126d0feec6b41386802807af56ebffccd1a70a  SAME as the 2.00 update
+page 0x4ab000 sha256 b17d1dfed6b26ff8cc9f7b510c929a47290ad5ed33a22423f71fd7d64a97f26e  SAME as the 2.00 update
+page 0x970000 sha256 5918625b18d865dca44d2b5234ad20880a5849e2942def47dfe8da1b6a309776  SAME as the 2.00 update
+== coprocessor sites
+site record_left 0xd3885c len 3000 bytes sha256:9c6992e902e00eab  STOCK
+site record_right 0xd39414 len 3000 bytes sha256:f0b18f90c47dd895  STOCK
+site cell00 0xd773b2 len 2 bytes 9601  STOCK
+site cell01 0xd773ca len 2 bytes 9601  STOCK
+site cell02 0xd773d6 len 2 bytes 9601  STOCK
+site cell03 0xd773e2 len 2 bytes 9601  STOCK
+site cell04 0xd773ee len 2 bytes 9601  STOCK
+site cell05 0xdc7c06 len 2 bytes 9601  STOCK
+site cell06 0xdc7c12 len 2 bytes 0900  STOCK
+site cell07 0xdc7c2e len 2 bytes 9601  STOCK
+site cell08 0xdc7c3a len 2 bytes 0900  STOCK
+site cell09 0xdc7c42 len 2 bytes 9601  STOCK
+site cell10 0xdc7c4e len 2 bytes 0900  STOCK
+site cell11 0xdc7c56 len 2 bytes 9601  STOCK
+site cell12 0xdc7c62 len 2 bytes 0900  STOCK
+site cell13 0xdc7c6a len 2 bytes 9601  STOCK
+site cell14 0xdc7c76 len 2 bytes 0900  STOCK
+site cell15 0xeb4d28 len 2 bytes 140d  STOCK
+site cell16 0xeb4d74 len 2 bytes 140d  STOCK
+site cell17 0xeb4d9a len 2 bytes 140d  STOCK
+site cell18 0xeb4dc0 len 2 bytes 140d  STOCK
+site cell19 0xeb4de6 len 2 bytes 140d  STOCK
+site cell20 0xeb51c2 len 2 bytes 4400  STOCK
+site cell21 0xeb520e len 2 bytes 4400  STOCK
+site cell22 0xeb5234 len 2 bytes 4400  STOCK
+site cell23 0xeb525a len 2 bytes 4400  STOCK
+site cell24 0xeb5280 len 2 bytes 4400  STOCK
+site cell25 0xeb561a len 2 bytes 9601  STOCK
+site cell26 0xeb561e len 2 bytes c901  STOCK
+site cell27 0xeb5636 len 2 bytes 9601  STOCK
+site cell28 0xeb563a len 2 bytes c901  STOCK
+site cell29 0xeb5644 len 2 bytes 9601  STOCK
+site cell30 0xeb5648 len 2 bytes c901  STOCK
+site cell31 0xeb5652 len 2 bytes 9601  STOCK
+site cell32 0xeb5656 len 2 bytes c901  STOCK
+site cell33 0xeb5660 len 2 bytes 9601  STOCK
+site cell34 0xeb5664 len 2 bytes c901  STOCK
+site cell35 0xeb57c8 len 2 bytes 2900  STOCK
+site cell36 0xeb57d0 len 2 bytes a806  STOCK
+site cell37 0xeb57e4 len 2 bytes 2900  STOCK
+site cell38 0xeb57ec len 2 bytes a806  STOCK
+site cell39 0xeb57f2 len 2 bytes 2900  STOCK
+site cell40 0xeb57fa len 2 bytes a806  STOCK
+site cell41 0xeb5800 len 2 bytes 2900  STOCK
+site cell42 0xeb5808 len 2 bytes a806  STOCK
+site cell43 0xeb580e len 2 bytes 2900  STOCK
+site cell44 0xeb5816 len 2 bytes a806  STOCK
+site cell45 0x010cd675 len 1 bytes e7  STOCK
+site cell46 0x010cd69d len 1 bytes 90  STOCK
+site cell47 0x010cd6b1 len 1 bytes 06  STOCK
+site cell48 0x010cd6c5 len 1 bytes 09  STOCK
+site cell49 0x010cd6d9 len 1 bytes 22  STOCK
+site cell50 0x010cd701 len 1 bytes 29  STOCK
+site record50_left 0xd39fcc len 3000 bytes sha256:88a84439fac78034  STOCK
+site record50_right 0xd3ab84 len 3000 bytes sha256:9d863c91dfae26f2  STOCK
+site cell50_00 0xd773be len 2 bytes f601  STOCK
+site cell50_01 0xdc7c1a len 2 bytes f601  STOCK
+site cell50_02 0xdc7c26 len 2 bytes 0b00  STOCK
+site cell50_03 0xeb4d4e len 2 bytes 540c  STOCK
+site cell50_04 0xeb51e8 len 2 bytes 4000  STOCK
+site cell50_05 0xeb5628 len 2 bytes f601  STOCK
+site cell50_06 0xeb562c len 2 bytes 2902  STOCK
+site cell50_07 0xeb57d6 len 2 bytes 2800  STOCK
+site cell50_08 0xeb57de len 2 bytes 4906  STOCK
+site cell50_09 0x010cd676 len 1 bytes 47  STOCK
+site cell50_10 0x010cd68a len 1 bytes 02  STOCK
+site cell50_11 0x010cd69e len 1 bytes 30  STOCK
+site cell50_12 0x010cd6b2 len 1 bytes 06  STOCK
+site cell50_13 0x010cd6c6 len 1 bytes 0b  STOCK
+site cell50_14 0x010cd6da len 1 bytes 20  STOCK
+site cell50_15 0x010cd702 len 1 bytes 28  STOCK
+site cell32_00 0x010cd689 len 1 bytes 01  STOCK
+site rawbuf_size0 0x02580cd8 len 4 bytes 00123401  STOCK
+site rawbuf_size1 0x02580cec len 4 bytes 00123401  STOCK
+site rawbuf_size2 0x02580d00 len 4 bytes 00123401  STOCK
+site rawbuf_size3 0x02580df0 len 4 bytes 00123401  STOCK
+site stored_record_0x820 0x025daeac len 368 bytes sha256:d1ebca2cfa2bded2  OTHER (not counted: filled at run time)
+other stored_record_0x820 0000000001010101002914270000000001000b0101a4a52302000000060000000001012e2008000054010000c80d000001150a0054010000c80d000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400140d040002000000000000000000080038000000ce0b020000000000a00b0e000400000000004400000000000000000000000600000003000000020000000000010000c90100000085acf217000076090000b90000007f9f0200000002000161e406e406040c00100010562b41000084630e0100c40900000100020002000102352525d83d00e406ac02af10bf00d50fbf00d50f01018600960102002021010000008600960100000000000000001c00090000ad2027f217000076090000b9000000945e0000000001000161e406e406040c00100010562b41000084630e0100c409a8060100020001000102352590410100e406ac02af101f0052001f00520001016500c901ffffe420
+site stored_record_0x880 0x025db18c len 368 bytes sha256:59b2bd35ce6496c2  OTHER (not counted: filled at run time)
+other stored_record_0x880 0000000001010101000025050000000001000b0101b183210200000006000000000101818008000054010000c80d000001150a0054010000c80d000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400140d040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000044000000000000000000000006000000030000000200000000000100008101000000b940f217000076090000b90000007f9f0200000002000125e406e406040c00100010562b410000a9630e0100c40900000100020002000102a5a925d83d00e4069491af10bf00d50fbf00d50f010186009601020011b5010000008600960100000000000000001c000900002c15e3f217000076090000b9000000945e0000000001000125e406e406040c00100010562b410000a9630e0100c409a8060100020001000102a5a990410100e4069491af101f0052001f00520001016500c901ffff00b0
+site stored_record_0x890 0x025db2fc len 368 bytes sha256:97b04c30f19f7f5e  OTHER (not counted: filled at run time)
+other stored_record_0x890 0000000001010101000b060c0000000002000b01013105a10200000006000000000101429008000068010000040d000001773c0068010000040d000001773c000600000003000000000000000000100022000c0040170c002600000000002200180002000400140d040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000044000000000000000000000006000000030000000200000000000100000501000000a03d0f190000040a0000b9000000ffc602000000020001a4040d040d040c00100010ab56820000c5630e0100c40900000100020002000102a1a5727b4100040d2bf85e21cb00c310cb00c3100101860096010200b7a4010000008600960100000000000000001c0009000005e5b60f190000040a0000b9000000246400000000010001a4040d040d040c00100010ab56820000c5630e0100c409a8060100020001000102a1a57a540100040d2bf85e21210057002100570001016500c901ffff21b1
+site stored_record_0x8c0 0x025db46c len 368 bytes sha256:7afd358b87a44fb5  OTHER (not counted: filled at run time)
+other stored_record_0x8c0 000000000101010100a125670000000001000b010100040d020000000600000000010134c0080000540100003a11000001150a00540100003a11000001150a000600000003000000000000000000100022000c0040170c002600000000002200180002000400140d040002000000000000000000080038000000ce0b020000000000a00b0e0004000000000044000000000000000000000006000000030000000200000000000100002101000000cca5f217000076090000b90000007f9f02000000020001ac9d089d08040c001000102b76510000a1630e0100c40900000100020002000102028425d83d009d08a7a1db14bf00d50fbf00d50f01018600960102000403010000008600960100000000000000001c00090000cc81adf217000076090000b9000000945e00000000010001ac9d089d08040c001000102b76510000a1630e0100c409a80601000200010001020284904101009d08a7a1db141f0052001f00520001016500c901ffff85e4
+site stored_record_0x8d0 0x025db5dc len 368 bytes sha256:e8fed81f0ddae6ca  OTHER (not counted: filled at run time)
+other stored_record_0x8d0 00000000010101010002410d0000000001000b0101c8c0000200000006000000000101a5d0080000680100004a100000018b0a00680100004a100000018b0a000600000003000000000000000000100022000c0040170c002600000000002200180002000400140d040002000000000000000000080038000000ce0b020000000000a00b0e000400000000004400000000000000000000000600000003000000020000000000010000a401000000c52109190000010a0000b900000025c6020000000200012725082508040c001000102b7651000085630e0100c409000001000200020001028085586741002508a505db14ca00be10ca00be100101860096010200a1f7010000008600960100000000000000001c00090000054dec09190000010a0000b90000000664000000000100012725082508040c001000102b7651000085630e0100c409a80601000200010001028085115401002508a505db14210057002100570001016500c901ffff21a4
+site stored_record_0x830 0x025db01c len 368 bytes sha256:a7a1be317e6a0345  OTHER (not counted: filled at run time)
+other stored_record_0x830 000000000101010100e425ad0000000001000b0101c121a10200000006000000000101213008000068010000040d000001773c0068010000040d000001773c0006000000030000000000000000001000cc000c00ec150c00d000000000002200180002000400540c040002000000000000000000080038000000ce0b020000000000a00b0e000400000000004000000002000000000000000600000003000000020000000000010000a001000000c4d00f190000040a0000b9000000fbbc02000000020001a582068206040c00100010562b410000a8630e0100c40900000100020002000102d45d1aba3d00820620e1af10c800cd0fc800cd0f01013001f601020091c5010000003001f60100000000000000001c000b0000a5bdb10f190000040a0000b9000000246400000000010001a582068206040c00100010562b410000a8630e0100c40949060100020001000102d45d73400100820620e1af102100520021005200010165002902ffffc204
+site outsize 0x0199ecc4 len 4 bytes 000f7008  STOCK
+site outsize_guard0 0x0199ecbc len 8 bytes 000f70083e040000  STOCK
+site outsize_guard1 0x0199ecc8 len 4 bytes d9020000  STOCK
+site k16_word0 0x0199eeb0 len 4 bytes 00000000  STOCK
+site k16_word1 0x025b71dc len 4 bytes d8915b02  STOCK
+site k16_word2 0x025b71d8 len 4 bytes 46040000  STOCK
+site k16_word3 0x0199ecc8 len 4 bytes d9020000  STOCK
+site k16_word4 0x0199ecc4 len 4 bytes 000f7008  STOCK
+site screen0 0x1f5f9c len 4 bytes 03000000  STOCK
+site screen1 0xe99e68 len 4 bytes 00002600  STOCK
+site screen2 0xe99e6c len 4 bytes 80029401  STOCK
+site screen3 0xe99ec8 len 4 bytes 00002600  STOCK
+site screen4 0xe99ecc len 4 bytes 80029401  STOCK
+== main-processor sites: libmpr.so in this process
+lm 0x15e4e4 at 0x7f8b32f4e4 bytes e0179f1a  STOCK
+lm 0x1ec1b8 at 0x7f8b3bd1b8 bytes 050e815206e08152  STOCK
+lm 0x1ec2e8 at 0x7f8b3bd2e8 bytes 050e815206e08152  STOCK
+lm 0x1ed78c at 0x7f8b3be78c bytes 01c08352  STOCK
+lm 0x1ef400 at 0x7f8b3c0400 bytes 20544079  STOCK
+lm 0x1ef828 at 0x7f8b3c0828 bytes 20544079  STOCK
+lm 0x1ef874 at 0x7f8b3c0874 bytes 20544079  STOCK
+lm 0x1efa00 at 0x7f8b3c0a00 bytes 00c08352  STOCK
+lm 0x27e594 at 0x7f8b44f594 bytes 000f7008  STOCK
+lm 0x27e5c4 at 0x7f8b44f5c4 bytes 000f7008  STOCK
+lm 0x27e60c at 0x7f8b44f60c bytes 000f7008  STOCK
+lm 0x27e63c at 0x7f8b44f63c bytes 000f7008  STOCK
+lm 0x27e66c at 0x7f8b44f66c bytes 000f7008  STOCK
+== main-processor sites: av-cam.bin in kernel memory
+guard unit_rows_0_2 0x393648 len 48  SAME
+guard clip_rows_2_7 0x39158c len 96  SAME
+guard descriptors_0_3 0x3936e8 len 576  SAME
+av 0x391580 bytes 00200000e010000003000000  STOCK
+av 0x393678 bytes 00000000730400007604000079040000  STOCK
+av 0x3939f0 bytes 0000000001000000  STOCK
+av 0x393a30 bytes 000001000000000f7008  STOCK
+av 0x393a80 bytes 0000000001000000  STOCK
+av 0x393ac0 bytes 000001000000000f7008  STOCK
+av 0x393ba0 bytes 0000000001000000  STOCK
+av 0x393be0 bytes 000001000000000f7008  STOCK
+av 0x393c30 bytes 0000000001000000  STOCK
+av 0x393c70 bytes 000001000000000f7008  STOCK
+av 0x394698 bytes 7008  STOCK
+av 0x3946e0 bytes 0000000001000000  STOCK
+av 0x394720 bytes 000001000000000f7008  STOCK
+av 0x394bf0 bytes 0000000001000000  STOCK
+av 0x394c30 bytes 000001000000000f7008  STOCK
+av 0x394d10 bytes 0000000001000000  STOCK
+av 0x394d50 bytes 000001000000000f7008  STOCK
+av 0x394da0 bytes 0000000001000000  STOCK
+av 0x394de0 bytes 000001000000000f7008  STOCK
+av 0x394e30 bytes 0000000001000000  STOCK
+av 0x394e70 bytes 000001000000000f7008  STOCK
+av 0x394f50 bytes 0000000001000000  STOCK
+av 0x394f90 bytes 000001000000000f7008  STOCK
+av 0x394fe0 bytes 0000000001000000  STOCK
+av 0x395020 bytes 000001000000000f7008  STOCK
+av 0x3954a6 bytes 000f7008  STOCK
+av 0x395536 bytes 000f7008  STOCK
+av 0x395656 bytes 000f7008  STOCK
+av 0x3956e6 bytes 000f7008  STOCK
+av 0x3957c0 bytes 0000000001000000  STOCK
+av 0x395800 bytes 000001000000000f7008  STOCK
+av 0x395850 bytes 0000000001000000  STOCK
+av 0x395890 bytes 000001000000000f7008  STOCK
+av 0x395970 bytes 0000000001000000  STOCK
+av 0x3959b0 bytes 000001000000000f7008  STOCK
+av 0x395a00 bytes 0000000001000000  STOCK
+av 0x395a40 bytes 000001000000000f7008  STOCK
+av 0x395f10 bytes 0000000001000000  STOCK
+av 0x395f50 bytes 000001000000000f7008  STOCK
+av 0x396030 bytes 0000000001000000  STOCK
+av 0x396070 bytes 000001000000000f7008  STOCK
+av 0x396150 bytes 0000000001000000  STOCK
+av 0x396190 bytes 000001000000000f7008  STOCK
+av 0x3961e0 bytes 0000000001000000  STOCK
+av 0x396220 bytes 000001000000000f7008  STOCK
+av 0x396300 bytes 0000000001000000  STOCK
+av 0x396340 bytes 000001000000000f7008  STOCK
+av 0x396390 bytes 0000000001000000  STOCK
+av 0x3963d0 bytes 000001000000000f7008  STOCK
+av 0x3964b0 bytes 0000000001000000  STOCK
+av 0x3964f0 bytes 000001000000000f7008  STOCK
+av 0x3965d0 bytes 0000000001000000  STOCK
+av 0x396610 bytes 000001000000000f7008  STOCK
+av 0x3974b8 bytes 7008  STOCK
+av 0x3976f6 bytes 000f7008  STOCK
+av 0x397786 bytes 000f7008  STOCK
+av 0x3978a6 bytes 000f7008  STOCK
+av 0x397936 bytes 000f7008  STOCK
+av 0x397c08 bytes 7008  STOCK
+av 0x397d26 bytes 000f7008  STOCK
+av 0x397db6 bytes 000f7008  STOCK
+av 0x398118 bytes 7008  STOCK
+av 0x398356 bytes 000f7008  STOCK
+av 0x3983e6 bytes 000f7008  STOCK
+av 0x398626 bytes 000f7008  STOCK
+av 0x398670 bytes 0000000001000000  STOCK
+av 0x3986b0 bytes 000001000000000f7008  STOCK
+av 0x3991f8 bytes 7008  STOCK
+av 0x399436 bytes 000f7008  STOCK
+av 0x3994c6 bytes 000f7008  STOCK
+av 0x3995e6 bytes 000f7008  STOCK
+av 0x399676 bytes 000f7008  STOCK
+av 0x3a1940 bytes 0000000001000000  STOCK
+av 0x3a1980 bytes 000001000000000f7008  STOCK
+av 0x3a19d0 bytes 0000000001000000  STOCK
+av 0x3a1a10 bytes 000001000000000f7008  STOCK
+av 0x3a1af0 bytes 0000000001000000  STOCK
+av 0x3a1b30 bytes 000001000000000f7008  STOCK
+av 0x3a1b80 bytes 0000000001000000  STOCK
+av 0x3a1bc0 bytes 000001000000000f7008  STOCK
+av 0x3a1c10 bytes 0000000001000000  STOCK
+av 0x3a1c50 bytes 000001000000000f7008  STOCK
+av 0x3a1ca0 bytes 0000000001000000  STOCK
+av 0x3a1ce0 bytes 000001000000000f7008  STOCK
+av 0x3a1f26 bytes 000f7008  STOCK
+av 0x3a1fb6 bytes 000f7008  STOCK
+av 0x3a2558 bytes 7008  STOCK
+av 0x3a25e6 bytes 000f7008  STOCK
+av 0x3a27e0 bytes 0000000001000000  STOCK
+av 0x3a2820 bytes 000001000000000f7008  STOCK
+av 0x3a2946 bytes 000f7008  STOCK
+av 0x3a2ab0 bytes 0000000001000000  STOCK
+av 0x3a2af0 bytes 000001000000000f7008  STOCK
+av 0x3a2b40 bytes 0000000001000000  STOCK
+av 0x3a2b80 bytes 000001000000000f7008  STOCK
+av 0x3a2ca8 bytes 7008  STOCK
+av 0x3a30e0 bytes 0000000001000000  STOCK
+av 0x3a3120 bytes 000001000000000f7008  STOCK
+av 0x3a3518 bytes 7008  STOCK
+av 0x3a41c0 bytes 0000000001000000  STOCK
+av 0x3a4200 bytes 000001000000000f7008  STOCK
+av 0x3a4328 bytes 7008  STOCK
+av 0x3a4400 bytes 0000000001000000  STOCK
+av 0x3a4440 bytes 000001000000000f7008  STOCK
+av 0x3a4520 bytes 0000000001000000  STOCK
+av 0x3a4560 bytes 000001000000000f7008  STOCK
+av 0x3a45b0 bytes 0000000001000000  STOCK
+av 0x3a45f0 bytes 000001000000000f7008  STOCK
+av 0x3a4716 bytes 000f7008  STOCK
+av 0x3a47a6 bytes 000f7008  STOCK
+av 0x3a54e0 bytes 0000000001000000  STOCK
+av 0x3a5520 bytes 000001000000000f7008  STOCK
+av 0x3a5570 bytes 0000000001000000  STOCK
+av 0x3a55b0 bytes 000001000000000f7008  STOCK
+av 0x3a5690 bytes 0000000001000000  STOCK
+av 0x3a56d0 bytes 000001000000000f7008  STOCK
+av 0x3a5720 bytes 0000000001000000  STOCK
+av 0x3a5760 bytes 000001000000000f7008  STOCK
+av 0x3a5886 bytes 000f7008  STOCK
+av 0x3a5916 bytes 000f7008  STOCK
+av 0x3a59f0 bytes 0000000001000000  STOCK
+av 0x3a5a30 bytes 000001000000000f7008  STOCK
+av 0x3a5a80 bytes 0000000001000000  STOCK
+av 0x3a5ac0 bytes 000001000000000f7008  STOCK
+av 0x3a5ba0 bytes 0000000001000000  STOCK
+av 0x3a5be0 bytes 000001000000000f7008  STOCK
+av 0x3a5c30 bytes 0000000001000000  STOCK
+av 0x3a5c70 bytes 000001000000000f7008  STOCK
+av 0x3a6530 bytes 0000000001000000  STOCK
+av 0x3a6570 bytes 000001000000000f7008  STOCK
+av 0x3a6696 bytes 000f7008  STOCK
+av 0x3a6726 bytes 000f7008  STOCK
+av 0x3a6c36 bytes 000f7008  STOCK
+av 0x3a6f50 bytes 0000000001000000  STOCK
+av 0x3a6f90 bytes 000001000000000f7008  STOCK
+av 0x3a72f8 bytes 7008  STOCK
+av 0x3a73d0 bytes 0000000001000000  STOCK
+av 0x3a7410 bytes 000001000000000f7008  STOCK
+av 0x3a7896 bytes 000f7008  STOCK
+av 0x3a7970 bytes 0000000001000000  STOCK
+av 0x3a79b0 bytes 000001000000000f7008  STOCK
+av 0x3a7a90 bytes 0000000001000000  STOCK
+av 0x3a7ad0 bytes 000001000000000f7008  STOCK
+av 0x3a7bf8 bytes 7008  STOCK
+av 0x3abe7c bytes 000f7008  STOCK
+av 0x3abeac bytes 000f000070080000  STOCK
+av 0x3abec4 bytes 801600000e00010101010000  STOCK
+av 0x3abf06 bytes 000f7008  STOCK
+av 0x3abf1f bytes 33  STOCK
+av 0x3abf28 bytes 000000006820170007000000ae2f00000500000074190300  STOCK
+av 0x3abf7c bytes 000f7008  STOCK
+av 0x3abfac bytes 000f000070080000  STOCK
+av 0x3abfc4 bytes 801600000e00010101010000  STOCK
+av 0x3ac006 bytes 000f7008  STOCK
+av 0x3ac01f bytes 33  STOCK
+av 0x3ac028 bytes 000000006820170007000000ae2f00000500000074190300  STOCK
+av 0x3ac17c bytes 000f7008  STOCK
+av 0x3ac1ac bytes 000f000070080000  STOCK
+av 0x3ac1c4 bytes 801600000e00010101010000  STOCK
+av 0x3ac206 bytes 000f7008  STOCK
+av 0x3ac21f bytes 33  STOCK
+av 0x3ac27c bytes 000f7008  STOCK
+av 0x3ac2ac bytes 000f000070080000  STOCK
+av 0x3ac2c4 bytes 801600000e00010101010000  STOCK
+av 0x3ac306 bytes 000f7008  STOCK
+av 0x3ac31f bytes 33  STOCK
+av 0x3ad47e bytes 7008  STOCK
+av 0x3ad4b0 bytes 70080000  STOCK
+av 0x3ad4ce bytes 3004  STOCK
+av 0x3ad508 bytes 7008  STOCK
+av 0x3ad51f bytes 34  STOCK
+av 0x3ad57e bytes 7008  STOCK
+av 0x3ad5b0 bytes 70080000  STOCK
+av 0x3ad5ce bytes 0000  STOCK
+av 0x3ad608 bytes 7008  STOCK
+av 0x3ad61f bytes 34  STOCK
+av 0x3ade7e bytes 7008  STOCK
+av 0x3adeb0 bytes 70080000  STOCK
+av 0x3adece bytes 0000  STOCK
+av 0x3adf08 bytes 7008  STOCK
+av 0x3adf1f bytes 34  STOCK
+av 0x3ae07e bytes 7008  STOCK
+av 0x3ae0b0 bytes 70080000  STOCK
+av 0x3ae0ce bytes 0000  STOCK
+av 0x3ae108 bytes 7008  STOCK
+av 0x3ae11f bytes 34  STOCK
+av 0x3ae17c bytes 000f7008  STOCK
+av 0x3ae1ac bytes 000f000070080000  STOCK
+av 0x3ae1c4 bytes 801600000e00010101010000  STOCK
+av 0x3ae206 bytes 000f7008  STOCK
+av 0x3ae21f bytes 33  STOCK
+av 0x3ae228 bytes 080000005f210000080000005f21000006000000ff150200  STOCK
+av 0x3ae27c bytes 000f7008  STOCK
+av 0x3ae2ac bytes 000f000070080000  STOCK
+av 0x3ae2c4 bytes 801600000e00010101010000  STOCK
+av 0x3ae306 bytes 000f7008  STOCK
+av 0x3ae31f bytes 33  STOCK
+av 0x3ae328 bytes 080000005f210000080000005f21000006000000ff150200  STOCK
+av 0x3ae47c bytes 000f7008  STOCK
+av 0x3ae4ac bytes 000f000070080000  STOCK
+av 0x3ae4c4 bytes 801600000e00010101010000  STOCK
+av 0x3ae506 bytes 000f7008  STOCK
+av 0x3ae51f bytes 33  STOCK
+av 0x3ae57c bytes 000f7008  STOCK
+av 0x3ae5ac bytes 000f000070080000  STOCK
+av 0x3ae5c4 bytes 801600000e00010101010000  STOCK
+av 0x3ae606 bytes 000f7008  STOCK
+av 0x3ae61f bytes 33  STOCK
+av 0x3aed7c bytes 000f7008  STOCK
+av 0x3aedac bytes 000f000070080000  STOCK
+av 0x3aedc4 bytes 801600000e00010101013004  STOCK
+av 0x3aee06 bytes 000f7008  STOCK
+av 0x3aee1f bytes 33  STOCK
+av 0x3aee28 bytes 000000006820170007000000ae2f00000500000074190300  STOCK
+av 0x3aee7c bytes 000f7008  STOCK
+av 0x3aeeac bytes 000f000070080000  STOCK
+av 0x3aeec4 bytes 801600000e00010101013004  STOCK
+av 0x3aef06 bytes 000f7008  STOCK
+av 0x3aef1f bytes 33  STOCK
+av 0x3aef28 bytes 000000006820170007000000ae2f00000500000074190300  STOCK
+av 0x3af07c bytes 000f7008  STOCK
+av 0x3af0ac bytes 000f000070080000  STOCK
+av 0x3af0c4 bytes 801600000e00010101013004  STOCK
+av 0x3af106 bytes 000f7008  STOCK
+av 0x3af11f bytes 33  STOCK
+av 0x3af17c bytes 000f7008  STOCK
+av 0x3af1ac bytes 000f000070080000  STOCK
+av 0x3af1c4 bytes 801600000e00010101013004  STOCK
+av 0x3af206 bytes 000f7008  STOCK
+av 0x3af21f bytes 33  STOCK
+av 0x3af37c bytes 000f7008  STOCK
+av 0x3af3ac bytes 000f000070080000  STOCK
+av 0x3af3c4 bytes 801600000e00010101010000  STOCK
+av 0x3af406 bytes 000f7008  STOCK
+av 0x3af41f bytes 33  STOCK
+av 0x3af47c bytes 000f7008  STOCK
+av 0x3af4ac bytes 000f000070080000  STOCK
+av 0x3af4c4 bytes 801600000e00010101010000  STOCK
+av 0x3af506 bytes 000f7008  STOCK
+av 0x3af51f bytes 33  STOCK
+av 0x3af67c bytes 000f7008  STOCK
+av 0x3af6ac bytes 000f000070080000  STOCK
+av 0x3af6c4 bytes 801600000e00010101010000  STOCK
+av 0x3af706 bytes 000f7008  STOCK
+av 0x3af71f bytes 33  STOCK
+av 0x3af77c bytes 000f7008  STOCK
+av 0x3af7ac bytes 000f000070080000  STOCK
+av 0x3af7c4 bytes 801600000e00010101010000  STOCK
+av 0x3af806 bytes 000f7008  STOCK
+av 0x3af81f bytes 33  STOCK
+av 0x3b007e bytes 7008  STOCK
+av 0x3b00b0 bytes 70080000  STOCK
+av 0x3b00ce bytes 0000  STOCK
+av 0x3b0108 bytes 7008  STOCK
+av 0x3b011f bytes 34  STOCK
+av 0x3b027e bytes 7008  STOCK
+av 0x3b02b0 bytes 70080000  STOCK
+av 0x3b02ce bytes 0000  STOCK
+av 0x3b0308 bytes 7008  STOCK
+av 0x3b031f bytes 34  STOCK
+av 0x3b047c bytes 000f7008  STOCK
+av 0x3b04ac bytes 000f000070080000  STOCK
+av 0x3b04c4 bytes 801600000e00010101010000  STOCK
+av 0x3b0506 bytes 000f7008  STOCK
+av 0x3b051f bytes 33  STOCK
+av 0x3b0528 bytes 08000000ae2f000008000000ae2f000006000000effa0200  STOCK
+av 0x3b057c bytes 000f7008  STOCK
+av 0x3b05ac bytes 000f000070080000  STOCK
+av 0x3b05c4 bytes 801600000e00010101010000  STOCK
+av 0x3b0606 bytes 000f7008  STOCK
+av 0x3b061f bytes 33  STOCK
+av 0x3b0628 bytes 08000000ae2f000008000000ae2f000006000000effa0200  STOCK
+av 0x3b077c bytes 000f7008  STOCK
+av 0x3b07ac bytes 000f000070080000  STOCK
+av 0x3b07c4 bytes 801600000e00010101010000  STOCK
+av 0x3b0806 bytes 000f7008  STOCK
+av 0x3b081f bytes 33  STOCK
+av 0x3b087c bytes 000f7008  STOCK
+av 0x3b08ac bytes 000f000070080000  STOCK
+av 0x3b08c4 bytes 801600000e00010101010000  STOCK
+av 0x3b0906 bytes 000f7008  STOCK
+av 0x3b091f bytes 33  STOCK
+av 0x3b0a7e bytes 7008  STOCK
+av 0x3b0ab0 bytes 70080000  STOCK
+av 0x3b0ace bytes 0000  STOCK
+av 0x3b0b08 bytes 7008  STOCK
+av 0x3b0b1f bytes 34  STOCK
+av 0x3b0c7e bytes 7008  STOCK
+av 0x3b0cb0 bytes 70080000  STOCK
+av 0x3b0cce bytes 0000  STOCK
+av 0x3b0d08 bytes 7008  STOCK
+av 0x3b0d1f bytes 34  STOCK
+av 0x3b267e bytes 7008  STOCK
+av 0x3b26b0 bytes 70080000  STOCK
+av 0x3b26ce bytes 3004  STOCK
+av 0x3b2708 bytes 7008  STOCK
+av 0x3b271f bytes 34  STOCK
+av 0x3b2a7c bytes 000f7008  STOCK
+av 0x3b2aac bytes 000f000070080000  STOCK
+av 0x3b2ac4 bytes 801600000e00010101003004  STOCK
+av 0x3b2b06 bytes 000f7008  STOCK
+av 0x3b2b1f bytes 33  STOCK
+av 0x3b2b7c bytes 000f7008  STOCK
+av 0x3b2bac bytes 000f000070080000  STOCK
+av 0x3b2bc4 bytes 801600000e00010101003004  STOCK
+av 0x3b2c06 bytes 000f7008  STOCK
+av 0x3b2c1f bytes 33  STOCK
+av 0x3b2d7c bytes 000f7008  STOCK
+av 0x3b2dac bytes 000f000070080000  STOCK
+av 0x3b2dc4 bytes 801600000e00010101003004  STOCK
+av 0x3b2e06 bytes 000f7008  STOCK
+av 0x3b2e1f bytes 33  STOCK
+av 0x3b2e7c bytes 000f7008  STOCK
+av 0x3b2eac bytes 000f000070080000  STOCK
+av 0x3b2ec4 bytes 801600000e00010101003004  STOCK
+av 0x3b2f06 bytes 000f7008  STOCK
+av 0x3b2f1f bytes 33  STOCK
+av 0x3b337e bytes 7008  STOCK
+av 0x3b33b0 bytes 70080000  STOCK
+av 0x3b33ce bytes 3004  STOCK
+av 0x3b3408 bytes 7008  STOCK
+av 0x3b341f bytes 34  STOCK
+av 0x3b357c bytes 000f7008  STOCK
+av 0x3b35ac bytes 000f000070080000  STOCK
+av 0x3b35c4 bytes 801600000e00010101013004  STOCK
+av 0x3b3606 bytes 000f7008  STOCK
+av 0x3b361f bytes 33  STOCK
+av 0x3b3628 bytes 080000005f210000080000005f21000006000000ff150200  STOCK
+av 0x3b367c bytes 000f7008  STOCK
+av 0x3b36ac bytes 000f000070080000  STOCK
+av 0x3b36c4 bytes 801600000e00010101013004  STOCK
+av 0x3b3706 bytes 000f7008  STOCK
+av 0x3b371f bytes 33  STOCK
+av 0x3b3728 bytes 080000005f210000080000005f21000006000000ff150200  STOCK
+av 0x3b3c7e bytes 7008  STOCK
+av 0x3b3cb0 bytes 70080000  STOCK
+av 0x3b3cce bytes 3004  STOCK
+av 0x3b3d08 bytes 7008  STOCK
+av 0x3b3d1f bytes 34  STOCK
+av 0x3b407c bytes 000f7008  STOCK
+av 0x3b40ac bytes 000f000070080000  STOCK
+av 0x3b40c4 bytes 801600000e00010101003004  STOCK
+av 0x3b4106 bytes 000f7008  STOCK
+av 0x3b411f bytes 33  STOCK
+av 0x3b417c bytes 000f7008  STOCK
+av 0x3b41ac bytes 000f000070080000  STOCK
+av 0x3b41c4 bytes 801600000e00010101003004  STOCK
+av 0x3b4206 bytes 000f7008  STOCK
+av 0x3b421f bytes 33  STOCK
+av 0x3b457c bytes 000f7008  STOCK
+av 0x3b45ac bytes 000f000070080000  STOCK
+av 0x3b45c4 bytes 801600000e00010101013004  STOCK
+av 0x3b4606 bytes 000f7008  STOCK
+av 0x3b461f bytes 33  STOCK
+av 0x3b4628 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3b467c bytes 000f7008  STOCK
+av 0x3b46ac bytes 000f000070080000  STOCK
+av 0x3b46c4 bytes 801600000e00010101010000  STOCK
+av 0x3b4706 bytes 000f7008  STOCK
+av 0x3b471f bytes 33  STOCK
+av 0x3b4728 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3b5a7e bytes 7008  STOCK
+av 0x3b5ab0 bytes 70080000  STOCK
+av 0x3b5ace bytes 3004  STOCK
+av 0x3b5b08 bytes 7008  STOCK
+av 0x3b5b1f bytes 34  STOCK
+av 0x3b5e7c bytes 000f7008  STOCK
+av 0x3b5eac bytes 000f000070080000  STOCK
+av 0x3b5ec4 bytes 801600000e00010101003004  STOCK
+av 0x3b5f06 bytes 000f7008  STOCK
+av 0x3b5f1f bytes 33  STOCK
+av 0x3b5f7c bytes 000f7008  STOCK
+av 0x3b5fac bytes 000f000070080000  STOCK
+av 0x3b5fc4 bytes 801600000e00010101003004  STOCK
+av 0x3b6006 bytes 000f7008  STOCK
+av 0x3b601f bytes 33  STOCK
+av 0x3b617c bytes 000f7008  STOCK
+av 0x3b61ac bytes 000f000070080000  STOCK
+av 0x3b61c4 bytes 801600000e00010101003004  STOCK
+av 0x3b6206 bytes 000f7008  STOCK
+av 0x3b621f bytes 33  STOCK
+av 0x3b627c bytes 000f7008  STOCK
+av 0x3b62ac bytes 000f000070080000  STOCK
+av 0x3b62c4 bytes 801600000e00010101003004  STOCK
+av 0x3b6306 bytes 000f7008  STOCK
+av 0x3b631f bytes 33  STOCK
+av 0x3c4d7c bytes 000f7008  STOCK
+av 0x3c4dac bytes 000f000070080000  STOCK
+av 0x3c4dc4 bytes 801600000e00020101010000  STOCK
+av 0x3c4e02 bytes 000f7008  STOCK
+av 0x3c4e16 bytes 96  STOCK
+av 0x3c4e24 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c4e7c bytes 000f7008  STOCK
+av 0x3c4eac bytes 000f000070080000  STOCK
+av 0x3c4ec4 bytes 801600000e00020101010000  STOCK
+av 0x3c4f02 bytes 000f7008  STOCK
+av 0x3c4f16 bytes 96  STOCK
+av 0x3c4f24 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c507e bytes 7008  STOCK
+av 0x3c50b0 bytes 70080000  STOCK
+av 0x3c50ce bytes 0000  STOCK
+av 0x3c5104 bytes 7008  STOCK
+av 0x3c5116 bytes 99  STOCK
+av 0x3c517c bytes 000f7008  STOCK
+av 0x3c51ac bytes 000f000070080000  STOCK
+av 0x3c51c4 bytes 801600000e00020101010000  STOCK
+av 0x3c5202 bytes 000f7008  STOCK
+av 0x3c5216 bytes 96  STOCK
+av 0x3c5224 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c527c bytes 000f7008  STOCK
+av 0x3c52ac bytes 000f000070080000  STOCK
+av 0x3c52c4 bytes 801600000e00020101010000  STOCK
+av 0x3c5302 bytes 000f7008  STOCK
+av 0x3c5316 bytes 96  STOCK
+av 0x3c5324 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c537c bytes 000f7008  STOCK
+av 0x3c53ac bytes 000f000070080000  STOCK
+av 0x3c53c4 bytes 801600000e00020101010000  STOCK
+av 0x3c5402 bytes 000f7008  STOCK
+av 0x3c5416 bytes 96  STOCK
+av 0x3c5424 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c577c bytes 000f7008  STOCK
+av 0x3c57ac bytes 000f000070080000  STOCK
+av 0x3c57c4 bytes 801600000e00020101014004  STOCK
+av 0x3c5802 bytes 000f7008  STOCK
+av 0x3c5816 bytes 96  STOCK
+av 0x3c5824 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c587c bytes 000f7008  STOCK
+av 0x3c58ac bytes 000f000070080000  STOCK
+av 0x3c58c4 bytes 801600000e00020101014004  STOCK
+av 0x3c5902 bytes 000f7008  STOCK
+av 0x3c5916 bytes 96  STOCK
+av 0x3c5924 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c627e bytes 7008  STOCK
+av 0x3c62b0 bytes 70080000  STOCK
+av 0x3c62ce bytes 4004  STOCK
+av 0x3c6304 bytes 7008  STOCK
+av 0x3c6316 bytes 99  STOCK
+av 0x3c637c bytes 000f7008  STOCK
+av 0x3c63ac bytes 000f000070080000  STOCK
+av 0x3c63c4 bytes 801600000e00020101014004  STOCK
+av 0x3c6402 bytes 000f7008  STOCK
+av 0x3c6416 bytes 96  STOCK
+av 0x3c6424 bytes 000000006820170007000000ae2f000005000000effa0200  STOCK
+av 0x3c677c bytes 000f7008  STOCK
+av 0x3c67ac bytes 000f000070080000  STOCK
+av 0x3c67c4 bytes 801600000e00020101010000  STOCK
+av 0x3c6802 bytes 000f7008  STOCK
+av 0x3c6816 bytes 96  STOCK
+av 0x3c6824 bytes 080000005f210000080000005f210000060000000d160200  STOCK
+av 0x3c697c bytes 000f7008  STOCK
+av 0x3c69ac bytes 000f000070080000  STOCK
+av 0x3c69c4 bytes 801600000e00020101014004  STOCK
+av 0x3c6a02 bytes 000f7008  STOCK
+av 0x3c6a16 bytes 96  STOCK
+av 0x3c6a24 bytes 080000005f210000080000005f210000060000000d160200  STOCK
+av 0x3c6c7e bytes 7008  STOCK
+av 0x3c6cb0 bytes 70080000  STOCK
+av 0x3c6cce bytes 0000  STOCK
+av 0x3c6d04 bytes 7008  STOCK
+av 0x3c6d16 bytes 99  STOCK
+av 0x3c6d7e bytes 7008  STOCK
+av 0x3c6db0 bytes 70080000  STOCK
+av 0x3c6dce bytes 0000  STOCK
+av 0x3c6e04 bytes 7008  STOCK
+av 0x3c6e16 bytes 99  STOCK
+av 0x3c6f7e bytes 7008  STOCK
+av 0x3c6fb0 bytes 70080000  STOCK
+av 0x3c6fce bytes 4004  STOCK
+av 0x3c7004 bytes 7008  STOCK
+av 0x3c7016 bytes 99  STOCK
+av 0x3c777e bytes 7008  STOCK
+av 0x3c77b0 bytes 70080000  STOCK
+av 0x3c77ce bytes 0000  STOCK
+av 0x3c7804 bytes 7008  STOCK
+av 0x3c7816 bytes 99  STOCK
+av 0x3c7e7e bytes 7008  STOCK
+av 0x3c7eb0 bytes 70080000  STOCK
+av 0x3c7ece bytes 4004  STOCK
+av 0x3c7f04 bytes 7008  STOCK
+av 0x3c7f16 bytes 99  STOCK
+av 0x3c957e bytes 7008  STOCK
+av 0x3c95b0 bytes 70080000  STOCK
+av 0x3c95ce bytes 0000  STOCK
+av 0x3c9604 bytes 7008  STOCK
+av 0x3c9616 bytes 99  STOCK
+av 0x3c977e bytes 7008  STOCK
+av 0x3c97b0 bytes 70080000  STOCK
+av 0x3c97ce bytes 4004  STOCK
+av 0x3c9804 bytes 7008  STOCK
+av 0x3c9816 bytes 99  STOCK
+av 0x3c997e bytes 7008  STOCK
+av 0x3c99b0 bytes 70080000  STOCK
+av 0x3c99ce bytes 0000  STOCK
+av 0x3c9a04 bytes 7008  STOCK
+av 0x3c9a16 bytes 99  STOCK
+av 0x3c9b7c bytes 000f7008  STOCK
+av 0x3c9bac bytes 000f000070080000  STOCK
+av 0x3c9bc4 bytes 801600000e00020101010000  STOCK
+av 0x3c9c02 bytes 000f7008  STOCK
+av 0x3c9c16 bytes 96  STOCK
+av 0x3c9c7c bytes 000f7008  STOCK
+av 0x3c9cac bytes 000f000070080000  STOCK
+av 0x3c9cc4 bytes 801600000e00020101010000  STOCK
+av 0x3c9d02 bytes 000f7008  STOCK
+av 0x3c9d16 bytes 96  STOCK
+av 0x3c9e7c bytes 000f7008  STOCK
+av 0x3c9eac bytes 000f000070080000  STOCK
+av 0x3c9ec4 bytes 801600000e00020101014004  STOCK
+av 0x3c9f02 bytes 000f7008  STOCK
+av 0x3c9f16 bytes 96  STOCK
+av 0x3c9f7c bytes 000f7008  STOCK
+av 0x3c9fac bytes 000f000070080000  STOCK
+av 0x3c9fc4 bytes 801600000e00020101014004  STOCK
+av 0x3ca002 bytes 000f7008  STOCK
+av 0x3ca016 bytes 96  STOCK
+av 0x3cb77c bytes 000f7008  STOCK
+av 0x3cb7ac bytes 000f000070080000  STOCK
+av 0x3cb7c4 bytes 801600000e00020101010000  STOCK
+av 0x3cb802 bytes 000f7008  STOCK
+av 0x3cb816 bytes 96  STOCK
+av 0x3cb87c bytes 000f7008  STOCK
+av 0x3cb8ac bytes 000f000070080000  STOCK
+av 0x3cb8c4 bytes 801600000e00020101010000  STOCK
+av 0x3cb902 bytes 000f7008  STOCK
+av 0x3cb916 bytes 96  STOCK
+av 0x3cba7c bytes 000f7008  STOCK
+av 0x3cbaac bytes 000f000070080000  STOCK
+av 0x3cbac4 bytes 801600000e00020101010000  STOCK
+av 0x3cbb02 bytes 000f7008  STOCK
+av 0x3cbb16 bytes 96  STOCK
+av 0x3cbb7c bytes 000f7008  STOCK
+av 0x3cbbac bytes 000f000070080000  STOCK
+av 0x3cbbc4 bytes 801600000e00020101010000  STOCK
+av 0x3cbc02 bytes 000f7008  STOCK
+av 0x3cbc16 bytes 96  STOCK
+av 0x3cbd7c bytes 000f7008  STOCK
+av 0x3cbdac bytes 000f000070080000  STOCK
+av 0x3cbdc4 bytes 801600000e00020101014004  STOCK
+av 0x3cbe02 bytes 000f7008  STOCK
+av 0x3cbe16 bytes 96  STOCK
+av 0x3cbe7c bytes 000f7008  STOCK
+av 0x3cbeac bytes 000f000070080000  STOCK
+av 0x3cbec4 bytes 801600000e00020101014004  STOCK
+av 0x3cbf02 bytes 000f7008  STOCK
+av 0x3cbf16 bytes 96  STOCK
+av 0x3cc07c bytes 000f7008  STOCK
+av 0x3cc0ac bytes 000f000070080000  STOCK
+av 0x3cc0c4 bytes 801600000e00020101010000  STOCK
+av 0x3cc102 bytes 000f7008  STOCK
+av 0x3cc116 bytes 96  STOCK
+av 0x3cc17c bytes 000f7008  STOCK
+av 0x3cc1ac bytes 000f000070080000  STOCK
+av 0x3cc1c4 bytes 801600000e00020101010000  STOCK
+av 0x3cc202 bytes 000f7008  STOCK
+av 0x3cc216 bytes 96  STOCK
+av 0x3cc37c bytes 000f7008  STOCK
+av 0x3cc3ac bytes 000f000070080000  STOCK
+av 0x3cc3c4 bytes 801600000e00020101010000  STOCK
+av 0x3cc402 bytes 000f7008  STOCK
+av 0x3cc416 bytes 96  STOCK
+av 0x3cc47c bytes 000f7008  STOCK
+av 0x3cc4ac bytes 000f000070080000  STOCK
+av 0x3cc4c4 bytes 801600000e00020101010000  STOCK
+av 0x3cc502 bytes 000f7008  STOCK
+av 0x3cc516 bytes 96  STOCK
+av 0x3cd47c bytes 000f7008  STOCK
+av 0x3cd4ac bytes 000f000070080000  STOCK
+av 0x3cd4c4 bytes 801600000e00020101010000  STOCK
+av 0x3cd502 bytes 000f7008  STOCK
+av 0x3cd516 bytes 96  STOCK
+av 0x3cd67c bytes 000f7008  STOCK
+av 0x3cd6ac bytes 000f000070080000  STOCK
+av 0x3cd6c4 bytes 801600000e00020101014004  STOCK
+av 0x3cd702 bytes 000f7008  STOCK
+av 0x3cd716 bytes 96  STOCK
+av 0x3cd77c bytes 000f7008  STOCK
+av 0x3cd7ac bytes 000f000070080000  STOCK
+av 0x3cd7c4 bytes 801600000e00020101014004  STOCK
+av 0x3cd802 bytes 000f7008  STOCK
+av 0x3cd816 bytes 96  STOCK
+av 0x3ce07c bytes 000f7008  STOCK
+av 0x3ce0ac bytes 000f000070080000  STOCK
+av 0x3ce0c4 bytes 801600000e00020101014004  STOCK
+av 0x3ce102 bytes 000f7008  STOCK
+av 0x3ce116 bytes 96  STOCK
+av 0x3ce67e bytes 7008  STOCK
+av 0x3ce6b0 bytes 70080000  STOCK
+av 0x3ce6ce bytes 0000  STOCK
+av 0x3ce704 bytes 7008  STOCK
+av 0x3ce716 bytes 99  STOCK
+av 0x3cec7e bytes 7008  STOCK
+av 0x3cecb0 bytes 70080000  STOCK
+av 0x3cecce bytes 4004  STOCK
+av 0x3ced04 bytes 7008  STOCK
+av 0x3ced16 bytes 99  STOCK
+av 0x3cee7c bytes 000f7008  STOCK
+av 0x3ceeac bytes 000f000070080000  STOCK
+av 0x3ceec4 bytes 801600000e00020101010000  STOCK
+av 0x3cef02 bytes 000f7008  STOCK
+av 0x3cef16 bytes 96  STOCK
+av 0x3cf67c bytes 000f7008  STOCK
+av 0x3cf6ac bytes 000f000070080000  STOCK
+av 0x3cf6c4 bytes 801600000e00020101014004  STOCK
+av 0x3cf702 bytes 000f7008  STOCK
+av 0x3cf716 bytes 96  STOCK
+av 0x3cf87e bytes 7008  STOCK
+av 0x3cf8b0 bytes 70080000  STOCK
+av 0x3cf8ce bytes 0000  STOCK
+av 0x3cf904 bytes 7008  STOCK
+av 0x3cf916 bytes 99  STOCK
+av 0x3cfa7e bytes 7008  STOCK
+av 0x3cfab0 bytes 70080000  STOCK
+av 0x3cface bytes 0000  STOCK
+av 0x3cfb04 bytes 7008  STOCK
+av 0x3cfb16 bytes 99  STOCK
+av 0x3cfc7e bytes 7008  STOCK
+av 0x3cfcb0 bytes 70080000  STOCK
+av 0x3cfcce bytes 4004  STOCK
+av 0x3cfd04 bytes 7008  STOCK
+av 0x3cfd16 bytes 99  STOCK
+== playback words of av-cam.bin (optional steps; not counted)
+pb 0x217578 bytes a28f8052  STOCK
+pb 0x217584 bytes b48f8052  STOCK
+pb 0x2175f4 bytes e28f8052  STOCK
+pb 0x217600 bytes f58f8052  STOCK
+pb 0xc00350 bytes 00107008  STOCK
+pb 0x23e520 bytes 081c8252  STOCK
+pb 0x23e524 bytes bf02086b  STOCK
+pb 0x115dac bytes 61000054  STOCK
+== summary
+places not as the 2.00 update or not read: 0
+VERDICT READY (every identity check same, every site stock or a target of this kit)
+== done

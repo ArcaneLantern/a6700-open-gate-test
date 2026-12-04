@@ -1,0 +1,13 @@
+A6700 2.00 step K19: apply the 5.76K encoder-side design ogfile57r260_a6700_v1 (487 + 14 sites: 5760x3840 at 24p / 25p, 260 Mbps, MP4 headers at 5760x3840)
+OUTCOME: DONE
+DONE: every site holds the target bytes (apply)
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

@@ -1,0 +1,14 @@
+A6700 2.00 step L5: apply the sensor-side design ogsq_a6700_v1 (the 4K window 5952x3876 from row 214 in modes 0x820/0x880/0x890/0x8c0/0x8d0: 51 table cells, the two picture records and the five stored records, NTSC or PAL as the camera holds them)
+OUTCOME: DONE
+DONE: all 58 sites hold the target bytes (apply)
+the stored records are the NTSC (60 Hz) variant; 29 bytes of each are a site
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21

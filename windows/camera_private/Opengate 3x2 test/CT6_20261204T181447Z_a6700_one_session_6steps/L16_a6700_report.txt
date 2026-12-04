@@ -1,0 +1,13 @@
+A6700 2.00 step L16: apply the output size outsz2560_a6700_v1 (one word: 3840x2560)
+OUTCOME: DONE
+DONE: every site holds the target bytes (apply)
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
+  !! read failed -21
