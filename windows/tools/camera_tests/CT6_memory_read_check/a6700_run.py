@@ -95,9 +95,13 @@ WRITE_STEPS = {
     "F30": ("libJit_a6700_F30.so", "b4292b1578046c7218d98b35ea537cee3bb0845cbb289bc297e47474d797e351", "put back the playback format pbformat_a6700_v1"),
     "R19": ("libJit_a6700_R19.so", "f8d4962b200033e704e9a24d96c9ee9285fd0442501466b024bb67cb1e21339d", "apply the playback resolution compare pbmpr_a6700_v1 (libmpr.so takes a 3840-wide clip of 2,160 rows or more: 1 instruction)"),
     "R20": ("libJit_a6700_R20.so", "fc470b35cf17ddc9914bfbbaef430fb23df45be0b2693871c1d0515d09ed5f90", "put back the playback resolution compare pbmpr_a6700_v1"),
+    "D16": ("libJit_a6700_ddx16.so", "e645194d0f9c906ed1e7f9db5dc3d105f2868449c087a190e4019bf5e63ba416", "write the ddxbase_a6700_v1 Thumb-2 cave into cpapp-b.bin at 0xc12f40..0xc12fe8"),
+    "D17": ("libJit_a6700_ddx17.so", "6731595ef3782a2f2d058a6e134c8110cf7e269632b59240431da5ad83ba1a83", "zero the ddxbase_a6700_v1 Thumb-2 cave in cpapp-b.bin"),
+    "E16": ("libJit_a6700_ddxc16.so", "2f803131d2e393ce548cf6b22fdb414af41f6351cf7388f174051c0919555110", "commit ddxbase_a6700_v1 live hook in cpapp-b.bin at 0x8c45e0"),
+    "E17": ("libJit_a6700_ddxc17.so", "530d1793ae8880f544bcae80d815da18fb05144b743927c27f618a264e920134", "put back ddxbase_a6700_v1 live hook in cpapp-b.bin at 0x8c45e0"),
 }
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600}[k[0]] + int(k[1:])
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "D": 1700, "E": 1800}[k[0]] + int(k[1:])
                for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x820", "0x880", "0x890", "0x8c0", "0x8d0")

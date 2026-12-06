@@ -192,6 +192,20 @@
     "playback-putback"
    ],
    "text": "put back the four playback steps."
+  },
+  {
+   "name": "Ddxbase apply",
+   "args": [
+    "ddxbase"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. ddxbase_a6700_v1: dynamic DDX base fix in cpapp-b.bin RAM (D16 cave 0xc12f40..0xc12fe8 + E16 commit 0x8c45e0) for open-gate/high-height drive modes."
+  },
+  {
+   "name": "Ddxbase putback",
+   "args": [
+    "ddxbase-putback"
+   ],
+   "text": "OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE. Put back ddxbase_a6700_v1 (E17 unhook 0x8c45e0, then D17 zero cave)."
   }
  ]
 }
