@@ -1,0 +1,15 @@
+ddxbase_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE)
+CAVE: 0xc12f40..0xc12fe8 (168 B, 42 words < 0xc13000)
+COMMIT: 0x8c45e0 (2b46fff7 -> 4ef3aebc)
+  [1/6] D16 cave apply: 42 words written at 0xc12f40..0xc12fe8, cave unreachable
+  [2/6] E16 commit apply: 1 single 4-byte-aligned word at 0x8c45e0
+  [3/6] exact DMA-patched RAM passes Thumb-2 verification (0x8c0/0x820/0x830, ch 1/2)
+  [4/6] idempotency: re-running D16 + E16 writes 0 bytes
+  [5/6] putback (E17 FIRST, D17 SECOND): bit-exact stock cpapp-b.bin restored
+  [6/6] guard/site refusals (110/110) + readback rollbacks (8/8) PASS
+Thumb-2 end-to-end suite: 25/25 PASS
+  D16  libJit_a6700_ddx16.so   16752 B  sha256=e645194d0f9c906ed1e7f9db5dc3d105f2868449c087a190e4019bf5e63ba416
+  D17  libJit_a6700_ddx17.so   16752 B  sha256=6731595ef3782a2f2d058a6e134c8110cf7e269632b59240431da5ad83ba1a83
+  E16  libJit_a6700_ddxc16.so   16112 B  sha256=2f803131d2e393ce548cf6b22fdb414af41f6351cf7388f174051c0919555110
+  E17  libJit_a6700_ddxc17.so   16112 B  sha256=530d1793ae8880f544bcae80d815da18fb05144b743927c27f618a264e920134
+31 checks passed, 0 failed
