@@ -109,7 +109,8 @@ STEPS = {"apply": ("L13", "L5", "L16", "L19"), "putback": ("L20", "L17", "L6", "
          "apply57": ("L13", "L5", "K16", "K19"), "putback57": ("K20", "K17", "L6", "L14"),
          "playback": ("P29", "A29", "F29", "R19"), "playback-putback": ("R20", "F30", "A30", "P30"),
          "xml3x2": ("X19",), "xml3x2-putback": ("X20",),
-         "cardspeed400-check": ("c36",), "cardspeed400": ("c36", "c37"), "cardspeed400-putback": ("c38",)}
+         "cardspeed400-check": ("c36",), "cardspeed400": ("c36", "c37"), "cardspeed400-putback": ("c38",),
+         "ibis-roll-lock": ("B16",), "ibis-roll-lock-putback": ("B17",)}
 APPLY_SETS, PUTBACK_SETS = ("apply", "apply32", "applyfull", "apply50", "apply57"), ("putback", "putback32", "putbackfull", "putback50", "putback57")
 TESTS = ("test1", "test2")
 EXPECT = {"test1": "the taller sensor window (5952x3876) with the stock output size. Expected: a steady picture on MOVIE and 3840x2160 clips that hold the 3:2 window squeezed.",
@@ -374,6 +375,7 @@ def main():
     ap.add_argument("--no-movie-session", action="store_true", help="without the closing read-only session: the default since 2026-11-29 (kept for old launchers)")
     ap.add_argument("--no-meta", action="store_true", help="with apply or apply50: the encoder step without the MP4 header sizes (N19); the headers keep saying 3840x2160")
     ap.add_argument("--xml3x2", action="store_true", help="with apply/putback forms: also apply or put back xml3x2_a6700_v1 (X19/X20)")
+    ap.add_argument("--ibis-roll-lock", action="store_true", help="with apply/putback forms: also apply or put back ibisroll_a6700_v1 (B16/B17)")
     a = ap.parse_args()
     if a.movie_check and a.no_movie_session:
         raise SystemExit("--movie-check and --no-movie-session say opposite things. Nothing was sent.")
@@ -384,6 +386,8 @@ def main():
         raise SystemExit("--no-meta goes with apply, apply32 or apply50 (the put back L20 puts back either encoder step). Nothing was sent.")
     if a.xml3x2 and a.what not in APPLY_SETS + PUTBACK_SETS:
         raise SystemExit("--xml3x2 goes with apply/putback open-gate forms (or run xml3x2 / xml3x2-putback directly). Nothing was sent.")
+    if a.ibis_roll_lock and a.what not in APPLY_SETS + PUTBACK_SETS:
+        raise SystemExit("--ibis-roll-lock goes with apply/putback open-gate forms (or run ibis-roll-lock / ibis-roll-lock-putback directly). Nothing was sent.")
     if a.no_meta:
         steps = tuple("N19" if k == "L19" else k for k in steps)
     if not a.no_screen:
@@ -396,7 +400,12 @@ def main():
             steps = steps + ("X19",)
         elif a.what in PUTBACK_SETS:
             steps = ("X20",) + steps
-    applying = a.what in APPLY_SETS + ("screen", "playback", "si", "xml3x2", "cardspeed400") + TESTS
+    if a.ibis_roll_lock:
+        if a.what in APPLY_SETS:
+            steps = steps + ("B16",)
+        elif a.what in PUTBACK_SETS:
+            steps = ("B17",) + steps
+    applying = a.what in APPLY_SETS + ("screen", "playback", "si", "xml3x2", "cardspeed400", "ibis-roll-lock") + TESTS
     closing = a.what in APPLY_SETS + ("screen",) + TESTS
     for k in steps:                                  # every library must be the pinned one before anything starts
         name, sha, _ = a6700_run.WRITE_STEPS[k]
@@ -466,6 +475,8 @@ def main():
         say("xml3x2_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): scoped M01.XML 3:2 VideoLayout + Long-GOP AVC level fix in libmpr.so (X19).")
     elif a.what in ("cardspeed400", "cardspeed400-check"):
         say("cardspeed400_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): tiered safe V30/V60 card-speed cap (<= 400 Mbps allowed; >= 500M blocked).")
+    elif a.what == "ibis-roll-lock":
+        say("ibisroll_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): 4-Axis Anamorphic IBIS Roll Lock (B16 in cpapp-b.bin).")
     elif not applying:
         say("It has to follow the matching apply of this kit.")
     say("A cold boot (battery out for 10 seconds) returns the camera to stock. Whether the power switch alone does on the A6700 is not known:")

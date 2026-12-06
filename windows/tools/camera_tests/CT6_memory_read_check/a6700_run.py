@@ -100,9 +100,11 @@ WRITE_STEPS = {
     "c36": ("libJit_a6700_cs400_c36.so", "150a723273e7d8f6fda0460c54ae47f0b7134cc3ed6cfb20bbb7ea327726557d", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
     "c37": ("libJit_a6700_cs400_c37.so", "200b465a004334b8129ecd545b6fcb7e704e35d90cbfd9b54c4f186de0eeef69", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
     "c38": ("libJit_a6700_cs400_c38.so", "cca7adc6979617fc7ab487c01ced834f9398641fb1823b78c1156a5645183e2d", "put back cardspeed400_a6700_v1"),
+    "B16": ("libJit_a6700_ibis16.so", "d169ca3334abbad21f28c9c2c52576c7b3f2491a5df29857d7bf2e8ffaa01181", "apply ibisroll_a6700_v1 (4-Axis Anamorphic IBIS Roll Lock in cpapp-b.bin; OFFLINE-EMULATED ONLY)"),
+    "B17": ("libJit_a6700_ibis17.so", "26812dcb785f5966e695d85c47b98593304eb14c4aa71b09679c700bb640ab8b", "put back ibisroll_a6700_v1 (restore stock 5-axis IBIS in cpapp-b.bin)"),
 }
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "X": 1900, "c": 3800}[k[0]] + int(k[1:])
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "X": 1900, "c": 3800, "B": 2100}[k[0]] + int(k[1:])
                for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x820", "0x880", "0x890", "0x8c0", "0x8d0")
