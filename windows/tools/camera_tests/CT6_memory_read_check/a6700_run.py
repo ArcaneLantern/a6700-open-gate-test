@@ -97,9 +97,12 @@ WRITE_STEPS = {
     "R20": ("libJit_a6700_R20.so", "fc470b35cf17ddc9914bfbbaef430fb23df45be0b2693871c1d0515d09ed5f90", "put back the playback resolution compare pbmpr_a6700_v1"),
     "X19": ("libJit_a6700_xml19.so", "05bfd2c4ab3ee1bd81ce930a473823a1cd62e643fd7d27d4b5d1f02c20d38e3d", "apply scoped 3:2 NRT XML sidecar + Long-GOP AVC level xml3x2_a6700_v1 in libmpr.so"),
     "X20": ("libJit_a6700_xml20.so", "3445c56edbe8369e3e9926ef74f836f42f36357eea2c078d5554ee726afd6cad", "put back xml3x2_a6700_v1 in libmpr.so"),
+    "c36": ("libJit_a6700_cs400_c36.so", "150a723273e7d8f6fda0460c54ae47f0b7134cc3ed6cfb20bbb7ea327726557d", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
+    "c37": ("libJit_a6700_cs400_c37.so", "200b465a004334b8129ecd545b6fcb7e704e35d90cbfd9b54c4f186de0eeef69", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
+    "c38": ("libJit_a6700_cs400_c38.so", "cca7adc6979617fc7ab487c01ced834f9398641fb1823b78c1156a5645183e2d", "put back cardspeed400_a6700_v1"),
 }
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "X": 1900}[k[0]] + int(k[1:])
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "X": 1900, "c": 3800}[k[0]] + int(k[1:])
                for k in WRITE_STEPS})
 WHICH = "check"
 DESIGN_MODES = ("0x820", "0x880", "0x890", "0x8c0", "0x8d0")
@@ -127,15 +130,16 @@ def write_result(data):
     text = data.decode("utf8", "replace")
     lines = text.split("\n")
     pick = lambda start: next((ln for ln in lines if ln.startswith(start)), None)
-    outcome = ("UNDO INCOMPLETE" if pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE") else "DONE" if pick("DONE: ") else "NOTHING TO DO" if pick("NOTHING TO DO") else
+    verdict = next((ln for ln in lines if ln.startswith("== level ") and " verdict: " in ln), None)
+    outcome = (("CHECK " + verdict.split("verdict: ", 1)[1].split(":")[0]) if verdict else "UNDO INCOMPLETE" if pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE") else "DONE" if pick("DONE: ") else "NOTHING TO DO" if pick("NOTHING TO DO") else
                "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
     problems = [ln for ln in lines if ln.startswith("!!")]
     variant = pick("the stored records are the ")
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % WHICH[1:]),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
-            "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO"),
-                   "outcome_line": pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
+            "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO", "CHECK READY", "CHECK APPLIED"),
+                   "outcome_line": verdict or pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
                    "timing_variant": variant, "problem_lines": problems}}
 
 
@@ -418,7 +422,10 @@ def known_answer(session, camera):
 def run_helper(data):
     """What loading the uploaded bytes gives on a model A6700: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_a6700/emu_a6700_write.py; here only the session flow is simulated
-        text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (WHICH[1:], WHICH[1:])
+        if WHICH == "c36":
+            text = "readcheck 1 level 36\neuid 0\n== level 36: read-only check of cardspeed400_a6700_v1\n== level 36 verdict: READY: canned\n== done\n"
+        else:
+            text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (WHICH[1:], WHICH[1:])
         return text.encode(), "canned"
     try:
         import emu_a6700

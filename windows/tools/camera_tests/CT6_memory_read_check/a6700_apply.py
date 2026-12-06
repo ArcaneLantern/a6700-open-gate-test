@@ -108,7 +108,8 @@ STEPS = {"apply": ("L13", "L5", "L16", "L19"), "putback": ("L20", "L17", "L6", "
          # the 5.76K state: K16 / K19 in the place of L16 / L19
          "apply57": ("L13", "L5", "K16", "K19"), "putback57": ("K20", "K17", "L6", "L14"),
          "playback": ("P29", "A29", "F29", "R19"), "playback-putback": ("R20", "F30", "A30", "P30"),
-         "xml3x2": ("X19",), "xml3x2-putback": ("X20",)}
+         "xml3x2": ("X19",), "xml3x2-putback": ("X20",),
+         "cardspeed400-check": ("c36",), "cardspeed400": ("c36", "c37"), "cardspeed400-putback": ("c38",)}
 APPLY_SETS, PUTBACK_SETS = ("apply", "apply32", "applyfull", "apply50", "apply57"), ("putback", "putback32", "putbackfull", "putback50", "putback57")
 TESTS = ("test1", "test2")
 EXPECT = {"test1": "the taller sensor window (5952x3876) with the stock output size. Expected: a steady picture on MOVIE and 3840x2160 clips that hold the 3:2 window squeezed.",
@@ -277,8 +278,8 @@ def check_ready(facts):
 
 def one_session_plan(steps, applying):
     """The read-only check first for a run that writes (nothing is written unless it says READY), then the steps."""
-    # Standalone X19 (xml3x2) validates its own guards in libmpr.so so it can run even after open-gate apply.
-    return (("check",) if applying and tuple(steps) != ("X19",) else ()) + tuple(steps)
+    # Standalone X19 (xml3x2) and c36 (cardspeed400-check) validate their own guards in libmpr.so so they skip the generic check.
+    return (("check",) if applying and tuple(steps) != ("X19",) and "c36" not in steps else ()) + tuple(steps)
 
 
 def kit_adapter(plan):
@@ -395,7 +396,7 @@ def main():
             steps = steps + ("X19",)
         elif a.what in PUTBACK_SETS:
             steps = ("X20",) + steps
-    applying = a.what in APPLY_SETS + ("screen", "playback", "si", "xml3x2") + TESTS
+    applying = a.what in APPLY_SETS + ("screen", "playback", "si", "xml3x2", "cardspeed400") + TESTS
     closing = a.what in APPLY_SETS + ("screen",) + TESTS
     for k in steps:                                  # every library must be the pinned one before anything starts
         name, sha, _ = a6700_run.WRITE_STEPS[k]
@@ -463,6 +464,8 @@ def main():
         say("The playback steps follow apply or apply50 (a 4K open-gate state). Three of them change instructions of av-cam.bin in memory.")
     elif a.what == "xml3x2":
         say("xml3x2_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): scoped M01.XML 3:2 VideoLayout + Long-GOP AVC level fix in libmpr.so (X19).")
+    elif a.what in ("cardspeed400", "cardspeed400-check"):
+        say("cardspeed400_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): tiered safe V30/V60 card-speed cap (<= 400 Mbps allowed; >= 500M blocked).")
     elif not applying:
         say("It has to follow the matching apply of this kit.")
     say("A cold boot (battery out for 10 seconds) returns the camera to stock. Whether the power switch alone does on the A6700 is not known:")
