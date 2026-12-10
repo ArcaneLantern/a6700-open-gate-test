@@ -406,7 +406,7 @@ def movie_notes(decoded):
 
 def known_answer(session, camera):
     want = (S3 / "DeviceInfo.xml").read_bytes()
-    there, data = R.read(camera, R.KNOWN_PATH)
+    there, data = R.read_known(session, camera, R.KNOWN_PATH)
     if not there or data != want:
         raise c.StopTest("DeviceInfo.xml is not the file of the 2.00 update (%s); nothing else is sent"
                          % ("the camera returned no file" if not there else "%d bytes, SHA-256 %s" % (len(data), c.sha256(data)[:16])))
@@ -541,6 +541,22 @@ def selftest(lib):
     finally:
         R.KNOWN_LIBS.clear()
         R.KNOWN_LIBS.update(saved)
+    s, sim, stopped = R.simulate(lib, R.body_run, fault="nomount")
+    names = R.sent(s)
+    check(not stopped and not sim.unexpected and names.count("JIRITSU_MOUNT") == 2 and sim.mount_log == ["0000", "0001"] and not sim.mounted
+          and names.index("JIRITSU_MOUNT") < names.index(W) and names[-1] == "JIRITSU_MOUNT",
+          "unit without /tmp/jiritsu: mounted once after 0x10000004, run completes, unmounted last")
+    note = readonly_closing_note(s)
+    check("/tmp/jiritsu was temporarily created and removed" in note and "no camera settings, firmware, or memory were modified" in note,
+          "unit without /tmp/jiritsu: read-only closing note mentions temporary /tmp/jiritsu")
+    s, sim, stopped = R.simulate(lib, R.body_run, fault="mountfail")
+    check(bool(stopped) and "JIRITSU_MOUNT" in stopped and sim.mount_log == ["0000"] and W not in R.sent(s)
+          and R.sent(s) == ["SET_FILE_PATH", "GET_FILE2", "JIRITSU_MOUNT"],
+          "unit without /tmp/jiritsu where mount fails: stops with mount status, nothing written, no unmount sent")
+    s, sim, stopped = R.simulate(lib, R.body_run, fault="unmountfail")
+    note = readonly_closing_note(s)
+    check(not stopped and sim.mount_log == ["0000", "0001"] and "0x1000000e" in note and "/tmp/jiritsu may remain" in note,
+          "unit without /tmp/jiritsu where unmount fails: read-only closing note warns /tmp/jiritsu may remain")
     s, sim, stopped = R.simulate(lib, R.body_remove_only, files={lp: other})
     check(not stopped and R.sent(s).count(D) == 1 and W not in R.sent(s) and lp not in sim.fs and s.results["ct6"]["library_on_camera_after"] is False,
           "--remove-only: deletes another step's library of this kit too, writes nothing")
@@ -548,7 +564,7 @@ def selftest(lib):
     check(stopped and D not in R.sent(s) and lp in sim.fs, "--remove-only: leaves a file that is none of this kit's")
     check(set(EARLIER_LIBS) <= set(R.KNOWN_LIBS) and all(sha in R.KNOWN_LIBS for _, sha in PINS.values()) and not set(EARLIER_LIBS) & {sha for _, sha in PINS.values()},
           "every library of this kit (%d) and of the contributor's kit (%d) is one a run may delete" % (len(PINS), len(EARLIER_LIBS)))
-    check(len(R.refusals(lib)) == 15, "the guard refuses the 15 listed packets (changed library, other paths, backup, flash and debug writes ...)")
+    check(len(R.refusals(lib)) == 19, "the guard refuses the 19 listed packets (changed library, other paths, backup, flash and debug writes ...)")
     return done
 
 
@@ -630,6 +646,38 @@ def last_saved_sha():
     return None
 
 
+def readonly_closing_note(session):
+    """Summary line printed after a read-only run (check / dump)."""
+    tail = "Unplug and replug the USB cable before another run; a cold boot (battery out) clears the result file."
+    ct6 = session.results.get("ct6", {})
+    lib_sent = ct6.get("library_sent")
+    lib_after = ct6.get("library_on_camera_after")
+    if lib_after is True or (lib_sent and lib_after is None):
+        lib_note = "/tmp/jiritsu/libJit.so may still be on the service partition (run with --remove-only to remove it)"
+    elif lib_sent:
+        lib_note = "the temporary helper /tmp/jiritsu/libJit.so was written to and removed from the service partition, and the result file is on the RAM disk"
+    else:
+        lib_note = "no helper library was written"
+    jm = session.results.get("jiritsu_mount")
+    if not jm:
+        return "No camera settings, firmware, or memory were modified (%s). %s" % (lib_note, tail)
+    status = jm.get("status")
+    if status != R.ST_OK:
+        return ("JIRITSU_MOUNT (mount) did not succeed: status %s; no camera settings, firmware, or memory "
+                "were modified. Unplug and replug the USB cable before another run." % R.text(status))
+    if jm.get("unmount_status") == R.ST_OK and not jm.get("unmount_error"):
+        return ("/tmp/jiritsu was temporarily created and removed to mount the service partition (%s); "
+                "no camera settings, firmware, or memory were modified. %s" % (lib_note, tail))
+    if jm.get("unmount_error"):
+        return ("No camera settings, firmware, or memory were modified (%s), but JIRITSU_MOUNT (unmount) "
+                "failed (%s); /tmp/jiritsu may remain on the camera. %s" % (lib_note, jm["unmount_error"], tail))
+    if "unmount_status" in jm:
+        return ("No camera settings, firmware, or memory were modified (%s), but JIRITSU_MOUNT (unmount) "
+                "returned %s; /tmp/jiritsu may remain on the camera. %s" % (lib_note, R.text(jm.get("unmount_status")), tail))
+    return ("No camera settings, firmware, or memory were modified (%s), but JIRITSU_MOUNT (unmount) "
+            "did not run; /tmp/jiritsu may remain on the camera. %s" % (lib_note, tail))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("which", choices=sorted(PINS))
@@ -692,7 +740,7 @@ def main():
             if a.which in WRITE_STEPS:
                 print("This was a WRITE step. A cold boot (battery out for 10 seconds) undoes everything written. Whether the power switch alone does on the A6700 is not known (on the A7 IV it does not, on the A7S III it does): keep the camera on between steps.")
             else:
-                print("Nothing on the camera was changed. Unplug and replug the USB cable before another run; a cold boot (battery out) clears the result file.")
+                print(readonly_closing_note(session))
 
 
 if __name__ == "__main__":

@@ -167,6 +167,7 @@ Battery out for 10 seconds. Or run the matching put-back launcher.
 - **"L13 refuses while the movie memory is laid out from the present records"**: the camera has been on Movie since it was switched on. Cold boot on STILL and apply again.
 - **"nothing is written" at a later step**: a byte did not hold its stock value, or another state is applied. The steps before it stay applied; cold boot to be sure, and send the folder.
 - **"A library from an earlier session is still on the service partition"**: the run removes it and goes on. If it says the file is none of this kit's, it names its hash: run the check again with `--remove-library` and that hash.
+- **"The service partition is not mounted (`status 0x10000004`)"**: on units where `/tmp/jiritsu` is not pre-mounted, the first read (`DeviceInfo.xml`) returns `0x10000004`. The scripts now fall back lazily to `JIRITSU_MOUNT` (`0x1001/0x4002`, `00 00`) once to create `/tmp/jiritsu` and mount the service partition, retry the read, and unmount (`00 01`) when the session ends. Cameras that already have `/tmp/jiritsu` receive zero extra packets. If `JIRITSU_MOUNT` itself fails, the session stops with its status and writes nothing.
 - **"UNDO INCOMPLETE"**: cold boot the camera before anything else, and send the folder.
 
 ## What is in here
