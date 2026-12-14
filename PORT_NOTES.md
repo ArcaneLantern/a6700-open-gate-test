@@ -140,3 +140,5 @@ contributed one is offered unchanged (`open_gate_contributed_apply`, and with th
 ## Seen on an A6700 2.00
 
 - The power switch does not remove the patch cleanly (one run, PAL, `open_gate_apply` only). After switching off and on, a read-only check showed every coprocessor site reading stock (raw write buffer, sensor cells, picture and stored records, output size, screen words) while L19's 6 libmpr spans and 101 av-cam spans still held its bytes. Clips recorded in that state are 3840 x 2560 with the 16:9 picture between black bands of exactly 200 rows. A battery pull returned everything to stock (89 coprocessor sites stock and the 6 filled at run time, 13 of 13 libmpr spans, 621 of 621 av-cam spans).
+
+- [Pink and black bands in movie standby after switching from stills](contrib/a6700-2.00-opengate-live-view/README.md). The fix was tested on firmware 2.00 and covers three ZPD records.
