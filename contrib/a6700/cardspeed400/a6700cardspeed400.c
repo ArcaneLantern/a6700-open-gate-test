@@ -196,6 +196,7 @@ static int ends_with(const char *s, u64 n, const char *suffix)
 static u64 maps_scan(const char *name, int mode, u64 addr, u64 len, u64 foff)
 {
     const char *p = maps, *end = maps + maps_len;
+    u64 cur = addr, rem = len, cur_foff = foff;
     while (p < end) {
         const char *line = p, *q = p;
         while (p < end && *p != '\n') p++;
@@ -219,7 +220,13 @@ static u64 maps_scan(const char *name, int mode, u64 addr, u64 len, u64 foff)
         }
         if (r != 'r') continue;
         if (mode == 1 && x != 'x') continue;
-        if (addr >= lo && addr < hi && len <= hi - addr && fo + (addr - lo) == foff) return 1;
+        if (cur >= lo && cur < hi && fo + (cur - lo) == cur_foff) {
+            u64 take = hi - cur;
+            if (take >= rem) return 1;
+            cur += take;
+            cur_foff += take;
+            rem -= take;
+        }
     }
     return 0;
 }

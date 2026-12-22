@@ -103,9 +103,9 @@ WRITE_STEPS = {
     "R20": ("libJit_a6700_R20.so", "fc470b35cf17ddc9914bfbbaef430fb23df45be0b2693871c1d0515d09ed5f90", "put back the playback resolution compare pbmpr_a6700_v1"),
     "X19": ("libJit_a6700_xml19.so", "05bfd2c4ab3ee1bd81ce930a473823a1cd62e643fd7d27d4b5d1f02c20d38e3d", "apply scoped 3:2 NRT XML sidecar + Long-GOP AVC level xml3x2_a6700_v1 in libmpr.so"),
     "X20": ("libJit_a6700_xml20.so", "3445c56edbe8369e3e9926ef74f836f42f36357eea2c078d5554ee726afd6cad", "put back xml3x2_a6700_v1 in libmpr.so"),
-    "c36": ("libJit_a6700_cs400_c36.so", "150a723273e7d8f6fda0460c54ae47f0b7134cc3ed6cfb20bbb7ea327726557d", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
-    "c37": ("libJit_a6700_cs400_c37.so", "200b465a004334b8129ecd545b6fcb7e704e35d90cbfd9b54c4f186de0eeef69", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
-    "c38": ("libJit_a6700_cs400_c38.so", "cca7adc6979617fc7ab487c01ced834f9398641fb1823b78c1156a5645183e2d", "put back cardspeed400_a6700_v1"),
+    "c36": ("libJit_a6700_cs400_c36.so", "0c82ff30eb92eb1183e92bc9108e6640c4dbd4c8aad2186b4a3ca7c706e77e03", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
+    "c37": ("libJit_a6700_cs400_c37.so", "69ccd695b9e4c1326b69ac43f28913247a83df651757cbeff3953e18ba0acf97", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
+    "c38": ("libJit_a6700_cs400_c38.so", "887aa8d221cf7c884863968ade1454db6bded9c2f4f2d976bd9e13c5799efac1", "put back cardspeed400_a6700_v1"),
     "B16": ("libJit_a6700_ibis16.so", "d169ca3334abbad21f28c9c2c52576c7b3f2491a5df29857d7bf2e8ffaa01181", "apply ibisroll_a6700_v1 (4-Axis Anamorphic IBIS Roll Lock in cpapp-b.bin; OFFLINE-EMULATED ONLY)"),
     "B17": ("libJit_a6700_ibis17.so", "26812dcb785f5966e695d85c47b98593304eb14c4aa71b09679c700bb640ab8b", "put back ibisroll_a6700_v1 (restore stock 5-axis IBIS in cpapp-b.bin)"),
 }
