@@ -47,7 +47,6 @@ def find_libmpr(cli_path=None):
     if os.environ.get("A6700_FW_DIR"):
         fw = Path(os.environ["A6700_FW_DIR"])
         cands.extend([fw / "libmpr.so", fw / "nflasha15/lib/libmpr.so", fw / "nflasha15_unpacked/lib/libmpr.so"])
-    cands.append(Path.home() / ".paradev/a6700fw/out/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked/lib/libmpr.so")
     for p in cands:
         if p.is_file():
             return p
