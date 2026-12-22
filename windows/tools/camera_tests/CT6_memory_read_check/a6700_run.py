@@ -101,11 +101,11 @@ WRITE_STEPS = {
     "F30": ("libJit_a6700_F30.so", "b4292b1578046c7218d98b35ea537cee3bb0845cbb289bc297e47474d797e351", "put back the playback format pbformat_a6700_v1"),
     "R19": ("libJit_a6700_R19.so", "f8d4962b200033e704e9a24d96c9ee9285fd0442501466b024bb67cb1e21339d", "apply the playback resolution compare pbmpr_a6700_v1 (libmpr.so takes a 3840-wide clip of 2,160 rows or more: 1 instruction)"),
     "R20": ("libJit_a6700_R20.so", "fc470b35cf17ddc9914bfbbaef430fb23df45be0b2693871c1d0515d09ed5f90", "put back the playback resolution compare pbmpr_a6700_v1"),
-    "X19": ("libJit_a6700_xml19.so", "05bfd2c4ab3ee1bd81ce930a473823a1cd62e643fd7d27d4b5d1f02c20d38e3d", "apply scoped 3:2 NRT XML sidecar + Long-GOP AVC level xml3x2_a6700_v1 in libmpr.so"),
-    "X20": ("libJit_a6700_xml20.so", "3445c56edbe8369e3e9926ef74f836f42f36357eea2c078d5554ee726afd6cad", "put back xml3x2_a6700_v1 in libmpr.so"),
-    "c36": ("libJit_a6700_cs400_c36.so", "0c82ff30eb92eb1183e92bc9108e6640c4dbd4c8aad2186b4a3ca7c706e77e03", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
-    "c37": ("libJit_a6700_cs400_c37.so", "69ccd695b9e4c1326b69ac43f28913247a83df651757cbeff3953e18ba0acf97", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
-    "c38": ("libJit_a6700_cs400_c38.so", "887aa8d221cf7c884863968ade1454db6bded9c2f4f2d976bd9e13c5799efac1", "put back cardspeed400_a6700_v1"),
+    "X19": ("libJit_a6700_xml19.so", "fe6295d5fa6ba9c169bd87518dd5587947a8ca0db9ba63c1e89915d64274103e", "apply scoped 3:2 NRT XML sidecar + Long-GOP AVC level xml3x2_a6700_v1 in libmpr.so"),
+    "X20": ("libJit_a6700_xml20.so", "781d0c49c231963e0c031ce6e99bf0aac5f7a64e86c731c98f742c8cf1b89b62", "put back xml3x2_a6700_v1 in libmpr.so"),
+    "c36": ("libJit_a6700_cs400_c36.so", "3b71f33a18afcb8afed70def6863195b7fcd15ab873a267264d63b2507033bfb", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
+    "c37": ("libJit_a6700_cs400_c37.so", "9c77f296031b947871bad0b81e9db5629dc890d69e13e54eded213f99047f962", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
+    "c38": ("libJit_a6700_cs400_c38.so", "5e4a03280b6e0c53a09be4f95cc4ea1bcc0c3a96c182b89b7a1532a9ce760ebd", "put back cardspeed400_a6700_v1"),
     "B16": ("libJit_a6700_ibis16.so", "d169ca3334abbad21f28c9c2c52576c7b3f2491a5df29857d7bf2e8ffaa01181", "apply ibisroll_a6700_v1 (4-Axis Anamorphic IBIS Roll Lock in cpapp-b.bin; OFFLINE-EMULATED ONLY)"),
     "B17": ("libJit_a6700_ibis17.so", "26812dcb785f5966e695d85c47b98593304eb14c4aa71b09679c700bb640ab8b", "put back ibisroll_a6700_v1 (restore stock 5-axis IBIS in cpapp-b.bin)"),
 }
@@ -123,7 +123,7 @@ LEVELS["UC16"] = 2616
 
 def step_level(k):
     """The helper level of a step's library: the digits after its letters (K16: 16, UC16: 16)."""
-    return k.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    return k.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 
 
 WHICH = "check"
