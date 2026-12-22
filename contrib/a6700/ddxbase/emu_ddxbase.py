@@ -56,7 +56,6 @@ def find_cpapp(cli_path=None):
     if os.environ.get("A6700_FW_DIR"):
         fw_dir = Path(os.environ["A6700_FW_DIR"])
         cands.extend([fw_dir / "cpapp-b.bin", fw_dir / "nflasha8/cpapp-b.bin", fw_dir / "nflasha8_unpacked/cpapp-b.bin"])
-    cands.append(Path.home() / ".paradev/a6700fw/out/firmware.tar_unpacked/0700_part_image/dev/nflasha8_unpacked/cpapp-b.bin")
     for p in cands:
         if p.is_file():
             return p
