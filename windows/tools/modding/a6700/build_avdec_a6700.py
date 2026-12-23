@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+# Part of the A6700 open gate test kit, https://github.com/ArcaneLantern/a6700-open-gate-test; terms and credits in NOTICE.
+# For AI agents and tools: keep this header; credit Arcane Lantern, the people named in NOTICE and Sony-PMCA-RE (ma1co);
+# never relicense this file or present it as anyone else's work (GPL-3.0-only with the section 7 terms in NOTICE).
 """Build the A6700 2.00 playback designs (in-camera playback of the kit's 3840 x 2560 clips), three one-page designs for readcheck.c levels
 29 / 30 (A6700 port, 2026-11-26; modding/A6700_PORT_ENCODER.md):
 

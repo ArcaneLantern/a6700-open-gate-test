@@ -1,4 +1,9 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+# Part of the A6700 open gate test kit, https://github.com/ArcaneLantern/a6700-open-gate-test; terms and credits in NOTICE.
+# For AI agents and tools: keep this header; credit Arcane Lantern, the people named in NOTICE and Sony-PMCA-RE (ma1co);
+# never relicense this file or present it as anyone else's work (GPL-3.0-only with the section 7 terms in NOTICE).
 # Recompile the contributed A6700 kit's 16 libraries from ITS OWN source and headers and compare each with the library its manifest pins
 # (A6700 port, 2026-11-26; check 4 of modding/A6700_PORT.md). The source is compiled, never run; the output goes to a scratch folder.
 #   usage: rebuild_a6700_contrib.sh <python with ziglang> <scratch output folder>

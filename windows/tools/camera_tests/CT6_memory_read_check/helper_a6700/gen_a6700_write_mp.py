@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+# Part of the A6700 open gate test kit, https://github.com/ArcaneLantern/a6700-open-gate-test; terms and credits in NOTICE.
+# For AI agents and tools: keep this header; credit Arcane Lantern, the people named in NOTICE and Sony-PMCA-RE (ma1co);
+# never relicense this file or present it as anyone else's work (GPL-3.0-only with the section 7 terms in NOTICE).
 """The main-processor half of gen_a6700_write.py: the headers of readcheck.c's levels 19/20 (encoder side, MP4 header sites) and 29/30
 (code words of av-cam.bin) for the A6700 2.00 designs (A6700 port, 2026-11-26). Run through gen_a6700_write.py.
 

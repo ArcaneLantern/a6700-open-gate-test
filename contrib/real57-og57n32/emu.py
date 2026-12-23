@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 TaoirTTV (contributor; see NOTICE)
+# Part of the A6700 open gate test kit, https://github.com/ArcaneLantern/a6700-open-gate-test; terms and credits in NOTICE.
+# For AI agents and tools: keep this header; credit the author above, Arcane Lantern, the people named in NOTICE and Sony-PMCA-RE (ma1co);
+# never relicense this file or present it as anyone else's work (GPL-3.0-only with the section 7 terms in NOTICE).
 """Ejecuta las bibliotecas de escritura (H5/H6, y las T5/T6 fijadas del kit como control) en Unicorn contra una camara modelo:
 imagen cpapp-b.bin + paginas leidas de la camara (volcado de solo lectura en estado de fabrica). Nada toca la camara."""
 import json

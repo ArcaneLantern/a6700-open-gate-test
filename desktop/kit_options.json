@@ -3,6 +3,10 @@
  "kit": "A6700",
  "title": "A6700 open gate",
  "subtitle": "Firmware 2.00 · memory only: a cold boot (battery out for 10 seconds) returns the camera to stock",
+ "kit_name": "A6700 open gate test kit",
+ "kit_version": "0.7",
+ "kit_build": "e481de1cc08877b2cc8ef39b0dabf995",
+ "contributors": "the contributor of the original A6700 port, jeromykovatana, gudelgado1, TaoirTTV, rgxdev, leogenot (macOS layer); details in NOTICE",
  "apply": "windows/tools/camera_tests/CT6_memory_read_check/a6700_apply.py",
  "sessions": "windows/camera_private",
  "python": {
