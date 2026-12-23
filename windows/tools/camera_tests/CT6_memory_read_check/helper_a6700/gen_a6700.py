@@ -1,3 +1,4 @@
+# The saved 5.7K setting (kit 0.7): its cause was found by jeromykovatana (https://github.com/jeromykovatana; fx30-open-gate-test issue 31).
 """Write a6700_expected.h for a6700read.c from the A6700 2.00 files and the port designs (A6700 port, 2026-11-26).
 
   C:\\Python313\\python.exe -B gen_a6700.py
@@ -43,7 +44,7 @@ ID_PAGES = (0x128000, 0x793000, 0x4AB000, 0x970000)
 MATRIX, MATRIX_ROWS, MROW, COLMAP, IDS, NMODES = 0x10CD634, 154, 20, 0x10CE250, 0xDC7B5C, 31
 RECS, REC = 0x25DABCC, 0x170
 SIZE_TABLE = 0x199EC7C
-SENSOR, SENSOR50, DMM, OUTSZ, K16, SCREEN = "ogsq_a6700_v1", "ogsq50_a6700_v1", "dmmwb_a6700_v1", "outsz2560_a6700_v1", "og57cp_a6700_v1", "lcdfill_a6700_v2"
+SENSOR, SENSOR50, DMM, OUTSZ, K16, SCREEN = "ogsq_a6700_v1", "ogsq50_a6700_v1", "dmmwb_a6700_v1", "outsz2560_a6700_v1", "og57cp_a6700_v2", "lcdfill_a6700_v2"
 SENSOR32 = "ogsq32_a6700_v1"                           # the exact 3:2 test design (T5): L5's places with other bytes, and one cell more
 # the main-processor designs, in the order of the helper's DESIGNS mask (bit k = design k), each with the step that applies it
 # (N19's design ogfile2560_hs_s_a6700_v1 is L19's without its two MP4 header sites: the PC reads that state from L19's spans)
@@ -54,6 +55,7 @@ PB_DESIGNS = (("avdec8k_a6700_v1", "P29"), ("pbaspect_a6700_v1", "A29"), ("pbfor
 UNIT, DESC, DSIZE, CLIP, NDESC = 0x393648, 0x3936E8, 0x90, 0x39156C, 689    # build_ogfile.OTHER_BUILDS["a6700_200"] (A6700_PORT_ENCODER.md)
 # The pages the dump reads beyond the display pages (those come from the screen builder's lcd_regions file):
 DUMP_FIXED = (("matrix", 0x10CD000, 2), ("sizetable", 0x199E000, 1), ("records", 0x25DA000, 4),
+              ("unitrule", 0x4B5000, 1),              # the split rule's page: the instruction that K16 changes (og57cp_a6700_v2)
               ("kprint", 0xE0000, 32), ("bootlog", 0xC0000, 8),
               # the memory manager: its page of pointers (workspace 0x19d8058, unit objects 0x19d7bac), the unit records with the four sites
               # 0x2580cd8.., the parents' records 0x257e954.., and the id rows / key lists the 5.76K step changes (0x25b71d8, 0x25b92b0)
@@ -167,6 +169,7 @@ def main():
         sites.append(("outsize", int(s["ram_address"], 16), bytes.fromhex(s["old"]), bytes.fromhex(s["new"]), 1))
     for k, g in enumerate(oz["guards"]):
         sites.append((f"outsize_guard{k}", int(g["ram_address"], 16), bytes.fromhex(g["bytes"]), None, 1))
+    assert not any(int(s["ram_address"], 16) == 0x199EEB0 for s in k16["sites"])       # the camera saves that byte: no step may write it (its page is dumped)
     for k, s in enumerate(k16["sites"]):                  # soft: RAM tables; one of them is the output-size word with another target
         sites.append((f"k16_word{k}", int(s["ram_address"], 16), bytes.fromhex(s["old"]), bytes.fromhex(s["new"]), 1))
     for k, s in enumerate(sc["sites"]):                   # soft: the screen step is optional (apply --no-screen); reported, not counted

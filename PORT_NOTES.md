@@ -80,7 +80,9 @@ Bytes that change (`windows/tools/modding/a6700/compare_a6700_contrib.py`):
 | L5 sensor, NTSC camera | its L5 | its 712 bytes and 142 more: the table cells of drive modes 0x890 and 0x8d0, and the mode records of 0x820, 0x880, 0x890, 0x8d0 |
 | L5 sensor, PAL camera | its L5 (shared part) | its 768 bytes and 80 more: the cells and records of 0x890 and 0x8d0 |
 | Q5 50p sensor (PAL) | the 50p part of its L5 | equal |
-| L16 output size, K16 5.76K words, S16 screen | its L16, L26, S16 | equal; S16 checks 10 guards first |
+| L16 output size, S16 screen | its L16, S16 | equal; S16 checks 10 guards first |
+| K16 5.76K words (`og57cp_a6700_v2`, since kit 0.7) | its L26 | four of five words equal. Its fifth sets the unit-count setting `0x199eeb0` to 3; ours changes one instruction of the rule that reads it (`0x4b5154`, `0421032c` → `0421a442`), because the camera saves that byte (item 0x30072) and it outlives a battery pull (cause found by jeromykovatana, fx30-open-gate-test issue 31). Emulated only |
+| UC16 (`units0_a6700_v1`) | none | the unit-count setting back to 0, only if it reads 3 |
 | M19 contributed encoder design | its L19 | equal (931 bytes) |
 | L19 our encoder design | its L19 | 214 bytes the same, 3 differ, 714 only in its (50p, S-I, HEVC 8-bit, the resolution compare) |
 | K19 5.76K encoder | its L28 | equal (1,725 bytes) |

@@ -657,6 +657,8 @@ def dmm_design(stage_rows):
 
 
 # ---------------------------------------------------------------- the output size and the 5.7K coprocessor words (the A7 IV's designs, translated)
+# 2026-12-23: the kit no longer uses the og57cp_a6700_v1 written here. og57cp_a6700_v2 (modding/designs) leaves the unit-count setting alone, because the camera saves it,
+# and changes one instruction of the split rule instead: 0x4b5154, 0421032c -> 0421a442. Its other words are v1's.
 
 A7IV_SIZE_ENTRIES, A7IV_SETTING = (0x143C7B4, 0x143C7C4), (0x143C9B0, 0x143C9C0)
 SETTING = 0x199EEB0                                # the split rule 0x4b5164 reads byte [0x199eea0 + 0x10] (A7 IV: 0x430d5c reads 0x143c9b8)

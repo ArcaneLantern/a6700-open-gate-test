@@ -4,6 +4,8 @@
 
 <p><b>Kit v1 (2026-11-26). Not yet run on an A6700 by this project.</b> This is a <b>contributed port</b>: a contributor ported the open gate of our other kits to the Sony A6700 (ILCE-6700) firmware 2.00 and sent it to us as his own kit ("a6700-opengate v1.0"). Its author reports that it records 3840 × 2560 at 24p, 25p and 50p and 5760 × 3840 at 24p and 25p on an A6700. We have seen no logs or clips from those runs. This repository carries the same memory changes in the shape of our other kits: our helper program, our runner with its read-only check before any write, one USB session per step, Windows, macOS and Android. The patch only changes the running camera's memory; a cold boot (battery out for 10 seconds) removes it.</p>
 
+**If you used the 5.76K (5760 × 3840) state from a kit before 0.7, clear one setting the camera saved** (taking the battery out does not): see "The saved 5.7K setting" below. With it left behind, S&Q in HD at 240 fps restarted a tester's FX30. The contributor's own kit sets the same byte, so this holds for its users too.
+
 **What we did with the contributed kit**
 
 - **Checked every byte against the firmware.** All of the more than 1,000 places its designs change, and every guard, hold exactly the stated stock bytes in the 2.00 update's own files (`PORT_NOTES.md`, 57 checks). The few tables the camera builds in memory were checked by running the firmware's own set-up code in emulation.
@@ -21,6 +23,7 @@
 | Screen step | 5 words, no guard | the same 5 words, 10 guards |
 | Sensor step on NTSC | writes the mode record of 24p only; the 30p modes keep stock records over changed tables | writes the records of all five modes that share the tables |
 | Playback step | one program changing three code pages | three one-page steps (our helper carries one page per step), same words |
+| 5.76K coprocessor step | sets the saved unit-count byte to 3 | since kit 0.7 changes one instruction of the camera's rule instead, and leaves that byte alone |
 | 4K encoder tables | one design for 24p, 25p, 50p in XAVC HS, S and S-I | **two launchers**: our own design for XAVC HS and S at 24p/25p (`open_gate_apply`), or the contributed design, unchanged (`open_gate_contributed_apply`, `open_gate_50p_apply`) |
 | Android | its own app with the USB protocol rewritten in Kotlin | our app, which runs this kit's own scripts on the phone |
 
@@ -45,6 +48,7 @@
 | `open_gate_contributed_apply.cmd`, `open_gate_contributed_putback.cmd` | **The 4K state as the contributor's kit applies it**, NTSC or PAL: the contributed encoder design (24p / 25p in XAVC HS, S and S-I) in the place of ours | **Yes: memory only** |
 | `open_gate_50p_apply.cmd`, `open_gate_50p_putback.cmd` | **PAL only**: the contributed state with the 50p step (50p reads a 5612 × 3732 window). On an NTSC camera the 50p step writes nothing and the run stops | **Yes: memory only** |
 | `open_gate_57k_apply.cmd`, `open_gate_57k_putback.cmd` | The 5.76K state: 5760 × 3840 files at 24p / 25p, 260 Mbps. Clips do not play in the camera | **Yes: memory only** |
+| `clear_5.7k_setting.cmd` | **For a camera that had the 5.76K state (also the contributor's own kit) from a kit before 0.7:** the read-only check, then one step that writes one saved byte back to 0, only if it reads 3. Then switch off with the power switch (see "The saved 5.7K setting"). Emulated only | **Yes: one byte, and the camera saves the 0 itself when it is switched off** |
 | `playback_fix_apply.cmd`, `playback_fix_putback.cmd` | Optional, after a 4K apply: the camera plays 3840 × 2560 clips. Changes 7 instructions and 1 table word of the main processor's program in memory, and 1 instruction of a library | **Yes: memory only** |
 
 The four 4K states (`open_gate_apply`, `open_gate_3x2_test`, `open_gate_contributed_apply`, `open_gate_50p_apply`) and the 5.76K state cannot be mixed: each one's steps write nothing while another is applied. Put one back, or cold boot, before applying another.
@@ -131,6 +135,29 @@ Between tests: battery out for 10 seconds, switch on with the dial on STILL.
 - With the screen step every 16:9 picture is shown stretched to 3:2 on the rear screen, so other movie formats look wrong there. The viewfinder is not changed and shows the picture squeezed.
 - **Keep the camera switched on** from the first step to the last, and **return to stock with the battery, not the power switch.** In one test on a PAL A6700 2.00 after `open_gate_apply`, switching off and on left a mixed state: the coprocessor's sites (raw write buffer, sensor window, output size, screen) read stock afterwards, while the main processor's encoder step (L19) was still applied. The camera recorded in that state without a warning, but the clips are 3840 × 2560 files holding the 16:9 picture between two black bands of 200 rows. If the camera was switched off while a state was applied, take the battery out for 10 seconds before recording again. Re-applying in that mixed state was not tried, and the other states (contributed, 50p, 5.76K, 3:2 test) were not tested this way.
 - **If the camera stops or restarts, do not pull the battery first.** Set STILL, plug in USB, run `dump_info.cmd`, then pull the battery. The dump holds the camera's own crash record.
+
+## The saved 5.7K setting: clear it once (kit 0.7)
+
+**If this camera ever had the 5.76K state from a kit before 0.7, do this once:**
+
+1. Take the battery out for 10 seconds, put it back, and switch on with the dial on stills.
+2. Run `windows/clear_5.7k_setting.cmd` or `macos/clear_5.7k_setting.command` (in the desktop window it is "Clear the saved 5.7K setting").
+3. When it is done, unplug USB and switch the camera off **with the power switch**. Wait 10 seconds.
+4. To check: take the battery out for 10 seconds, switch on, and run it once more. It must say "nothing to do".
+
+**Why.** The step for these sizes in earlier kits set one byte that tells the camera how many scaler units to use. The camera saves that byte when you switch it off and loads it at every start, so **taking the battery out does not clear it**. With it left behind, a picture mode that runs on fewer scaler units can restart the camera: on a tester's FX30, **S&Q in HD at 240 fps** did ([the report](https://github.com/ArcaneLantern/fx30-open-gate-test/issues/31)). Setting the byte to 0 over USB and switching off with the power switch cured that FX30 on 17 December 2026.
+
+**What changed in kit 0.7.** The step now changes one instruction of the camera's own rule in memory instead, and writes nothing that the camera saves: taking the battery out undoes all of it. The clearing step writes 0 only if the byte reads 3, and nothing in any other case.
+
+**Emulated only.** Neither the new form of the step nor the clearing step has run on a camera yet. The contributor reports that the earlier form recorded on an A6700. If a recording fails or the picture is wrong with kit 0.7, please say so and send the session folder.
+
+**The contributor's own kit sets the same byte.** If you used its 5.76K state, clear it the same way: the clearing step here does not need this kit's 5.7K step to have run.
+
+`open_gate_57k_putback` ends with the same clearing step, so it also undoes the step of an earlier kit. This kit has no Linux launchers, because its USB part supports Windows, macOS and Android only.
+
+**The phone app is older than this change.** `android/A6700-OpenGate.apk` still uses the earlier step for the sizes above 4K and cannot clear the setting. Until a new app is published, use the computer launchers for those sizes, and clear the setting from a computer if you have used the app for them.
+
+The cause was found by [jeromykovatana](https://github.com/jeromykovatana).
 
 ## The exact 3:2 test (`open_gate_3x2_test`)
 

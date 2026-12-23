@@ -1,3 +1,4 @@
+# The saved 5.7K setting (kit 0.7): its cause was found by jeromykovatana (https://github.com/jeromykovatana; fx30-open-gate-test issue 31).
 """A6700 (ILCE-6700) firmware 2.00: run one of the two READ-ONLY helper libraries, or one write step, and save what it reports.
 
   python a6700_run.py check --dry-run | --selftest
@@ -39,8 +40,8 @@ import ct6_level1_run as R  # noqa: E402
 FIRMWARE, MODEL, BUILD = "2.00", "ILCE-6700", "a6700_200"
 S3 = HERE / "helper_a6700"                     # this kit's folder (the name S3 is kept from s3_run.py)
 READ_LABELS = ("a6700read_v1 ",)               # read helpers whose READY verdict an apply accepts
-PINS = {"check": ("libJit_a6700_check.so", "53448534c8c1ce5b2a653896fa5559fbf9dc249500ef23121e9527026eccef69"),      # a6700read_v1 (2026-11-26)
-        "dump": ("libJit_a6700_dump.so", "03f32661cd4ce93d7584a77a6452948b42fc2606cdd2bd70101cfa8bbb66dafe")}
+PINS = {"check": ("libJit_a6700_check.so", "afc3efed9dbeb8c66eaca8a1e0776428e294571db994bb6ed8b3fe1f795be79d"),      # a6700read_v1 (2026-11-26)
+        "dump": ("libJit_a6700_dump.so", "a7bda7045ad5adb61e90846e500afd14f604290b52dd01102a712d9ca558ee2d")}
 LEVELS = {"check": 101, "dump": 102}              # numbers outside the A7 IV runner's own levels: none of its level-specific code runs
 # THE WRITE STEPS. Each is one library built from the A7 IV helper's write code with this camera's tables (helper_a6700/build_a6700_write.sh).
 # They change the running camera's memory until a cold boot. They are run through a6700_apply.py, never by a launcher of the read-only kit.
@@ -81,8 +82,8 @@ WRITE_STEPS = {
     "S16": ("libJit_a6700_S16.so", "6559a096eb91b035e0d319537fa911616f4a3f773ccbdc8f2d47fe912ce187fd", "apply the screen words lcdfill_a6700_v2 (the 3:2 rear screen filled with the whole picture, and the focus-frame rectangles: 5 words)"),
     "S17": ("libJit_a6700_S17.so", "8f2dfea7755ddb9647050b81047d2aa5eb2f4686583f170e6315291a570882c4", "put back the screen words lcdfill_a6700_v2"),
     # The 5.76K state: K16 / K19 take the place of L16 / L19 (they share words with them and refuse while those are applied).
-    "K16": ("libJit_a6700_K16.so", "2d80ae30f06751975a5d52853900807a220cd4093b168d5cd606218a31df7f8c", "apply the 5.76K coprocessor words og57cp_a6700_v1 (output 5760x3840, four scaler units, the larger output buffer: 5 words)"),
-    "K17": ("libJit_a6700_K17.so", "788485df7db31aafee4da5dd05a23eab8ffb2d2a43d139d6f0315e526d69fc71", "put back the 5.76K coprocessor words og57cp_a6700_v1"),
+    "K16": ("libJit_a6700_K16.so", "c344e30ea004e991c71b44d6da1954a0835afecd944860fb72daa2114b23de36", "apply the 5.76K coprocessor words og57cp_a6700_v2 (output 5760x3840, four scaler units [one instruction of the coprocessor's rule; nothing the camera saves], the larger output buffer: 5 words)"),
+    "K17": ("libJit_a6700_K17.so", "600ddcc26595d69ed4fb102f714c0484c907f81b106aac9781ef313ce5f32ca6", "put back the 5.76K coprocessor words og57cp_a6700_v2"),
     "K19": ("libJit_a6700_K19.so", "b09a12e680887dff09689d6cf874f7bf6ba37834e92b7be0c17c7654a53739e2", "apply the 5.76K encoder-side design ogfile57r260_a6700_v1 (487 + 14 sites: 5760x3840 at 24p / 25p, 260 Mbps, MP4 headers at 5760x3840)"),
     "K20": ("libJit_a6700_K20.so", "8ff5004ee07aad666dbe197711cfd8e568e009cb61e9fdba008d805dfd2065c1", "put back the 5.76K encoder-side design ogfile57r260_a6700_v1"),
     # In-camera playback of 3840x2560 clips: three one-page steps (readcheck.c levels 29/30 carry one code page each) and one libmpr.so
@@ -96,9 +97,23 @@ WRITE_STEPS = {
     "R19": ("libJit_a6700_R19.so", "f8d4962b200033e704e9a24d96c9ee9285fd0442501466b024bb67cb1e21339d", "apply the playback resolution compare pbmpr_a6700_v1 (libmpr.so takes a 3840-wide clip of 2,160 rows or more: 1 instruction)"),
     "R20": ("libJit_a6700_R20.so", "fc470b35cf17ddc9914bfbbaef430fb23df45be0b2693871c1d0515d09ed5f90", "put back the playback resolution compare pbmpr_a6700_v1"),
 }
+# 2026-12-23, THE SAVED 5.7K SETTING. Until kit 0.7 the step K16 set byte 0x199eeb0 to 3 (how many scaler units the camera uses). The camera saves that byte at a
+# switch-off (item 0x30072) and loads it at every start, so it outlived a battery pull, and with 3 the rule that reads it (0x4b5104) ends in its FATAL for modes
+# that run on fewer units. K16 now changes one instruction of that rule (0x4b5154) and leaves the byte alone; UC16 puts the byte back to the camera's own 0,
+# only if it reads 3. There is no UC17: it would write the 3. Emulated only.
+WRITE_STEPS["UC16"] = ("libJit_a6700_UC16.so", "d2a5079e8650aeadab42eecb05e26475f25ef70c04796dba9a15180a950d163b",
+                       "the saved scaler unit-count setting back to the camera's own 0, if a kit before 0.7 left it at 3 (units0_a6700_v1)")
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
 LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600}[k[0]] + int(k[1:])
-               for k in WRITE_STEPS})
+               for k in WRITE_STEPS if k != "UC16"})
+LEVELS["UC16"] = 2616
+
+
+def step_level(k):
+    """The helper level of a step's library: the digits after its letters (K16: 16, UC16: 16)."""
+    return k.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
 WHICH = "check"
 DESIGN_MODES = ("0x820", "0x880", "0x890", "0x8c0", "0x8d0")
 # The contributor's own kit (a6700-opengate v1.0) loads its libraries the same way. A run of that kit which was cut off can have left one on
@@ -109,6 +124,13 @@ try:
                     for name, sha in json.loads((S3 / "contrib_libs.json").read_text(encoding="utf8")).items()}
 except (OSError, ValueError):
     pass
+# and this kit's own earlier libraries, no longer in it
+EARLIER_LIBS.update({
+    "2d80ae30f06751975a5d52853900807a220cd4093b168d5cd606218a31df7f8c": "step K16 of a kit before 0.7",
+    "788485df7db31aafee4da5dd05a23eab8ffb2d2a43d139d6f0315e526d69fc71": "step K17 of a kit before 0.7",
+    "53448534c8c1ce5b2a653896fa5559fbf9dc249500ef23121e9527026eccef69": "the read-only check of a kit before 0.7",
+    "03f32661cd4ce93d7584a77a6452948b42fc2606cdd2bd70101cfa8bbb66dafe": "the read-only dump of a kit before 0.7",
+})
 EXTRA_LIBS = {}                                   # --remove-library: one more file, named by its SHA-256 on the command line
 
 
@@ -129,7 +151,7 @@ def write_result(data):
                "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
     problems = [ln for ln in lines if ln.startswith("!!")]
     variant = pick("the stored records are the ")
-    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % WHICH[1:]),
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % step_level(WHICH)),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
             "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO"),
@@ -416,7 +438,7 @@ def known_answer(session, camera):
 def run_helper(data):
     """What loading the uploaded bytes gives on a model A6700: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_a6700/emu_a6700_write.py; here only the session flow is simulated
-        text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (WHICH[1:], WHICH[1:])
+        text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (step_level(WHICH), step_level(WHICH))
         return text.encode(), "canned"
     try:
         import emu_a6700
@@ -547,7 +569,7 @@ def selftest(lib):
     s, sim, stopped = R.simulate(lib, R.body_remove_only, files={lp: b"someone else's"})
     check(stopped and D not in R.sent(s) and lp in sim.fs, "--remove-only: leaves a file that is none of this kit's")
     check(set(EARLIER_LIBS) <= set(R.KNOWN_LIBS) and all(sha in R.KNOWN_LIBS for _, sha in PINS.values()) and not set(EARLIER_LIBS) & {sha for _, sha in PINS.values()},
-          "every library of this kit (%d) and of the contributor's kit (%d) is one a run may delete" % (len(PINS), len(EARLIER_LIBS)))
+          "every library of this kit (%d), of its earlier versions and of the contributor's kit (%d) is one a run may delete" % (len(PINS), len(EARLIER_LIBS)))
     check(len(R.refusals(lib)) == 15, "the guard refuses the 15 listed packets (changed library, other paths, backup, flash and debug writes ...)")
     return done
 

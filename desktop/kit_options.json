@@ -170,7 +170,7 @@
    "args": [
     "apply57"
    ],
-   "text": "the 5.76K state: 5760x3840 files at 24p (25p on PAL), 260 Mbps. Cannot be mixed with open_gate_apply; 5.76K clips do not play in the camera. NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works)."
+   "text": "the 5.76K state: 5760x3840 files at 24p (25p on PAL), 260 Mbps. Cannot be mixed with open_gate_apply; 5.76K clips do not play in the camera. NOT YET RUN ON AN A6700 by this project (a contributed port; its author reports that it works). New form of the output step since kit 0.7 (it no longer sets a byte that the camera saves): emulated, not yet run on a camera."
   },
   {
    "name": "Open gate 57k putback",
@@ -178,6 +178,13 @@
     "putback57"
    ],
    "text": "put back the 5.76K state."
+  },
+  {
+   "name": "Clear the saved 5.7K setting",
+   "args": [
+    "clear-57k-setting"
+   ],
+   "text": "For a camera that ever had the 5.76K state from a kit before 0.7 (or from the contributor's own kit): that state set one byte that the camera SAVES, so taking the battery out does not clear it, and with it S&Q in HD at 240 fps restarted a tester's FX30. This runs the read-only check, then writes 0 only if the byte reads 3. Afterwards switch the camera off with the power switch and wait 10 seconds. Emulated; not yet run on a camera."
   },
   {
    "name": "Playback fix apply",

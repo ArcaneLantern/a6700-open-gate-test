@@ -1,3 +1,4 @@
+# The saved 5.7K setting (kit 0.7): its cause was found by jeromykovatana (https://github.com/jeromykovatana; fx30-open-gate-test issue 31).
 """Run the built A6700 read-only helper in Unicorn against a model camera. Offline; no camera. (A6700 port, 2026-11-26)
 
   C:/Python313/python.exe -B emu_a6700.py [--show]
@@ -97,13 +98,14 @@ class Run(E.Run):
         return self
 
 
-def model(build="a6700_200", steps=(), reserve=True, exists=False, system="ntsc", flip=None):
-    """A model camera. steps: the write steps whose target bytes it holds (e.g. ("L13", "L5", "L16", "L19", "S16"))."""
+def model(build="a6700_200", steps=(), reserve=True, exists=False, system="ntsc", flip=None, left=False):
+    """A model camera. steps: the write steps whose target bytes it holds (e.g. ("L13", "L5", "L16", "L19", "S16")).
+    left: the saved unit-count setting as the 5.76K step of a kit before 0.7 left it (3)."""
     cp = bytearray(ex(build, "nflasha8/cpapp-b.bin"))
     av = bytearray(ex(build, "nflasha3/av-cam.bin"))
     libs = {n: ex(build, "nflasha15/lib" + n) for n in ("/libmpr.so", "/libsencore.so", "/libJiritsu.so")}
     lm = bytearray(libs["/libmpr.so"])
-    og, og50, dm, oz, k16, sc = (design(n) for n in ("ogsq_a6700_v1", "ogsq50_a6700_v1", "dmmwb_a6700_v1", "outsz2560_a6700_v1", "og57cp_a6700_v1", "lcdfill_a6700_v2"))
+    og, og50, dm, oz, k16, sc = (design(n) for n in ("ogsq_a6700_v1", "ogsq50_a6700_v1", "dmmwb_a6700_v1", "outsz2560_a6700_v1", "og57cp_a6700_v2", "lcdfill_a6700_v2"))
     og32 = design("ogsq32_a6700_v1")
     ram = {}
     if build == "a6700_200":                      # the A6700's RAM tables; a foreign body keeps its own image and zeros
@@ -129,6 +131,7 @@ def model(build="a6700_200", steps=(), reserve=True, exists=False, system="ntsc"
                 ram[int(s["ram_address"], 16)] = bytes.fromhex(s["new"])
         for s in dm["sites"]:
             ram[int(s["ram_address"], 16)] = bytes.fromhex(s["new" if "L13" in steps else "old"])
+        ram[0x199EEB0] = b"\3" if left else b"\0"
     for step, d in (("L5", og), ("Q5", og50), ("T5", og32)):
         if step in steps:
             for p in d["patches"]:
@@ -217,7 +220,7 @@ def main():
              ("no-meta", {"steps": ("L13", "L5", "L16", "N19", "S16")}), ("si", {"steps": K4 + ("I19",)}),
              ("3x2", {"steps": ("L13", "T5", "L16", "L19", "S16")}),
              ("pal50", {"steps": ("L13", "L5", "Q5", "L16", "M19", "S16"), "system": "pal"}), ("5.76K", {"steps": ("L13", "L5", "K16", "K19", "S16")}),
-             ("playback", {"steps": K4 + ("P29", "A29", "F29", "R19")}), ("broken", {"flip": flip_at}),
+             ("playback", {"steps": K4 + ("P29", "A29", "F29", "R19")}), ("left-over", {"left": True}), ("broken", {"flip": flip_at}),
              ("fx30", {"build": "fx30_601"}), ("zve1", {"build": "zve1_202"}), ("a7iv", {"build": "a7iv_602"}),
              ("no-reserve", {"reserve": False}), ("exists", {"exists": True}))
     for which in ("check", "dump"):

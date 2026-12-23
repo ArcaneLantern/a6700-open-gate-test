@@ -1,3 +1,4 @@
+# The saved 5.7K setting (kit 0.7): its cause was found by jeromykovatana (https://github.com/jeromykovatana; fx30-open-gate-test issue 31).
 """Run the built A6700 2.00 write libraries (build_a6700_write.sh) in Unicorn against a model camera. Offline; no camera. (A6700 port, 2026-11-26)
 
   C:\\Python313\\python.exe -B emu_a6700_write.py
@@ -428,7 +429,7 @@ def main():
             m.write(t_ + 8 * k, struct.pack("<2HI", w, h, mid))
         return m
     wd = {}
-    for name, s_apply, s_back in (("outsz2560_a6700_v1", "L16", "L17"), ("og57cp_a6700_v1", "K16", "K17"), ("lcdfill_a6700_v2", "S16", "S17")):
+    for name, s_apply, s_back in (("outsz2560_a6700_v1", "L16", "L17"), ("og57cp_a6700_v2", "K16", "K17"), ("lcdfill_a6700_v2", "S16", "S17")):
         dw = design(name)
         w_allowed = {}
         for s in dw["sites"]:
@@ -467,12 +468,16 @@ def main():
         mem = words_mem()
         r, t = go(La, mem, w_allowed, lose=1)
         ok(not r.bad and "NOT DONE" in t and state(mem, w_allowed) == "stock", f"{s_apply} with the first line write lost: everything put back")
+    # ---- 2026-12-23: the unit-count byte that the camera saves: K16 leaves it alone, the clear step UC16 puts 0 back for a 3
+    import emu_saved57
+    emu_saved57.cases(ok, go, words_mem, image, 0x199EEB0, ("UC16 (units0_a6700_v1)", design("units0_a6700_v1"), lib("UC16")),
+                      [("K16 / K17 (og57cp_a6700_v2)", design("og57cp_a6700_v2"), lib("K16"), lib("K17"))])
     both = {**wd["L16"][1], **wd["K16"][1]}
     mem = words_mem()
     go(lib("L16"), mem, wd["L16"][1])
     snap = mem.snapshot()
     r, t = go(lib("K16"), mem, both)
-    ok(not r.bad and r.n_writes == 0 and "nothing is written" in t and mem.snapshot() == snap, "K16 on a camera holding L16's output size: refused, nothing written (the two states cannot be mixed)")
+    ok(not r.bad and r.n_writes == 0 and "nothing is written" in t and changed_only(mem, snap, {}), "K16 on a camera holding L16's output size: refused, nothing written (the two states cannot be mixed)")
     mem = words_mem()
     go(lib("K16"), mem, wd["K16"][1])
     snap = mem.snapshot()

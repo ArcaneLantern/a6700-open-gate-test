@@ -1,3 +1,4 @@
+# The saved 5.7K setting (kit 0.7): its cause was found by jeromykovatana (https://github.com/jeromykovatana; fx30-open-gate-test issue 31).
 """A6700 (ILCE-6700) firmware 2.00: apply, or put back, the open-gate state in the camera's MEMORY.
 
   python a6700_apply.py apply      [--no-screen] [--no-meta] [--dry-run] [--no-movie-session]
@@ -10,6 +11,9 @@
   python a6700_apply.py apply50 | putback50  [--no-screen] [--dry-run]   (PAL only: the contributed 4K state with open gate at 50p)
   python a6700_apply.py apply57 | putback57  [--no-screen] [--dry-run]   (5760x3840 files)
   python a6700_apply.py playback | playback-putback  [--dry-run]      (in-camera playback of 3840x2560 clips)
+  python a6700_apply.py clear-57k-setting  [--dry-run]     (2026-12-23) clear the scaler unit-count setting that the 5.76K step of kits before 0.7 left
+                 behind: the read-only check, then UC16, which writes 0 only if the byte reads 3. The camera SAVES that setting (a battery pull does
+                 not clear it): switch off with the power switch afterwards. putback57 ends with the same step
   every one also takes --selftest (each step's self-test, nothing sent), --replug and --movie-check (below)
 
 ONE USB SESSION (2026-11-29): every step of a run goes to the camera in ONE service session (one_session.py): one wait for the camera as a
@@ -58,7 +62,7 @@ runner: every site was compared with the 2.00 update's own files, and each step 
             reads 5612x3732 instead of 5612x3156), L16, then M19 in L19's place (ogfile2560_full_a6700_v1: the contributed encoder
             design, complete: 24p, 25p and 50p in XAVC HS, S and S-I), S16. Q5 writes nothing on an NTSC camera (its stored record is
             not the PAL one). It cannot be mixed with apply: M19 and L19 refuse each other. Put back with putback50.
-  apply57   the 5.76K state: L13, L5, then K16 (og57cp_a6700_v1: output 5760x3840, four scaler units, the larger output buffer) and K19
+  apply57   the 5.76K state: L13, L5, then K16 (og57cp_a6700_v2: output 5760x3840, four scaler units by one instruction, the larger output buffer) and K19
             (ogfile57r260_a6700_v1: the encoder side for 5760x3840 at 24/25p, 260 Mbps), S16. It cannot be mixed with apply: K16 and K19
             refuse while L16 or L19 is applied (their words do not hold the stock bytes). Put back with putback57. 5.76K clips do not play
             in the camera.
@@ -106,7 +110,7 @@ STEPS = {"apply": ("L13", "L5", "L16", "L19"), "putback": ("L20", "L17", "L6", "
          "applyfull": ("L13", "L5", "L16", "M19"), "putbackfull": ("M20", "L17", "L6", "L14"),
          "apply50": ("L13", "L5", "Q5", "L16", "M19"), "putback50": ("M20", "L17", "Q6", "L6", "L14"),
          # the 5.76K state: K16 / K19 in the place of L16 / L19
-         "apply57": ("L13", "L5", "K16", "K19"), "putback57": ("K20", "K17", "L6", "L14"),
+         "apply57": ("L13", "L5", "K16", "K19"), "putback57": ("K20", "K17", "L6", "L14", "UC16"),
          "playback": ("P29", "A29", "F29", "R19"), "playback-putback": ("R20", "F30", "A30", "P30")}
 APPLY_SETS, PUTBACK_SETS = ("apply", "apply32", "applyfull", "apply50", "apply57"), ("putback", "putback32", "putbackfull", "putback50", "putback57")
 TESTS = ("test1", "test2")
@@ -117,6 +121,25 @@ EXPECT = {"test1": "the taller sensor window (5952x3876) with the stock output s
 AFTER = {"test1": ("A steady picture and a clip that records mean the sensor takes the taller window: the first two steps of open gate work on this camera.",),
          "test2": ("A recording that stopped by itself after about a second is the EXPECTED result: the output size took effect and the encoder step is not applied.",
                    "This state is not for recording, and nothing is wrong with the camera.")}
+# 2026-12-23: K16 of the kits before 0.7 set the saved scaler unit-count byte to 3 (a6700_run.py, THE SAVED 5.7K SETTING). The 5.76K put back ends with UC16, so
+# that it also undoes a camera on which an earlier kit's step was applied; clear-57k-setting is UC16 alone, after the read-only check.
+CLEAR57, CLEAR57_FORM = "UC16", "clear-57k-setting"
+STEPS[CLEAR57_FORM] = (CLEAR57,)
+UNITS_NOTES = ("  NEW FORM, NOT YET RUN ON A CAMERA (kit 0.7, emulated only): the four scaler units now come from one changed instruction in memory, not from a",
+               "  setting that the camera saves. If this camera ever had the 5.76K state from a kit before 0.7 (or from the contributor's own kit): run clear_5.7k_setting once",
+               "  (README, The saved 5.7K setting).")
+CLEAR57_TEXT = ("The 5.76K step of kits before 0.7 (or from the contributor's own kit) set one byte (how many scaler units the camera uses) that the camera SAVES when it is",
+                "  switched off. Taking the battery out does not clear it. With it left behind, a mode that runs on fewer scaler units can restart the camera:",
+                "  on a tester's FX30, S&Q in HD at 240 fps did.",
+                "  This writes that byte back to the camera's own 0, and only if it reads 3. If it is 0 already it says NOTHING TO DO.",
+                "  Cold boot first (battery out for 10 seconds) if an open-gate state is applied: a 5.76K state of an earlier kit needs the byte.",
+                "  Emulated; THIS STEP HAS NOT RUN ON A CAMERA YET. The same byte set to 0 over USB, then a switch-off with the power switch, cured that FX30",
+                "  (17 December 2026).")
+CLEAR57_SAVE_STEPS = ["To make it stick (the camera writes this setting to its own storage when it is switched off, and loads it at every start):",
+                      "  1. Unplug the USB cable.",
+                      "  2. Switch the camera off with the POWER SWITCH. Do not take the battery out to switch it off: the old value would stay saved.",
+                      "  3. Wait 10 seconds with the switch at OFF.",
+                      "  4. To check: take the battery out for 10 seconds, put it back, switch on, and run this once more. It must say 'nothing to do'."]
 RUNNER = HERE / "a6700_run.py"
 LISTER = HERE.parent / "CT1_usb_first_contact" / "ct1_stage2_service.py"
 STILL = "STILL (the Still/Movie/S&Q dial on the still-camera position)"
@@ -259,6 +282,9 @@ def stop_hints(k, f):
     if k in ("K16", "K19", "L16", "L19", "N19", "M19") and "nothing is written" in text:
         say("The states of apply, apply50 and apply57 cannot be mixed: put the other one back first, or cold boot.")
 
+    if k == CLEAR57:
+        say("If it says 'nothing is written': the saved 5.7K setting holds neither 3 nor the camera's own 0, or its surroundings are not as expected.")
+
 
 # ------------------------------------------------------------ one USB session (one_session.py, 2026-11-29)
 
@@ -344,7 +370,9 @@ def one_session_apply(what, plan, shown, applying):
         say("Start from a cold boot (battery out for 10 seconds) with the dial on %s, and run this again." % STILL)
         say("(If an open-gate state of this kit is applied in this power-on, the check says NOT READY: put it back, or pull the battery, first.)")
     else:
-        if written == 0:
+        if what == CLEAR57_FORM:
+            say("The saved 5.7K setting was not cleared.")
+        elif written == 0:
             say("No step of this run was %s. To be sure of the camera's state: cold boot it (battery out for 10 seconds)." % ("applied" if applying else "put back"))
         else:
             say("Steps before it are %s, the rest are not. To be sure of the camera's state: cold boot it (battery out for 10 seconds)."
@@ -373,6 +401,8 @@ def main():
     a = ap.parse_args()
     if a.movie_check and a.no_movie_session:
         raise SystemExit("--movie-check and --no-movie-session say opposite things. Nothing was sent.")
+    if a.what == CLEAR57_FORM and (a.replug or a.movie_check):
+        raise SystemExit("%s goes in one USB session: leave out --replug and --movie-check. Nothing was sent." % a.what)
     steps = STEPS[a.what]
     if a.no_screen and a.what not in APPLY_SETS + PUTBACK_SETS:
         raise SystemExit("--no-screen goes with apply, apply32, applyfull, apply50, apply57 or their putbacks. Nothing was sent.")
@@ -393,10 +423,10 @@ def main():
         if not p.is_file() or c.sha256(p.read_bytes()) != sha:
             raise SystemExit("%s is missing or is not the pinned build. Nothing was sent." % name)
     movie = closing and a.movie_check
-    plan = one_session_plan(steps, applying)
+    plan = one_session_plan(steps, applying or a.what == CLEAR57_FORM)
     say("A6700 2.00, %s: %d steps, %s" % (a.what, len(steps), "one USB session per step, with a replug in between" if a.replug else
-                                           "all in ONE USB session" + (", after the read-only check in the same session" if applying else "")))
-    if not a.replug and applying:
+                                           "all in ONE USB session" + (", after the read-only check in the same session" if plan[0] == "check" else "")))
+    if not a.replug and plan[0] == "check":
         say("  0. check  %s  (library %s...)" % ("the read-only check: nothing is written unless it says VERDICT READY", a6700_run.PINS["check"][1][:16]))
     for n, k in enumerate(steps, 1):
         say("  %d. %s  %s  (library %s...)" % (n, k, a6700_run.WRITE_STEPS[k][2], a6700_run.WRITE_STEPS[k][1][:16]))
@@ -425,11 +455,16 @@ def main():
         raise SystemExit("The newest saved read-only check of this kit %s. Run check_readonly first and get VERDICT READY. Nothing was sent."
                          % ("does not exist" if chk is None else "(%s) does not say READY" % chk[0]))
     say()
-    say("This WRITES into the running camera's memory (not its firmware, not its settings).")
+    say("This WRITES into the running camera's memory (not its firmware%s)." % (", not its settings" if CLEAR57 not in steps else ""))
+    if CLEAR57 in steps and a.what != CLEAR57_FORM:
+        say("  Its last step (UC16) looks at one setting that the camera saves, which the 5.76K step of kits before 0.7 left at 3, and puts it back to 0.")
     say("NOT YET RUN ON AN A6700 by this project. The kit carries a contributor's port, whose author reports that it works on an A6700 2.00;")
     say("  every site was compared with the 2.00 update's files and each step was emulated, but these libraries have not run on a camera.")
     say("  A restart is possible and harmless (the patch is gone after it). Each step writes nothing unless its bytes are exactly the stock bytes.")
-    if a.what in TESTS:
+    if a.what == CLEAR57_FORM:
+        for line in CLEAR57_TEXT:
+            say(line)
+    elif a.what in TESTS:
         say("This is DIAGNOSTIC %s (%s), NOT A STATE TO SHOOT WITH: it applies only the first steps of open gate, to show which step a camera" % (a.what[-1], " + ".join(steps)))
         say("  does not take. For open gate itself use open_gate_apply. What it does: %s" % EXPECT[a.what])
     elif a.what == "apply50":
@@ -449,12 +484,17 @@ def main():
         say("apply57 is the 5.76K state (5760x3840 files at 24p, or 25p on PAL). It cannot follow apply: put that back first, or cold boot.")
         say("  5.76K clips do not play in the camera: do NOT open playback while it is applied (the contributor reports a freeze that needs the battery out).")
         say("  The contributor recommends XAVC S-I 4K for it: long-GOP formats may drop frames.")
+        for line in UNITS_NOTES:
+            say(line)
     elif a.what == "playback":
         say("The playback steps follow apply or apply50 (a 4K open-gate state). Three of them change instructions of av-cam.bin in memory.")
     elif not applying:
         say("It has to follow the matching apply of this kit.")
-    say("A cold boot (battery out for 10 seconds) returns the camera to stock. Whether the power switch alone does on the A6700 is not known:")
-    say("so KEEP THE CAMERA SWITCHED ON from now until the script says it is finished.")
+    if a.what == CLEAR57_FORM:
+        say("KEEP THE CAMERA SWITCHED ON from now until the script says it is finished.")
+    else:
+        say("A cold boot (battery out for 10 seconds) returns the camera to stock. Whether the power switch alone does on the A6700 is not known:")
+        say("so KEEP THE CAMERA SWITCHED ON from now until the script says it is finished.")
     if a.what in APPLY_SETS + TESTS:
         say("Before you go on: the dial on %s, a charged battery," % STILL)
         say("and a camera that was cold booted and has not been on Movie or S&Q since. (If it starts on Movie: set the dial to the still position,")
@@ -489,6 +529,15 @@ def main():
             raise SystemExit(1)
     say()
     say("All %d steps passed (%s)." % (len(steps), a.what))
+    if a.what == CLEAR57_FORM:
+        say("The setting is at the camera's own value in memory (if UC16 said NOTHING TO DO, it was there already).")
+        for line in CLEAR57_SAVE_STEPS:
+            say(line)
+        return
+    if CLEAR57 in steps:
+        say("The last step (UC16) looked at the saved 5.7K setting. If it wrote (DONE, not NOTHING TO DO), the change must still be saved by the camera:")
+        for line in CLEAR57_SAVE_STEPS[1:4]:
+            say(line)
     if a.what in ("apply", "apply32", "applyfull", "apply50"):
         if a.no_meta:
             say("The files' MP4 headers say 3840x2160 (--no-meta): editors may open them squeezed; a remux to 3840x2560 fixes that.")

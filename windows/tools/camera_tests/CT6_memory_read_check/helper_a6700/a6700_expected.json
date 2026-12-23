@@ -528,7 +528,7 @@
   },
   {
    "name": "k16_word0",
-   "address": "0x199eeb0",
+   "address": "0x4b5154",
    "length": 4,
    "soft": 1
   },
@@ -644,6 +644,11 @@
    4
   ],
   [
+   "unitrule",
+   "0x4b5000",
+   1
+  ],
+  [
    "kprint",
    "0xe0000",
    32
@@ -720,7 +725,7 @@
   "ogsq32_a6700_v1": "72e51bf9683afeee14fee579028fff8f5817ee8011fcace93986612b9637f5f5",
   "dmmwb_a6700_v1": "a82c2e00ffa66b5c518107949eb2a2a994ec6856b97e483096b11aa9ee64bda5",
   "outsz2560_a6700_v1": "a2a88144382fe429ac451d1ff4b1b9c2b226ec95c85ba54fe21e14c897bba8b9",
-  "og57cp_a6700_v1": "57de1c7fbc0c28697c41c82a31d76d208986a0dfdd6f06e52e770ce0d9887c2e",
+  "og57cp_a6700_v2": "2d66170ef56eefed1326dd4bb6fa3165fec03432b5d4f5c742f27dcfcd16e0f1",
   "lcdfill_a6700_v2": "2065b117a3daf1ff6cbbb966598f7d2a2e2c0828430ad2dcd97b23d759387a3a",
   "ogfile2560_hs_s_a6700_v2": "3bcc05b9195336aaffc84a39f65c99bd65127543b34b2f69ca027f01d8c8113e",
   "ogfilesi2560_a6700_v1": "bf77792690db4f252ee474ee5aba636acebe3fa26ad1f6613a1b775aacd223bf",

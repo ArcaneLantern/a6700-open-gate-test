@@ -14,8 +14,10 @@
 # Steps: L = open gate (13/14 raw write buffer, 5/6 sensor side, 16/17 output size, 19/20 encoder side with the MP4 header heights);
 # N19 = the encoder side without the heights (--no-meta; put back by L20); I19/I20 = XAVC S-I 4K on top of L19; M19/M20 = the contributed
 # encoder design, complete (24/25/50p, HS / S / S-I), in L19's place; Q5/Q6 = the 50p sensor side (PAL); S16/S17 = the screen words;
-# K16/K17 and K19/K20 = the 5.76K coprocessor words and encoder side; P29/P30, A29/A30, F29/F30 = the three playback code pages;
+# K16/K17 and K19/K20 = the 5.76K coprocessor words (og57cp_a6700_v2) and encoder side; P29/P30, A29/A30, F29/F30 = the three playback code pages;
 # R19/R20 = the playback resolution compare in libmpr.so.
+# UC16 (2026-12-23) = units0_a6700_v1, the saved unit-count setting 0x199eeb0 from the 3 that K16 wrote until kit 0.7 (and the contributed kit's L26 writes)
+# back to the camera's own 0 (level 16 only: a level 17 of it would write the 3).
 set -e
 H="$(cd "$(dirname "$0")" && pwd)"
 SEN="$H/../../../work/extracted/a6700_200/0700_part_image/dev/nflasha15/lib/libsencore.so"
@@ -40,8 +42,9 @@ done
 for L in 16 17; do
   "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_outsz2560_a6700_v1.h"' readcheck.c "$SEN" -o "$H/libJit_a6700_L$L.so"
   "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_lcdfill_a6700_v2.h"' readcheck.c "$SEN" -o "$H/libJit_a6700_S$L.so"
-  "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_og57cp_a6700_v1.h"' readcheck.c "$SEN" -o "$H/libJit_a6700_K$L.so"
+  "${CC[@]}" -DLEVEL=$L '-DWORDS_H="expected_words_og57cp_a6700_v2.h"' readcheck.c "$SEN" -o "$H/libJit_a6700_K$L.so"
 done
+"${CC[@]}" -DLEVEL=16 '-DWORDS_H="expected_words_units0_a6700_v1.h"' readcheck.c "$SEN" -o "$H/libJit_a6700_UC16.so"
 for L in 19 20; do
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfile2560_hs_s_a6700_v2.h"' $AV readcheck.c -o "$H/libJit_a6700_L$L.so"
   "${CC[@]}" -DLEVEL=$L '-DMP_H="expected_mp_ogfilesi2560_a6700_v1.h"' $AV readcheck.c -o "$H/libJit_a6700_I$L.so"
@@ -56,6 +59,6 @@ for L in 29 30; do
   "${CC[@]}" -DLEVEL=$L '-DAD_H="expected_ad_pbformat_a6700_v1.h"' $AV readcheck.c -o "$H/libJit_a6700_F$L.so"
 done
 cd "$H"
-for N in L13 L14 L5 L6 T5 T6 Q5 Q6 L16 L17 S16 S17 K16 K17 L19 L20 N19 I19 I20 M19 M20 K19 K20 R19 R20 P29 P30 A29 A30 F29 F30; do
+for N in L13 L14 L5 L6 T5 T6 Q5 Q6 L16 L17 S16 S17 K16 K17 UC16 L19 L20 N19 I19 I20 M19 M20 K19 K20 R19 R20 P29 P30 A29 A30 F29 F30; do
   echo "$(sha256sum libJit_a6700_$N.so | cut -d' ' -f1) $(stat -c %s libJit_a6700_$N.so) $N"
 done

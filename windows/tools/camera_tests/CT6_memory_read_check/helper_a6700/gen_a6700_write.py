@@ -1,3 +1,4 @@
+# The saved 5.7K setting (kit 0.7): its cause was found by jeromykovatana (https://github.com/jeromykovatana; fx30-open-gate-test issue 31).
 """Write the headers the A7 IV helper (helper/readcheck.c) needs to carry the A6700 2.00 designs (A6700 port, 2026-11-26).
 
   C:\\Python313\\python.exe -B gen_a6700_write.py
@@ -206,17 +207,26 @@ def dmm_header(name="dmmwb_a6700_v1"):
     return len(sites), [hex(r) for r, _ in parents], per_group
 
 
+# og57cp_a6700_v2 (2026-12-23) changes one instruction of the split rule 0x4b5104 (UNIT_RULE; its guards are the 48 code bytes around it). v1 set the
+# unit-count byte 0x199eeb0 that the rule reads to 3 instead. The camera saves that byte (item 0x30072), so it outlived a battery pull; units0_a6700_v1 puts
+# it back to 0 (level 16 only: level 17 would write the 3). No other design may touch it.
+UNIT_RULE, UNIT_RULE_CODE, SETTING = (0x4B5154, 0x4B5158), (0x4B5144, 0x4B5178), (0x199EEB0, 0x199EEB4)
+SIZE_TABLE, ID_ROWS, KEY_LISTS = (0x199EC7C, 0x199ECFC), (0x25B6A68, 0x25B7530), (0x25B8A68, 0x25BAA68)
+
+
 def regions(name, d):
     """Where a words design may have a site, and where only a guard."""
+    if name == "og57cp_a6700_v2":
+        return (SIZE_TABLE, UNIT_RULE, ID_ROWS), (UNIT_RULE_CODE, KEY_LISTS)
+    if name == "units0_a6700_v1":
+        return (SETTING,), ((0x199EEA8, 0x199EEB8), UNIT_RULE_CODE)
     if name.startswith("lcdfill"):
         r = json.loads(LCD_REGIONS.read_text(encoding="utf8"))[name]
         return tuple((int(a, 16), int(b, 16)) for a, b in r["sites"]), tuple((int(a, 16), int(b, 16)) for a, b in r["guards"])
     r = {k: (int(a, 16), int(b, 16)) for k, (a, b) in d["regions_a_site_or_guard_may_lie_in"].items()}
     assert r["size_table"] == (0x199EC7C, 0x199ECFC) and r["unit_count_setting"] == (0x199EEA8, 0x199EEB8)       # build/emu_size_table.py a6700_200
-    if name == "outsz2560_a6700_v1":
-        return (r["size_table"],), ()
-    assert name == "og57cp_a6700_v1"
-    return (r["size_table"], (0x199EEB0, 0x199EEB4), r["dmm_id_rows"]), (r["unit_count_setting"], r["dmm_key_lists"])
+    assert name == "outsz2560_a6700_v1"
+    return (r["size_table"],), ()
 
 
 def words_header(name):
@@ -252,6 +262,6 @@ if __name__ == "__main__":
     print("sites header ogsq_a6700_v1:", sites_header())
     print("sites header ogsq50_a6700_v1:", sites_header_one())
     print("sites header ogsq32_a6700_v1:", sites_header("ogsq32_a6700_v1"))
-    for n in ("outsz2560_a6700_v1", "og57cp_a6700_v1", "lcdfill_a6700_v2"):
+    for n in ("outsz2560_a6700_v1", "og57cp_a6700_v2", "units0_a6700_v1", "lcdfill_a6700_v2"):
         print("words header %s:" % n, words_header(n))
     MP.main()
