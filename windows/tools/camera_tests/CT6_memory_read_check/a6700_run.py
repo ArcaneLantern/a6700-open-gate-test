@@ -101,6 +101,13 @@ WRITE_STEPS = {
     "F30": ("libJit_a6700_F30.so", "b4292b1578046c7218d98b35ea537cee3bb0845cbb289bc297e47474d797e351", "put back the playback format pbformat_a6700_v1"),
     "R19": ("libJit_a6700_R19.so", "f8d4962b200033e704e9a24d96c9ee9285fd0442501466b024bb67cb1e21339d", "apply the playback resolution compare pbmpr_a6700_v1 (libmpr.so takes a 3840-wide clip of 2,160 rows or more: 1 instruction)"),
     "R20": ("libJit_a6700_R20.so", "fc470b35cf17ddc9914bfbbaef430fb23df45be0b2693871c1d0515d09ed5f90", "put back the playback resolution compare pbmpr_a6700_v1"),
+    "X19": ("libJit_a6700_xml19.so", "fe6295d5fa6ba9c169bd87518dd5587947a8ca0db9ba63c1e89915d64274103e", "apply scoped 3:2 NRT XML sidecar + Long-GOP AVC level xml3x2_a6700_v1 in libmpr.so"),
+    "X20": ("libJit_a6700_xml20.so", "781d0c49c231963e0c031ce6e99bf0aac5f7a64e86c731c98f742c8cf1b89b62", "put back xml3x2_a6700_v1 in libmpr.so"),
+    "c36": ("libJit_a6700_cs400_c36.so", "3b71f33a18afcb8afed70def6863195b7fcd15ab873a267264d63b2507033bfb", "check (read-only) cardspeed400_a6700_v1: code + data guards and all 10 sites, no write"),
+    "c37": ("libJit_a6700_cs400_c37.so", "9c77f296031b947871bad0b81e9db5629dc890d69e13e54eded213f99047f962", "apply cardspeed400_a6700_v1 (allow <= 400 Mbps on V30/V60; keep 500M-1200M blocked; OFFLINE-EMULATED ONLY)"),
+    "c38": ("libJit_a6700_cs400_c38.so", "5e4a03280b6e0c53a09be4f95cc4ea1bcc0c3a96c182b89b7a1532a9ce760ebd", "put back cardspeed400_a6700_v1"),
+    "B16": ("libJit_a6700_ibis16.so", "d169ca3334abbad21f28c9c2c52576c7b3f2491a5df29857d7bf2e8ffaa01181", "apply ibisroll_a6700_v1 (4-Axis Anamorphic IBIS Roll Lock in cpapp-b.bin; OFFLINE-EMULATED ONLY)"),
+    "B17": ("libJit_a6700_ibis17.so", "26812dcb785f5966e695d85c47b98593304eb14c4aa71b09679c700bb640ab8b", "put back ibisroll_a6700_v1 (restore stock 5-axis IBIS in cpapp-b.bin)"),
 }
 # 2026-12-23, THE SAVED 5.7K SETTING. Until kit 0.7 the step K16 set byte 0x199eeb0 to 3 (how many scaler units the camera uses). The camera saves that byte at a
 # switch-off (item 0x30072) and loads it at every start, so it outlived a battery pull, and with 3 the rule that reads it (0x4b5104) ends in its FATAL for modes
@@ -109,14 +116,14 @@ WRITE_STEPS = {
 WRITE_STEPS["UC16"] = ("libJit_a6700_UC16.so", "d2a5079e8650aeadab42eecb05e26475f25ef70c04796dba9a15180a950d163b",
                        "the saved scaler unit-count setting back to the camera's own 0, if a kit before 0.7 left it at 3 (units0_a6700_v1)")
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600}[k[0]] + int(k[1:])
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "X": 1900, "c": 3800, "B": 2100}[k[0]] + int(k[1:])
                for k in WRITE_STEPS if k != "UC16"})
 LEVELS["UC16"] = 2616
 
 
 def step_level(k):
     """The helper level of a step's library: the digits after its letters (K16: 16, UC16: 16)."""
-    return k.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    return k.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
 
 
 WHICH = "check"
@@ -152,15 +159,16 @@ def write_result(data):
     text = data.decode("utf8", "replace")
     lines = text.split("\n")
     pick = lambda start: next((ln for ln in lines if ln.startswith(start)), None)
-    outcome = ("UNDO INCOMPLETE" if pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE") else "DONE" if pick("DONE: ") else "NOTHING TO DO" if pick("NOTHING TO DO") else
+    verdict = next((ln for ln in lines if ln.startswith("== level ") and " verdict: " in ln), None)
+    outcome = (("CHECK " + verdict.split("verdict: ", 1)[1].split(":")[0]) if verdict else "UNDO INCOMPLETE" if pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE") else "DONE" if pick("DONE: ") else "NOTHING TO DO" if pick("NOTHING TO DO") else
                "NOT DONE (everything put back)" if pick("NOT DONE: ") else "NOTHING WRITTEN" if any("nothing is written" in ln for ln in lines) else "UNKNOWN")
     problems = [ln for ln in lines if ln.startswith("!!")]
     variant = pick("the stored records are the ")
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "header_ok": lines[0].startswith("readcheck 1 level %s" % step_level(WHICH)),
             "euid": "see the result", "sections": [ln for ln in lines if ln.startswith("== ")], "problems": len(problems),
             "complete": any(ln.startswith("== done") for ln in lines[-3:]),
-            "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO"),
-                   "outcome_line": pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
+            "s3": {"step": WHICH, "what": WRITE_STEPS[WHICH][2], "outcome": outcome, "ok": outcome in ("DONE", "NOTHING TO DO", "CHECK READY", "CHECK APPLIED"),
+                   "outcome_line": verdict or pick("DONE: ") or pick("NOTHING TO DO") or pick("NOT DONE: ") or pick("!! UNDO INCOMPLETE") or pick("UNDO INCOMPLETE"),
                    "timing_variant": variant, "problem_lines": problems}}
 
 
@@ -443,7 +451,10 @@ def known_answer(session, camera):
 def run_helper(data):
     """What loading the uploaded bytes gives on a model A6700: the real AArch64 code in Unicorn if it is installed, else a canned text."""
     if WHICH in WRITE_STEPS:                        # the write libraries are emulated by helper_a6700/emu_a6700_write.py; here only the session flow is simulated
-        text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (step_level(WHICH), step_level(WHICH))
+        if WHICH == "c36":
+            text = "readcheck 1 level 36\neuid 0\n== level 36: read-only check of cardspeed400_a6700_v1\n== level 36 verdict: READY: canned\n== done\n"
+        else:
+            text = "readcheck 1 level %s\neuid 0\n== level %s\nDONE: every site holds the target bytes (canned)\n== done, bytes written before this line: 0\n" % (step_level(WHICH), step_level(WHICH))
         return text.encode(), "canned"
     try:
         import emu_a6700
