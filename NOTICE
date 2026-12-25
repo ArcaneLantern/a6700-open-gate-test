@@ -78,10 +78,16 @@ additional terms above cover Arcane Lantern's material. Thank you to:
   jeromykovatana          the 1080p 59.94p/50p 6K oversampling port
                           (contrib/a6700-2.00-1080p-oversample, pull request
                           21), keeping the device serial number out of the
-                          session log (pull request 19), and
+                          session log (pull request 19),
                           finding why the 5.7K step's scaler unit-count
                           setting outlives a battery pull and can restart the
-                          camera (fx30-open-gate-test issue 31)
+                          camera (fx30-open-gate-test issue 31), and the
+                          reading of the camera's own stop in
+                          CAM_VD_SEQUENCE that dump_info names
+                          (zve10ii-open-gate-test issues 3, 4 and 6)
+  donisioloswijk122-oss, preston-inter
+                          the same stop, read from their own cameras'
+                          dumps (zve10ii-open-gate-test issues 3 and 9)
   gudelgado1              the FX30 1080p 6K oversampling patch that the
                           A6700 port above is adapted from
                           (fx30-open-gate-test pull request 34)

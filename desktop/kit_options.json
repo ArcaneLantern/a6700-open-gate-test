@@ -4,7 +4,7 @@
  "title": "A6700 open gate",
  "subtitle": "Firmware 2.00 · memory only: a cold boot (battery out for 10 seconds) returns the camera to stock",
  "kit_name": "A6700 open gate test kit",
- "kit_version": "0.7",
+ "kit_version": "0.8",
  "kit_build": "e481de1cc08877b2cc8ef39b0dabf995",
  "contributors": "the contributor of the original A6700 port, jeromykovatana, gudelgado1, TaoirTTV, rgxdev, leogenot (macOS layer); details in NOTICE",
  "apply": "windows/tools/camera_tests/CT6_memory_read_check/a6700_apply.py",
@@ -33,7 +33,7 @@
     "--movie-check"
    ],
    "default": false,
-   "text": "After an apply: one more read-only session on MOVIE (unplug, set the dial to Movie, plug in again): the sensor's window and the rear panel's type, for the report. The two diagnostics always end with it. Nothing is written in it."
+   "text": "After an apply: one more read-only session on MOVIE (unplug, set the dial to Movie, plug in again). It says whether the steps are still in place or the camera restarted by itself (a restart can be quick and easy to miss). The two diagnostics always end with it. Nothing is written in it."
   }
  ],
  "extra": [
@@ -57,7 +57,8 @@
  "before": [
   "Cold boot the camera (battery out for 10 seconds), then switch it on with the Still/Movie/S&Q dial on the still position.",
   "USB Connection Mode: Mass Storage. Keep the camera switched on from the first step to the last.",
-  "Afterwards unplug the cable and set the dial to Movie. Do not play clips back on the camera unless the playback fix is applied."
+  "Afterwards unplug the cable and set the dial to Movie. Do not play clips back on the camera unless the playback fix is applied.",
+  "DONE holds until the camera restarts. If the camera restarts by itself: do not switch it off, leave the battery in, run dump_info and send camera_private."
  ],
  "actions": [
   {
