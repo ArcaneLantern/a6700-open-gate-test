@@ -117,7 +117,7 @@ STEPS = {"apply": ("L13", "L5", "L16", "L19"), "putback": ("L20", "L17", "L6", "
          # the 5.76K state: K16 / K19 in the place of L16 / L19
          "apply57": ("L13", "L5", "K16", "K19"), "putback57": ("K20", "K17", "L6", "L14", "UC16"),
          "playback": ("P29", "A29", "F29", "R19"), "playback-putback": ("R20", "F30", "A30", "P30"),
-         "ddxbase": ("D16", "E16"), "ddxbase-putback": ("E17", "D17")}
+         "ddxbase": ("D16", "E16", "Y16", "Z16"), "ddxbase-putback": ("Z17", "Y17", "E17", "D17")}
 APPLY_SETS, PUTBACK_SETS = ("apply", "apply32", "applyfull", "apply50", "apply57"), ("putback", "putback32", "putbackfull", "putback50", "putback57")
 TESTS = ("test1", "test2")
 EXPECT = {"test1": "the taller sensor window (5952x3876) with the stock output size. Expected: a steady picture on MOVIE and 3840x2160 clips that hold the 3:2 window squeezed.",
@@ -502,7 +502,7 @@ def main():
     elif a.what == "playback":
         say("The playback steps follow apply or apply50 (a 4K open-gate state). Three of them change instructions of av-cam.bin in memory.")
     elif a.what == "ddxbase":
-        say("ddxbase_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): writes the Thumb-2 cave at 0xc12f40 (D16) and atomically commits 0x8c45e0 (E16).")
+        say("ddxbase_a6700_v1 + ddxcopy_a6700_v1 (OFFLINE-EMULATED ONLY — NOT YET RUN ON PHYSICAL HARDWARE): writes ddxbase cave (D16) + commit 0x8c45e0 (E16), then ddxcopy shifter cave (Y16) + commit 0x8c3c64 (Z16).")
     elif not applying:
         say("It has to follow the matching apply of this kit.")
     if a.what == CLEAR57_FORM:

@@ -20,3 +20,11 @@ Stock `cpapp-b.bin` uses static descriptor tables indexed by drive mode when loa
 - Offline Unicorn ARM32 Thumb-2 emulation (`emu_ddxbase.py`): 25/25 test cases passed, with strict `XN=0` code boundary (`< 0xc13000`) and `UC_PROT_READ`-only mapping on `.rodata >= 0xc13000`.
 - Build & `.so` emulation (`build_ddxbase.py`): 31/31 checks passed (110/110 guard/site refusals, 8/8 readback rollbacks, 25/25 Thumb-2 cases).
 - Physical hardware testing: **NOT YET RUN ON PHYSICAL HARDWARE**.
+
+## Paired `ddxcopy_a6700_v1` Shifter Routine
+
+`ddxbase` apply (`D16`, `E16`, `Y16`, `Z16`) and putback (`Z17`, `Y17`, `E17`, `D17`) also install/remove the paired Thumb-2 `ddxcopy` shifter cave (`0xc12d80..0xc12ef4`, 93 words) and atomic hook (`0x8c3c64`: `bl 0x77a7e6` -> `bl 0xc12d80`, 5 unique 16B guards across `expected_words_ddxcopy_a6700_cave.h` and `expected_words_ddxcopy_a6700_main.h`).
+- `Y16` (`libJit_a6700_ddxcopy16.so`, `LEVEL=1916`): writes the 93-word cave.
+- `Z16` (`libJit_a6700_ddxcopyc16.so`, `LEVEL=2016`): commits `0x8c3c64`.
+- `Z17` (`libJit_a6700_ddxcopyc17.so`, `LEVEL=2017`): restores `0x8c3c64` FIRST.
+- `Y17` (`libJit_a6700_ddxcopy17.so`, `LEVEL=1917`): zeros the cave.

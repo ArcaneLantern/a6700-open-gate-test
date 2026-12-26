@@ -105,6 +105,10 @@ WRITE_STEPS = {
     "D17": ("libJit_a6700_ddx17.so", "6731595ef3782a2f2d058a6e134c8110cf7e269632b59240431da5ad83ba1a83", "zero the ddxbase_a6700_v1 Thumb-2 cave in cpapp-b.bin"),
     "E16": ("libJit_a6700_ddxc16.so", "2f803131d2e393ce548cf6b22fdb414af41f6351cf7388f174051c0919555110", "commit ddxbase_a6700_v1 live hook in cpapp-b.bin at 0x8c45e0"),
     "E17": ("libJit_a6700_ddxc17.so", "530d1793ae8880f544bcae80d815da18fb05144b743927c27f618a264e920134", "put back ddxbase_a6700_v1 live hook in cpapp-b.bin at 0x8c45e0"),
+    "Y16": ("libJit_a6700_ddxcopy16.so", "8253eca5479fc88cac7400ba1e81ccb8db3553c3b7a4a7271206e8200c18114c", "write the ddxcopy_a6700_v1 Thumb-2 shifter cave into cpapp-b.bin at 0xc12d80..0xc12ef4"),
+    "Y17": ("libJit_a6700_ddxcopy17.so", "6eb913b5b4c92c58a4224ef3774d4407e0883a413f0b9f1c1c37f500520da210", "zero the ddxcopy_a6700_v1 Thumb-2 shifter cave in cpapp-b.bin"),
+    "Z16": ("libJit_a6700_ddxcopyc16.so", "1f319be068fefb9d8cce68c8740201dc454abd995d7a0587daf920e39f572d88", "commit ddxcopy_a6700_v1 live hook in cpapp-b.bin at 0x8c3c64"),
+    "Z17": ("libJit_a6700_ddxcopyc17.so", "b158bc556043997806aa55cfbc86aff4e0b133bce1d53f4ca4c1ced8fffb7ea4", "put back ddxcopy_a6700_v1 live hook in cpapp-b.bin at 0x8c3c64"),
 }
 # 2026-12-23, THE SAVED 5.7K SETTING. Until kit 0.7 the step K16 set byte 0x199eeb0 to 3 (how many scaler units the camera uses). The camera saves that byte at a
 # switch-off (item 0x30072) and loads it at every start, so it outlived a battery pull, and with 3 the rule that reads it (0x4b5104) ends in its FATAL for modes
@@ -113,7 +117,7 @@ WRITE_STEPS = {
 WRITE_STEPS["UC16"] = ("libJit_a6700_UC16.so", "d2a5079e8650aeadab42eecb05e26475f25ef70c04796dba9a15180a950d163b",
                        "the saved scaler unit-count setting back to the camera's own 0, if a kit before 0.7 left it at 3 (units0_a6700_v1)")
 PINS.update({k: v[:2] for k, v in WRITE_STEPS.items()})
-LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "D": 1700, "E": 1800}[k[0]] + int(k[1:])
+LEVELS.update({k: {"L": 200, "S": 300, "N": 500, "P": 600, "I": 700, "Q": 1000, "K": 1100, "A": 1200, "F": 1300, "M": 1400, "R": 1500, "T": 1600, "D": 1700, "E": 1800, "Y": 1900, "Z": 2000}[k[0]] + int(k[1:])
                for k in WRITE_STEPS if k != "UC16"})
 LEVELS["UC16"] = 2616
 
